@@ -431,7 +431,7 @@ function sendBooking() {
   const pax = document.getElementById('inp-pax').value || '6';
   const trip = document.getElementById('sel-trip').value;
   const msg = `Hello Benjamin Transportation! Quote Request:\n• Pick-up location: ${pickup}\n• Destination: ${dest}\n• Travel date: ${dt}\n• Passengers: ${pax}\n• Trip type: ${trip}\n• Guest Language: ${LANG_NAMES[curLang]}`;
-  window.open('https://wa.me/8562097696976?text=' + encodeURIComponent(msg), '_blank');
+  window.location.href = 'https://wa.me/8562097696976?text=' + encodeURIComponent(msg);
 }
 
 (function(){
