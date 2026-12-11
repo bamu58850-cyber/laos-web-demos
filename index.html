@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mekong Digital Menu Demo | Multi-Language Cafe & Restaurant Portfolio</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #2c1e16;
+    --muted: #6f5e53;
+    --accent: #b45309;
+    --accent-soft: #fef3c7;
+    --green: #15803d;
+    --border: #eadfd3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans Lao", "Noto Sans Thai", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .portfolio-banner {
+    background: #1c1917;
+    color: #f5f5f4;
+    text-align: center;
+    padding: 8px 14px;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  .portfolio-banner span {
+    color: #fbbf24;
+    font-weight: 700;
+  }
+  .lang-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lang-btn {
+    border: 1px solid #d6c7b7;
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .lang-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #3b2618 0%, #6b4226 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px 20px;
+    box-shadow: 0 10px 24px rgba(44, 30, 22, 0.14);
+    margin-bottom: 20px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: #f3e8dd;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: #fde68a;
+  }
+  .cat-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 22px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+  }
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(44,30,22,0.03);
+  }
+  .item-info { flex: 1; }
+  .item-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .item-name {
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .item-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .price-col {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .price-lak {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .price-usd {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .service-box {
+    margin-top: 28px;
+    background: #fff;
+    border: 2px dashed #d6c7b7;
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .service-box h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    color: var(--ink);
+  }
+  .service-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .service-box li { margin-bottom: 5px; }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="portfolio-banner">
+  <span>PORTFOLIO SAMPLE</span> · Interactive 4-Language Mobile Menu for Google Maps & QR Table Cards
+</div>
+
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en', this)">🇬🇧 English</button>
+  <button class="lang-btn" onclick="setLang('zh', this)">🇨🇳 中文</button>
+  <button class="lang-btn" onclick="setLang('th', this)">🇹🇭 ภาษาไทย</button>
+  <button class="lang-btn" onclick="setLang('lo', this)">🇱🇦 ພາສາລາວ</button>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-badge" id="t-badge">LIVE SAMPLE · GOOGLE MAPS MENU LINK</div>
+    <h1 id="t-title">Riverside Roastery & Cafe</h1>
+    <p id="t-sub">Freshly roasted Lao highland coffee, homemade pastries & riverside brunch. Switch languages above anytime!</p>
+    <div class="hero-meta">
+      <span id="t-hours">🕒 Open Daily 07:30 – 21:00</span>
+      <span id="t-wifi">📶 Free High-Speed Wi-Fi</span>
+    </div>
+  </div>
+
+  <div class="cat-title" id="t-cat1">☕ Signature Coffee & Drinks</div>
+  <div id="list-drinks"></div>
+
+  <div class="cat-title" id="t-cat2">🥐 Brunch & Local Favorites</div>
+  <div id="list-food"></div>
+
+  <div class="service-box">
+    <h3 id="t-srv-title">✨ Why Local Cafes & Hotels Use This Menu Page</h3>
+    <ul id="t-srv-list"></ul>
+  </div>
+
+  <div class="footer-note" id="t-footer">
+    Sample Portfolio Demo · Zero App Download · Works directly on Google Maps & QR Standees
+  </div>
+</div>
+
+<script>
+const I18N = {
+  en: {
+    badge: "LIVE SAMPLE · GOOGLE MAPS MENU LINK",
+    title: "Riverside Roastery & Cafe",
+    sub: "Freshly roasted Lao highland coffee, homemade pastries & riverside brunch. Switch languages above anytime!",
+    hours: "🕒 Open Daily 07:30 – 21:00",
+    wifi: "📶 Free High-Speed Wi-Fi",
+    cat1: "☕ Signature Coffee & Drinks",
+    cat2: "🥐 Brunch & Local Favorites",
+    srvTitle: "✨ Why Cafes & Hotels Use This Multi-Language Page",
+    srvItems: [
+      "Tourists find your exact menu & prices right inside Google Maps before walking in.",
+      "Instant 4-language switch (English / Chinese / Thai / Lao) — zero miscommunication at the counter.",
+      "Zero passwords or Google account access needed to build your sample."
+    ],
+    footer: "Portfolio Sample · Instant Mobile View · Built for Southeast Asia Hospitality",
+    drinks: [
+      { name: "Bolaven Iced Latte", tag: "Best Seller", desc: "100% organic Bolaven Plateau espresso with creamy fresh milk.", lak: "45,000 LAK", usd: "≈ $2.00" },
+      { name: "Salted Caramel Cold Brew", tag: "Signature", desc: "16-hour slow brew topped with light sea-salt cream foam.", lak: "55,000 LAK", usd: "≈ $2.50" },
+      { name: "Fresh Mango Passion Smoothie", tag: "Refreshing", desc: "Blended ripe seasonal mango, passion fruit & crushed ice.", lak: "40,000 LAK", usd: "≈ $1.80" },
+      { name: "Matcha Coconut Cloud", tag: "Popular", desc: "Uji matcha whisked over chilled organic coconut water.", lak: "55,000 LAK", usd: "≈ $2.50" }
+    ],
+    food: [
+      { name: "Butter Croissant & Jam", tag: "Fresh Baked", desc: "Warm flaky French butter croissant served with homemade berry jam.", lak: "50,000 LAK", usd: "≈ $2.20" },
+      { name: "Crispy Lao Baguette Sandwich", tag: "Local Hit", desc: "Grilled herb chicken, pickled veggies, pate & chili mayo.", lak: "65,000 LAK", usd: "≈ $2.90" },
+      { name: "Tropical Fruit Waffle", tag: "Sweet", desc: "Golden waffle topped with banana, mango, honey & vanilla cream.", lak: "75,000 LAK", usd: "≈ $3.30" }
+    ]
+  },
+  zh: {
+    badge: "在线演示 · 可直接挂载于 Google 地图的菜单页",
+    title: "河畔烘焙咖啡馆（示例模板）",
+    sub: "严选老挝高原现烘咖啡豆、手工烘焙早午餐。点击上方按钮随时切换中/英/泰/老挝语！",
+    hours: "🕒 每日营业 07:30 – 21:00",
+    wifi: "📶 提供免费高速 Wi-Fi",
+    cat1: "☕ 招牌现磨咖啡与特调",
+    cat2: "🥐 早午餐与本地轻食",
+    srvTitle: "✨ 为什么万荣与东南亚商家都在用多语电子菜单？",
+    srvItems: [
+      "游客在 Google 地图搜到店铺时就能先看到招牌菜品与透明价格，进店转化率更高。",
+      "中 / 英 / 泰 / 老四语一键实时切换，中国、泰国、欧美游客点单再也不用比划。",
+      "制作样品无需提供任何账号密码或 Google 后台权限，24小时内即可交付预览。"
+    ],
+    footer: "作品集演示页 · 手机免下载秒开 · 专为东南亚餐饮与酒店打造",
+    drinks: [
+      { name: "波罗芬冰拿铁", tag: "销量第一", desc: "100% 老挝波罗芬高原有机浓缩咖啡，搭配香醇鲜奶。", lak: "45,000 LAK", usd: "≈ ¥14.5 / $2.0" },
+      { name: "海盐焦糖冷萃", tag: "店内招牌", desc: "16 小时低温慢萃，顶部铺满轻盈海盐焦糖奶盖。", lak: "55,000 LAK", usd: "≈ ¥18 / $2.5" },
+      { name: "鲜芒百香果冰沙", tag: "解暑推荐", desc: "当季熟甜芒果搭配百香果现打，清爽不腻。", lak: "40,000 LAK", usd: "≈ ¥13 / $1.8" },
+      { name: "抹茶椰青云顶", tag: "打卡必点", desc: "现打宇治抹茶融合冰镇天然椰子水，清甜回甘。", lak: "55,000 LAK", usd: "≈ ¥18 / $2.5" }
+    ],
+    food: [
+      { name: "现烤黄油牛角包配果酱", tag: "每日现烤", desc: "外酥里软法式黄油可颂，附赠自制草莓蓝莓果酱。", lak: "50,000 LAK", usd: "≈ ¥16 / $2.2" },
+      { name: "老挝风味脆法棍三明治", tag: "本地特色", desc: "炭烤香料鸡肉、脆腌萝卜丝配秘制微辣蛋黄酱。", lak: "65,000 LAK", usd: "≈ ¥21 / $2.9" },
+      { name: "热带鲜果蜂蜜华夫饼", tag: "下午茶推荐", desc: "现烤金黄华夫饼配香蕉、芒果、野生蜂蜜与香草奶油。", lak: "75,000 LAK", usd: "≈ ¥24 / $3.3" }
+    ]
+  },
+  th: {
+    badge: "ตัวอย่างผลงาน · ลิงก์เมนูสำหรับ Google Maps",
+    title: "ริเวอร์ไซด์ โรสเทอรี แอนด์ คาเฟ่",
+    sub: "กาแฟคั่วสดจากที่ราบสูงลาว เบเกอรี่โฮมเมด และบรันช์ริมแม่น้ำ เปลี่ยนภาษาด้านบนได้ทันที!",
+    hours: "🕒 เปิดทุกวัน 07:30 – 21:00 น.",
+    wifi: "📶 ฟรี Wi-Fi ความเร็วสูง",
+    cat1: "☕ กาแฟซิกเนเจอร์และเครื่องดื่ม",
+    cat2: "🥐 บรันช์และเบเกอรี่",
+    srvTitle: "✨ ทำไมร้านคาเฟ่และโรงแรมจึงใช้เมนูหลายภาษานี้",
+    srvItems: [
+      "นักท่องเที่ยวเห็นเมนูและราคาชัดเจนบน Google Maps ก่อนเดินเข้าร้าน",
+      "สลับได้ 4 ภาษา (อังกฤษ / จีน / ไทย / ลาว) สั่งง่าย ไม่ต้องกังวลเรื่องภาษา",
+      "ไม่ต้องให้รหัสผ่านหรือสิทธิ์เข้าบัญชี Google ในการทำตัวอย่างให้ทดลองใช้"
+    ],
+    footer: "ตัวอย่างพอร์ตโฟลิโอ · เปิดดูบนมือถือได้ทันทีไม่ต้องโหลดแอป",
+    drinks: [
+      { name: "ลาเต้เย็นโบลาเวน", tag: "ขายดี", desc: "เอสเพรสโซ่ออร์แกนิกจากที่ราบสูงโบลาเวนผสมนมสด", lak: "45,000 LAK", usd: "≈ 70 บาท / $2.0" },
+      { name: "โคลด์บรูว์คาราเมลเกลือทะเล", tag: "ซิกเนเจอร์", desc: "สกัดเย็น 16 ชั่วโมง ท็อปด้วยโฟมนมซอลต์คาราเมล", lak: "55,000 LAK", usd: "≈ 85 บาท / $2.5" },
+      { name: "สมูทตี้มะม่วงเสาวรสสด", tag: "สดชื่น", desc: "มะม่วงสุกปั่นรวมกับเสาวรสสด รสเปรี้ยวหวานลงตัว", lak: "40,000 LAK", usd: "≈ 60 บาท / $1.8" },
+      { name: "มัทฉะน้ำมะพร้าวสด", tag: "ยอดนิยม", desc: "มัทฉะเกรดพรีเมียมตีสดราดบนน้ำมะพร้าวอ่อนแช่เย็น", lak: "55,000 LAK", usd: "≈ 85 บาท / $2.5" }
+    ],
+    food: [
+      { name: "ครัวซองต์เนยสดและแยมโฮมเมด", tag: "อบใหม่", desc: "ครัวซองต์เนยฝรั่งเศสกรอบนอกนุ่มใน เสิร์ฟพร้อมแยมผลไม้", lak: "50,000 LAK", usd: "≈ 75 บาท / $2.2" },
+      { name: "บาแกตต์กรอบสไตล์ลาว", tag: "แนะนำ", desc: "ขนมปังฝรั่งเศสกรอบสอดไส้ไก่ย่างสมุนไพรและผักดอง", lak: "65,000 LAK", usd: "≈ 100 บาท / $2.9" },
+      { name: "วาฟเฟิลผลไม้เมืองร้อน", tag: "ของหวาน", desc: "วาฟเฟิลอบร้อนเสิร์ฟพร้อมมะม่วง กล้วย น้ำผึ้ง และครีมวานิลลา", lak: "75,000 LAK", usd: "≈ 115 บาท / $3.3" }
+    ]
+  },
+  lo: {
+    badge: "ຕົວຢ່າງຜົນງານ · ລິ້ງເມນູສຳລັບ Google Maps",
+    title: "ຣິເວີໄຊດ໌ ໂຣສເຕີຣີ & ຄາເຟ່",
+    sub: "ກາເຟຄົ່ວສົດຈາກພູພຽງບໍລິເວນ ເບເກີຣີໂຮມເມດ ແລະອາຫານເຊົ້າແຄມນ້ຳ. ປ່ຽນພາສາດ້ານເທິງໄດ້ທັນທີ!",
+    hours: "🕒 ເປີດທຸກມື້ 07:30 – 21:00",
+    wifi: "📶 ຟຣີ Wi-Fi ຄວາມໄວສູງ",
+    cat1: "☕ ກາເຟແນະນຳ ແລະ ເຄື່ອງດື່ມ",
+    cat2: "🥐 ເຂົ້າຈີ່ ແລະ ອາຫານວ່າງ",
+    srvTitle: "✨ ເປັນຫຍັງຮ້ານຄາເຟ່ ແລະ ໂຮງແຮມຈຶ່ງໃຊ້ເມນູຫຼາຍພາສານີ້",
+    srvItems: [
+      "ນັກທ່ອງທ່ຽວສາມາດເບິ່ງເມນູ ແລະ ລາຄາຢູ່ Google Maps ກ່ອນຍ່າງເຂົ້າຮ້ານ.",
+      "ປ່ຽນໄດ້ 4 ພາສາ (ອັງກິດ / ຈີນ / ໄທ / ລາວ) ຊ່ວຍໃຫ້ລູກຄ້າສັ່ງອາຫານງ່າຍຂຶ້ນ.",
+      "ບໍ່ຈຳເປັນຕ້ອງໃຫ້ລະຫັດຜ່ານ ຫຼື ສິດເຂົ້າບັນຊີ Google ໃນການສ້າງຕົວຢ່າງ."
+    ],
+    footer: "ຕົວຢ່າງຜົນງານ · ເປີດເບິ່ງຜ່ານມືຖືໄດ້ທັນທີໂດຍບໍ່ຕ້ອງໂຫຼດແອັບ",
+    drinks: [
+      { name: "ລາເຕ້ເຢັນບໍລິເວນ", tag: "ຂາຍດີ", desc: "ກາເຟອໍແກນິກຈາກພູພຽງບໍລິເວນປະສົມນົມສົດ.", lak: "45,000 LAK", usd: "≈ $2.00" },
+      { name: "ໂຄລບຣູ ຄາຣາເມລ ເກືອທະເລ", tag: "ແນະນຳ", desc: "ກາເຟສະກັດເຢັນ 16 ຊົ່ວໂມງ ພ້ອມຟອງນົມເຄັມຫວານ.", lak: "55,000 LAK", usd: "≈ $2.50" },
+      { name: "ນ້ຳໝາກມ່ວງໝາກນັດປັ່ນສົດ", tag: "ສົດຊື່ນ", desc: "ໝາກມ່ວງສຸກປັ່ນລວມກັບໝາກນັດສົດເຢັນຊື່ນໃຈ.", lak: "40,000 LAK", usd: "≈ $1.80" },
+      { name: "ມັດຊະນ້ຳໝາກພ້າວອ່ອນ", tag: "ຍອດນິຍົມ", desc: "ຊາຂຽວມັດຊະລາດເທິງນ້ຳໝາກພ້າວອ່ອນແຊ່ເຢັນ.", lak: "55,000 LAK", usd: "≈ $2.50" }
+    ],
+    food: [
+      { name: "ຄຣົວຊອງເນີຍສົດ ແລະ ແຍມ", tag: "ອົບໃໝ່", desc: "ຄຣົວຊອງເນີຍຝຣັ່ງກອບນອກນຸ້ມໃນ ເສີບພ້ອມແຍມໝາກໄມ້.", lak: "50,000 LAK", usd: "≈ $2.20" },
+      { name: "ເຂົ້າຈີ່ປາເຕ້ລາວແບບກອບ", tag: "ຍອດຮິດ", desc: "ເຂົ້າຈີ່ຝຣັ່ງກອບໃສ່ໄກ່ປີ້ງສະໝຸນໄພ ແລະ ຜັກດອງ.", lak: "65,000 LAK", usd: "≈ $2.90" },
+      { name: "ວາຟເຟິລໝາກໄມ້ເມືອງຮ້ອນ", tag: "ຂອງຫວານ", desc: "ວາຟເຟິລອົບຮ້ອນກັບໝາກກ້ວຍ ໝາກມ່ວງ ແລະ ນ້ຳເຜິ້ງ.", lak: "75,000 LAK", usd: "≈ $3.30" }
+    ]
+  }
+};
+
+function renderMenu(lang) {
+  const d = I18N[lang];
+  document.getElementById("t-badge").textContent = d.badge;
+  document.getElementById("t-title").textContent = d.title;
+  document.getElementById("t-sub").textContent = d.sub;
+  document.getElementById("t-hours").textContent = d.hours;
+  document.getElementById("t-wifi").textContent = d.wifi;
+  document.getElementById("t-cat1").textContent = d.cat1;
+  document.getElementById("t-cat2").textContent = d.cat2;
+  document.getElementById("t-srv-title").textContent = d.srvTitle;
+  document.getElementById("t-footer").textContent = d.footer;
+
+  document.getElementById("t-srv-list").innerHTML = d.srvItems.map(x => `<li>${x}</li>`).join("");
+
+  const renderItems = list => list.map(item => `
+    <div class="item-card">
+      <div class="item-info">
+        <div class="item-top">
+          <span class="item-name">${item.name}</span>
+          <span class="tag">${item.tag}</span>
+        </div>
+        <p class="item-desc">${item.desc}</p>
+      </div>
+      <div class="price-col">
+        <div class="price-lak">${item.lak}</div>
+        <div class="price-usd">${item.usd}</div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("list-drinks").innerHTML = renderItems(d.drinks);
+  document.getElementById("list-food").innerHTML = renderItems(d.food);
+}
+
+function setLang(lang, btn) {
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderMenu(lang);
+}
+
+renderMenu("en");
+</script>
+</body>
+</html>
