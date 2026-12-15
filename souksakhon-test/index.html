@@ -417,13 +417,18 @@
         <select id="sel-dur" onchange="updateTotal()"></select>
       </div>
       <div class="field">
-        <label id="lbl-qty">Quantity</label>
+        <label id="lbl-qty">Vehicles</label>
         <select id="sel-qty" onchange="updateTotal()">
           <option value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
           <option value="4">4</option>
           <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
         </select>
       </div>
       <div class="field">
@@ -589,7 +594,7 @@ const UI = {
     est: 'Estimated Total',
     lblVeh: 'Vehicle',
     lblDur: 'Duration / Rate',
-    lblQty: 'Quantity',
+    lblQty: 'Vehicles',
     lblDate: 'Pickup Date',
     lblTime: 'Pickup Time',
     lblDep: 'Deposit Option',
@@ -612,7 +617,7 @@ const UI = {
     shopHtml: '<strong>Souksakhon Buggy &amp; Motorbike Rental</strong><br>Vang Vieng, Laos<br>WhatsApp / Phone: <strong>+856 20 55 752 333</strong><br>Shop Line: <strong>020 5532 5530</strong>',
     mapBtn: '🗺️ Open on Google Maps →',
     unitSuffix: 'unit(s)',
-    rVeh: 'Vehicle', rDur: 'Duration', rQty: 'Quantity', rTotal: 'Total', rDate: 'Pickup', rDep: 'Deposit', rGuest: 'Guest'
+    rVeh: 'Vehicle', rDur: 'Duration', rQty: 'Vehicles', rTotal: 'Total', rDate: 'Pickup', rDep: 'Deposit', rGuest: 'Guest'
   },
   zh: {
     sub: '万荣实拍车队 · 一键 WhatsApp 订车',
@@ -631,7 +636,7 @@ const UI = {
     est: '预计总价',
     lblVeh: '选择车型',
     lblDur: '租车时长 / 价格',
-    lblQty: '租车数量',
+    lblQty: '租车数量（辆）',
     lblDate: '取车日期',
     lblTime: '取车时间',
     lblDep: '押金方式',
@@ -673,7 +678,7 @@ const UI = {
     est: 'ราคารวมโดยประมาณ',
     lblVeh: 'ประเภทรถ',
     lblDur: 'ระยะเวลา / ราคา',
-    lblQty: 'จำนวนคัน',
+    lblQty: 'จำนวนรถ (คัน)',
     lblDate: 'วันที่รับรถ',
     lblTime: 'เวลารับรถ',
     lblDep: 'การวางมัดจำ',
@@ -715,7 +720,7 @@ const UI = {
     est: '예상 총 금액',
     lblVeh: '차량 선택',
     lblDur: '이용 시간 / 요금',
-    lblQty: '수량',
+    lblQty: '차량 수량',
     lblDate: '픽업 날짜',
     lblTime: '픽업 시간',
     lblDep: '보증금 방식',
@@ -757,7 +762,7 @@ const UI = {
     est: 'ລາຄາລວມໂດຍປະມານ',
     lblVeh: 'ເລືອກລົດ',
     lblDur: 'ໄລຍະເວລາ / ລາຄາ',
-    lblQty: 'ຈຳນວນຄັນ',
+    lblQty: 'ຈຳນວນລົດ (ຄັນ)',
     lblDate: 'ວັນທີຮັບລົດ',
     lblTime: 'ເວລາຮັບລົດ',
     lblDep: 'ການມັດຈຳ',
