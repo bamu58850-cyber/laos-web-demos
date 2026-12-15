@@ -430,6 +430,7 @@ const SITE_CONFIG = {
     {
       id: 'kayaking',
       img: 'assets/real_kayaking_hd.jpg',
+      pos: 'center 62%',
       tiers: [{ min: 4, price: 20 }, { min: 2, price: 30 }, { min: 1, price: 55 }],
       badge: { en: 'River Adventure · Full Gear', zh: '南松河水上探险', th: 'ล่องเรือคายัคแม่น้ำซอง', ko: '남송강 카약킹', lo: 'ພາຍເຮືອຄາຍັກແມ່ນ້ຳຊອງ' },
       name: { en: 'Nam Song River Kayaking', zh: '南松河观景皮划艇', th: 'พายเรือคายัคแม่น้ำซอง', ko: '남송강 카약 투어', lo: 'ລ່ອງເຮືອຄາຍັກແມ່ນ້ຳຊອງ' },
@@ -454,6 +455,7 @@ const SITE_CONFIG = {
     {
       id: 'balloon',
       img: 'assets/real_balloon.jpg',
+      pos: 'center 35%',
       flatPrice: 119,
       badge: { en: '30 Mins Scenic Flight', zh: '高空约 30 分钟', th: 'บินชมวิว 30 นาที', ko: '30분 열기구 비행', lo: 'ບິນຊົມວິວ 30 ນາທີ' },
       name: { en: 'Hot Air Balloon Over Vang Vieng', zh: '万荣全景热气球体验', th: 'ขึ้นบอลลูนชมวิววังเวียง', ko: '방비엥 열기구 투어', lo: 'ຂຶ້ນບານລູນຊົມວິວວັງວຽງ' },
@@ -477,7 +479,8 @@ const SITE_CONFIG = {
     },
     {
       id: 'paramotor',
-      img: 'assets/real_paramotor.jpg',
+      img: 'assets/real_paramotor_hd.jpg',
+      pos: 'center 35%',
       flatPrice: 119,
       badge: { en: '15 Mins Tandem Flight', zh: '双人带飞 15 分钟', th: 'พารามอเตอร์ 15 นาที', ko: '15분 패러모터 비행', lo: 'ພາຣາມໍເຕີ 15 ນາທີ' },
       name: { en: 'Tandem Paramotor Flight', zh: '万荣高空全景动力伞', th: 'พารามอเตอร์ชมวิววังเวียง', ko: '방비엥 패러모터 체험', lo: 'ຂີ່ພາຣາມໍເຕີຊົມວິວວັງວຽງ' },
@@ -709,7 +712,7 @@ function renderTours() {
   document.getElementById('tours-grid').innerHTML = SITE_CONFIG.tours.map((t, idx) => `
     <div class="tour-card ${idx === curTourIdx ? 'active-tour' : ''}">
       <div class="tc-media">
-        <img src="${t.img}" alt="${t.name[curLang]}">
+        <img src="${t.img}" alt="${t.name[curLang]}" style="object-position:${t.pos||'center center'}">
         <span class="tc-badge">${t.badge[curLang]}</span>
       </div>
       <div class="tc-body">
