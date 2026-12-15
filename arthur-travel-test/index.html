@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthur Travel · Vang Vieng Boutique Tours &amp; Flights</title>
+<style>
+  :root {
+    --olive: #333623;
+    --olive-dark: #22251A;
+    --cream: #FAF8F3;
+    --cream-bg: #F4F1EA;
+    --sand: #EAE4D6;
+    --gold: #B08D57;
+    --gold-light: #D4B483;
+    --bronze: #784E36;
+    --ink: #22251A;
+    --muted: #5C5B52;
+    --border: #DFD9CC;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream-bg); color: var(--ink); overflow-x: hidden; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Malgun Gothic", "Leelawadee UI", "DokChampa", sans-serif;
+    line-height: 1.5;
+  }
+  .serif { font-family: "Georgia", "Times New Roman", "Noto Serif SC", "Songti SC", serif; }
+
+  .preview-bar {
+    background: linear-gradient(90deg, #22251A, #333623, #5C3D24);
+    color: #F3E5CA;
+    text-align: center;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    border-bottom: 1.5px solid var(--gold);
+  }
+  .preview-bar.hidden { display: none; }
+  .preview-bar strong { color: #FBBF24; }
+
+  .site-nav {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(250, 248, 243, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--gold);
+    padding: 10px 20px;
+    box-shadow: 0 3px 14px rgba(51, 54, 35, 0.08);
+  }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; }
+  .logo-img {
+    height: 44px; width: auto; border-radius: 7px; border: 1.5px solid var(--gold);
+    display: block; box-shadow: 0 2px 10px rgba(51, 54, 35, 0.14); flex-shrink: 0;
+  }
+  .brand-meta strong { display: block; font-size: 15.5px; color: var(--olive); font-weight: 800; line-height: 1.15; }
+  .brand-meta span { display: block; font-size: 11px; color: var(--bronze); font-weight: 700; }
+
+  .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lang-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .lp {
+    border: 1px solid #D5CFC0; background: #fff; color: var(--olive);
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: all .16s;
+  }
+  .lp.active, .lp:hover { background: var(--olive); color: #F5EFE4; border-color: var(--olive); }
+  .btn-primary {
+    background: var(--olive); color: #F5EFE4; border: 1.5px solid var(--gold);
+    padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--olive-dark); }
+
+  .hero {
+    position: relative; min-height: 330px; display: flex; align-items: center;
+    padding: 34px 20px; color: var(--cream); overflow: hidden; border-bottom: 2px solid var(--gold);
+    background: var(--olive-dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 45%;
+  }
+  .hero-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(95deg, rgba(24, 27, 17, 0.90) 0%, rgba(34, 37, 26, 0.72) 55%, rgba(34, 37, 26, 0.25) 100%);
+  }
+  .hero-in { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; width: 100%; }
+  .hero-box { max-width: 650px; }
+  .hero-pill {
+    display: inline-block; background: rgba(212, 180, 131, 0.22); color: #F5E6CA;
+    border: 1px solid var(--gold-light); font-size: 11px; font-weight: 800;
+    padding: 4px 13px; border-radius: 999px; margin-bottom: 10px; letter-spacing: 0.8px;
+  }
+  .hero h1 {
+    margin: 0 0 8px; font-size: 32px; font-weight: 800; line-height: 1.15;
+    color: #FAF8F3; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  }
+  .hero p { margin: 0 0 15px; font-size: 14.5px; color: #EAE4D6; font-weight: 500; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .h-badge {
+    background: rgba(250, 248, 243, 0.14); border: 1px solid rgba(212, 180, 131, 0.5);
+    color: #FAF8F3; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .hero-cta {
+    display: inline-block; background: linear-gradient(135deg, #B08D57, #8E6A38); color: #fff;
+    text-decoration: none; padding: 10px 22px; border-radius: 999px; font-weight: 800; font-size: 13.5px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 34px; }
+  .sec-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .sec-h { margin: 0; font-size: 22px; font-weight: 800; color: var(--olive); }
+  .sec-sub { margin: 0; font-size: 12.5px; color: var(--bronze); font-weight: 700; }
+
+  .tours-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .tours-grid { grid-template-columns: 1fr; } }
+
+  .tour-card {
+    background: var(--cream); border: 1.5px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 8px 20px rgba(51, 54, 35, 0.07);
+    display: flex; flex-direction: column; transition: transform .15s, border-color .15s;
+  }
+  .tour-card.active-tour { border: 2.5px solid var(--bronze); box-shadow: 0 12px 26px rgba(120, 78, 54, 0.16); }
+  .tc-media { position: relative; height: 215px; background: #E4DFD1; overflow: hidden; }
+  .tc-media img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
+  .tc-badge {
+    position: absolute; top: 10px; left: 10px; background: rgba(34, 37, 26, 0.86); color: #F3E5CA;
+    border: 1px solid var(--gold); font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  }
+  .tc-body { padding: 14px 15px 15px; flex: 1; display: flex; flex-direction: column; }
+  .tc-body h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--ink); font-weight: 800; line-height: 1.25; }
+  .tc-body p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); flex: 1; }
+  .tier-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 11px; }
+  .tier-pill {
+    background: var(--sand); border: 1px solid #D4C5AE; color: #4A3828;
+    font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  }
+  .tc-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 10px; border-top: 1px solid #E8E2D5;
+  }
+  .tc-price { font-size: 18px; font-weight: 900; color: var(--bronze); }
+  .tc-price small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .tc-btn {
+    background: var(--olive); color: var(--cream); border: 1px solid var(--gold);
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  .more-note {
+    background: var(--cream); border: 1px dashed var(--gold); border-radius: 10px;
+    padding: 9px 14px; font-size: 12px; color: var(--bronze); font-weight: 700;
+    text-align: center; margin-bottom: 22px;
+  }
+
+  .book-shell {
+    background: var(--cream); border: 2px solid var(--gold); border-radius: 16px;
+    padding: 20px; box-shadow: 0 12px 30px rgba(51, 54, 35, 0.09); margin-bottom: 22px;
+  }
+  .book-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .book-top h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--olive); }
+  .selected-tour-badge {
+    background: #EFE9DD; color: var(--bronze); border: 1.5px solid var(--gold);
+    font-size: 12.5px; font-weight: 800; padding: 4px 13px; border-radius: 999px;
+  }
+
+  .book-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .book-layout { grid-template-columns: 1fr; } }
+
+  .panel-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .panel-h { font-size: 13.5px; font-weight: 800; color: var(--olive); margin: 0 0 10px; }
+
+  .pax-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    background: var(--sand); border: 1px solid #D4C5AE; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+  }
+  .pax-ctrl { display: flex; align-items: center; gap: 8px; }
+  .pax-btn {
+    width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--olive);
+    background: #fff; color: var(--olive); font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  .pax-val { min-width: 26px; text-align: center; font-size: 16px; font-weight: 900; color: var(--ink); }
+  .price-live { text-align: right; }
+  .price-live strong { display: block; font-size: 20px; font-weight: 900; color: var(--bronze); line-height: 1.1; }
+  .price-live span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13.5px; font-weight: 800; color: var(--olive); }
+  .cal-nav { border: 1px solid #D5CFC0; background: var(--cream); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; font-weight: 800; }
+  .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-weekdays span { font-size: 10.5px; font-weight: 800; color: var(--bronze); padding-bottom: 4px; }
+  .cal-day {
+    height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; border: 1px solid #EFECE4; background: var(--cream); cursor: pointer;
+  }
+  .cal-day.disabled { background: #F7F5F0; color: #C9C4B8; cursor: not-allowed; border-color: transparent; }
+  .cal-day.selected { background: var(--olive); color: #F5EFE4; border-color: var(--gold); font-weight: 900; }
+
+  .slot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .slot-btn {
+    text-align: left; background: var(--cream); border: 1.5px solid #D5CFC0; border-radius: 9px;
+    padding: 9px 11px; cursor: pointer;
+  }
+  .slot-btn.active { border-color: var(--olive); background: var(--sand); box-shadow: inset 0 0 0 1px var(--gold); }
+  .slot-btn strong { display: block; font-size: 12.5px; color: var(--ink); }
+  .slot-btn span { font-size: 11px; color: var(--bronze); font-weight: 700; }
+
+  .fg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .fg-grid { grid-template-columns: 1fr; } }
+  .fg label { display: block; font-size: 11px; font-weight: 800; color: var(--olive); margin-bottom: 3px; }
+  .fg input, .fg select {
+    width: 100%; padding: 8px 10px; border: 1.5px solid #D5CFC0; border-radius: 8px;
+    font-size: 12.5px; background: var(--cream); color: var(--ink);
+  }
+  .submit-btn {
+    width: 100%; background: var(--olive); color: var(--cream); border: 1.5px solid var(--gold);
+    border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .submit-btn:hover { background: var(--olive-dark); }
+
+  .receipt-card {
+    display: none; margin-top: 14px; background: #FFFDF8; border: 2px solid #2E6F40;
+    border-radius: 14px; padding: 15px; box-shadow: 0 10px 24px rgba(46, 111, 64, 0.14);
+  }
+  .receipt-card.open { display: block; }
+  .rc-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1.5px dashed #C7BFA9; margin-bottom: 10px;
+  }
+  .rc-badge { background: #166534; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+  .rc-id { font-size: 12px; font-weight: 800; color: var(--bronze); font-family: monospace; }
+  .rc-rows { font-size: 12.5px; line-height: 1.75; margin-bottom: 12px; }
+  .rc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rc-wa {
+    flex: 1; min-width: 190px; text-align: center; text-decoration: none;
+    background: #16A34A; color: #fff; font-weight: 900; font-size: 13px;
+    padding: 10px 14px; border-radius: 9px;
+  }
+  .rc-email {
+    flex: 1; min-width: 160px; text-align: center; background: var(--sand); color: var(--olive);
+    border: 1.5px solid var(--gold); font-weight: 800; font-size: 12.5px; padding: 9px 12px; border-radius: 9px; cursor: pointer;
+  }
+
+  .host-card {
+    background: var(--cream); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .host-left { display: flex; align-items: center; gap: 14px; }
+  .coffee-logo { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; flex-shrink: 0; }
+  .host-info h3 { margin: 0 0 3px; font-size: 16px; color: var(--olive); font-weight: 800; }
+  .host-info p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .host-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .host-btn {
+    background: #fff; border: 1.5px solid var(--gold); color: var(--olive); text-decoration: none;
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  }
+
+  footer {
+    text-align: center; padding: 14px 16px 26px; font-size: 11.5px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="preview-bar">
+  ✨ <strong>LIVE SANDBOX TEST PREVIEW</strong> · Arthur Travel Vang Vieng · Domain Pending Verification: <strong>arthur-travel-vangvieng.la</strong>
+</div>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="#top">
+      <img class="logo-img" src="assets/arthur_travel_logo.jpg" alt="Arthur Travel Logo">
+      <div class="brand-meta">
+        <strong>Arthur Travel · Vang Vieng</strong>
+        <span id="brand-sub">Official Tours &amp; Flights · Ban Viengkeo</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <div class="lang-pills">
+        <button class="lp active" onclick="setLang('en',this)">EN</button>
+        <button class="lp" onclick="setLang('zh',this)">中文</button>
+        <button class="lp" onclick="setLang('th',this)">ไทย</button>
+        <button class="lp" onclick="setLang('ko',this)">한국어</button>
+        <button class="lp" onclick="setLang('lo',this)">ລາວ</button>
+      </div>
+      <a class="btn-primary" id="nav-cta" href="#book-now">Book Now →</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <img class="hero-bg" src="assets/real_balloon.jpg" alt="Vang Vieng Hot Air Balloon">
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <div class="hero-box">
+      <span class="hero-pill" id="hero-pill">✨ VANG VIENG LOCAL OPERATOR · HORIZON COFFEE HOST</span>
+      <h1 class="serif" id="hero-h">Discover Beyond Boundaries in Vang Vieng</h1>
+      <p id="hero-p">Authentic Nam Song River kayaking, sunrise/sunset hot air balloons &amp; scenic paramotor flights — instant confirmation directly with our local team.</p>
+      <div class="hero-badges">
+        <span class="h-badge" id="hb-1">✓ Operator Direct Pricing</span>
+        <span class="h-badge" id="hb-2">🚐 Hotel Pickup Included</span>
+        <span class="h-badge" id="hb-3">☕ Meet at Horizon Coffee</span>
+      </div>
+      <a class="hero-cta" id="hero-cta" href="#book-now">Check Prices &amp; Book Now ↓</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="sec-row">
+    <h2 class="sec-h serif" id="sec-h">Curated Vang Vieng Experiences</h2>
+    <p class="sec-sub" id="sec-sub">Real local photos · Instant group tier calculator · No hidden fees</p>
+  </div>
+
+  <div class="tours-grid" id="tours-grid"></div>
+
+  <div class="more-note" id="more-note">
+    📌 More local Vang Vieng adventures (Blue Lagoon, Caving &amp; Tubing) can be added here anytime as final packages are confirmed.
+  </div>
+
+  <section class="book-shell" id="book-now">
+    <div class="book-top">
+      <h2 class="serif" id="book-h">Reserve &amp; Instant Guest Confirmation</h2>
+      <span class="selected-tour-badge" id="sel-tour-badge">Nam Song River Kayaking</span>
+    </div>
+
+    <div class="book-layout">
+      <div class="panel-card">
+        <div class="panel-h" id="lbl-step1">1. Choose Guests, Date &amp; Preferred Slot</div>
+        <div class="pax-bar">
+          <div>
+            <strong style="font-size:13px;display:block;color:var(--olive);" id="lbl-pax">Number of Guests</strong>
+            <span style="font-size:11px;color:var(--muted);" id="tier-hint">Auto group pricing applied</span>
+          </div>
+          <div class="pax-ctrl">
+            <button class="pax-btn" type="button" onclick="changePax(-1)">−</button>
+            <span class="pax-val" id="pax-val">2</span>
+            <button class="pax-btn" type="button" onclick="changePax(1)">+</button>
+          </div>
+          <div class="price-live">
+            <strong id="live-total">$60</strong>
+            <span id="live-unit">$30 / person</span>
+          </div>
+        </div>
+
+        <div class="cal-header">
+          <button class="cal-nav" type="button" onclick="shiftMonth(-1)">&lt;</button>
+          <span id="cal-month">December 2026</span>
+          <button class="cal-nav" type="button" onclick="shiftMonth(1)">&gt;</button>
+        </div>
+        <div class="cal-weekdays" id="cal-weekdays"></div>
+        <div class="cal-days" id="cal-days"></div>
+
+        <div class="slot-row">
+          <button class="slot-btn active" type="button" id="slot-am" onclick="selectSlot('am')">
+            <strong id="lbl-am">☀️ Morning Slot</strong>
+            <span id="sub-am">05:30 / 09:00 Departure</span>
+          </button>
+          <button class="slot-btn" type="button" id="slot-pm" onclick="selectSlot('pm')">
+            <strong id="lbl-pm">🌅 Sunset / Afternoon</strong>
+            <span id="sub-pm">13:30 / 16:00 Departure</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-h" id="lbl-step2">2. Passenger Details &amp; Confirmation Slip</div>
+        <div class="fg-grid">
+          <div class="fg">
+            <label id="lbl-tour-sel">Selected Activity</label>
+            <select id="sel-tour" onchange="selectTour(this.selectedIndex)"></select>
+          </div>
+          <div class="fg">
+            <label id="lbl-name">Full Name</label>
+            <input type="text" id="in-name" placeholder="e.g. Alex Chen">
+          </div>
+          <div class="fg">
+            <label id="lbl-hotel">Hotel / Guesthouse Pickup</label>
+            <input type="text" id="in-hotel" placeholder="e.g. Riverside Boutique">
+          </div>
+          <div class="fg">
+            <label id="lbl-phone">Your WhatsApp / Phone</label>
+            <input type="text" id="in-phone" placeholder="+856 20 ...">
+          </div>
+        </div>
+        <button class="submit-btn" type="button" id="btn-generate" onclick="generateReceipt()">🎟️ Generate Booking Confirmation &amp; Send</button>
+
+        <div class="receipt-card" id="receipt-card">
+          <div class="rc-top">
+            <span class="rc-badge" id="rc-badge">✓ BOOKING REQUEST READY</span>
+            <span class="rc-id" id="rc-id">REF: AT-20261215-101</span>
+          </div>
+          <div class="rc-rows" id="rc-rows"></div>
+          <div class="rc-actions">
+            <a class="rc-wa" id="rc-wa-link" target="_blank" rel="noopener" href="#">💬 Send via WhatsApp Now</a>
+            <button class="rc-email" type="button" id="rc-email-btn" onclick="openEmailSummary()">✉️ Email Confirmation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="host-card">
+    <div class="host-left">
+      <img class="coffee-logo" src="assets/horizon_coffee_logo.jpg" alt="Horizon Coffee Logo">
+      <div class="host-info">
+        <h3 class="serif" id="host-h">Arthur Travel Desk @ Horizon Coffee</h3>
+        <p id="host-p">Ban Viengkeo, Vang Vieng 10030, Laos · Direct WhatsApp: +856 20 29 290 245</p>
+      </div>
+    </div>
+    <div class="host-links">
+      <a class="host-btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Horizon+Coffee+Vang+Vieng+Laos" id="btn-map">📍 Google Maps</a>
+      <a class="host-btn" target="_blank" rel="noopener" href="https://wa.me/8562029290245" id="btn-chat">💬 Chat on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="foot-txt">© 2026 Arthur Travel · Vang Vieng, Laos · Domain reserved: arthur-travel-vangvieng.la</span>
+</footer>
+
+<script>
+const SITE_CONFIG = {
+  previewMode: new URLSearchParams(window.location.search).get('preview') !== '0',
+  whatsapp: '8562029290245',
+  notifyEmail: '', // Ready to bind client email once provided
+  domain: 'arthur-travel-vangvieng.la',
+  tours: [
+    {
+      id: 'kayaking',
+      img: 'assets/real_kayaking.jpg',
+      tiers: [{ min: 4, price: 20 }, { min: 2, price: 30 }, { min: 1, price: 55 }],
+      badge: { en: 'River Adventure · Full Gear', zh: '南松河水上探险', th: 'ล่องเรือคายัคแม่น้ำซอง', ko: '남송강 카약킹', lo: 'ພາຍເຮືອຄາຍັກແມ່ນ້ຳຊອງ' },
+      name: { en: 'Nam Song River Kayaking', zh: '南松河观景皮划艇', th: 'พายเรือคายัคแม่น้ำซอง', ko: '남송강 카약 투어', lo: 'ລ່ອງເຮືອຄາຍັກແມ່ນ້ຳຊອງ' },
+      desc: {
+        en: 'Guided kayak trip along scenic Nam Song River surrounded by Vang Vieng karst peaks. Price drops automatically for groups!',
+        zh: '泛舟翡翠南松河畔，穿梭万荣喀斯特绝美峰林（人数越多单价越划算，含救生衣与向导）。',
+        th: 'พายเรือคายัคชมวิวภูเขาหินปูนสองฝั่งแม่น้ำซอง พร้อมไกด์และชูชีพ (ยิ่งมาหลายคนยิ่งถูก)',
+        ko: '카르스트 봉우리를 따라 즐기는 남송강 가이드 카약 투어 (인원이 많을수록 할인 적용).',
+        lo: 'ພາຍເຮືອຄາຍັກຊົມວິວພູຫີນປູນຕາມລຳແມ່ນ້ຳຊອງ (ມາຫຼາຍຄົນລາຄາຍິ່ງຖືກລົງ).'
+      },
+      tierLabels: {
+        en: ['1 Pax: $55', '2–3 Pax: $30/pp', '4+ Pax: $20/pp'],
+        zh: ['1人: $55', '2–3人: $30/位', '4人+: $20/位'],
+        th: ['1 ท่าน: $55', '2–3 ท่าน: $30/คน', '4+ ท่าน: $20/คน'],
+        ko: ['1인: $55', '2–3인: $30/인', '4인+: $20/인'],
+        lo: ['1 ຄົນ: $55', '2–3 ຄົນ: $30/ຄົນ', '4+ ຄົນ: $20/ຄົນ']
+      },
+      fromTxt: { en: 'From $20 / pax', zh: '低至 $20 / 位起', th: 'เริ่มต้น $20 / ท่าน', ko: '최저 $20 / 1인', lo: 'ເລີ່ມຕົ້ນ $20 / ຄົນ' },
+      amSub: { en: '09:00 AM River Departure', zh: '上午 09:00 出发', th: 'รอบเช้า 09:00 น.', ko: '오전 09:00 출발', lo: 'ອອກເດີນທາງ 09:00' },
+      pmSub: { en: '13:30 PM Afternoon Trip', zh: '下午 13:30 出发', th: 'รอบบ่าย 13:30 น.', ko: '오후 13:30 출발', lo: 'ອອກເດີນທາງ 13:30' }
+    },
+    {
+      id: 'balloon',
+      img: 'assets/real_balloon.jpg',
+      flatPrice: 119,
+      badge: { en: '30 Mins Scenic Flight', zh: '高空约 30 分钟', th: 'บินชมวิว 30 นาที', ko: '30분 열기구 비행', lo: 'ບິນຊົມວິວ 30 ນາທີ' },
+      name: { en: 'Hot Air Balloon Over Vang Vieng', zh: '万荣全景热气球体验', th: 'ขึ้นบอลลูนชมวิววังเวียง', ko: '방비엥 열기구 투어', lo: 'ຂຶ້ນບານລູນຊົມວິວວັງວຽງ' },
+      desc: {
+        en: 'Unforgettable sunrise or sunset hot air balloon ride soaring over Vang Vieng valley. Free round-trip hotel pickup included.',
+        zh: '晨雾日出或金色晚霞中随热气球缓缓升空，360°俯瞰万荣田园河谷（含酒店往返接送）。',
+        th: 'ลอยบอลลูนชมพระอาทิตย์ขึ้นหรือตกเหนือหุบเขาวังเวียง รวมรถรับ-ส่งโรงแรมฟรี',
+        ko: '일출 또는 일몰 시간에 방비엥 계곡 위를 떠다니는 열기구 투어 (호텔 무료 픽업 포함).',
+        lo: 'ລອຍບານລູນຊົມຕາເວັນຂຶ້ນ ຫຼື ຕາເວັນຕົກ ເໜືອເມືອງວັງວຽງ ພ້ອມຮັບ-ສົ່ງຟຣີ.'
+      },
+      tierLabels: {
+        en: ['30 Mins Flight', 'Sunrise / Sunset', 'Hotel Transfer'],
+        zh: ['约30分钟飞行', '日出/日落场', '含酒店接送'],
+        th: ['บิน 30 นาที', 'เช้า / เย็น', 'ฟรีรับ-ส่ง'],
+        ko: ['30분 비행', '일출 / 일몰', '호텔 픽업 포함'],
+        lo: ['ບິນ 30 ນາທີ', 'ເຊົ້າ / ແລງ', 'ຮັບ-ສົ່ງຟຣີ']
+      },
+      fromTxt: { en: '$119 / pax', zh: '$119 / 位', th: '$119 / ท่าน', ko: '$119 / 1인', lo: '$119 / ຄົນ' },
+      amSub: { en: '05:30 AM Sunrise Pickup', zh: '05:30 日出早场接送', th: '05:30 รอบชมพระอาทิตย์ขึ้น', ko: '05:30 일출 픽업', lo: '05:30 ຮອບຕາເວັນຂຶ້ນ' },
+      pmSub: { en: '16:00 PM Sunset Pickup', zh: '16:00 日落夕阳接送', th: '16:00 รอบชมพระอาทิตย์ตก', ko: '16:00 일몰 픽업', lo: '16:00 ຮອບຕາເວັນຕົກ' }
+    },
+    {
+      id: 'paramotor',
+      img: 'assets/real_paramotor.jpg',
+      flatPrice: 119,
+      badge: { en: '15 Mins Tandem Flight', zh: '双人带飞 15 分钟', th: 'พารามอเตอร์ 15 นาที', ko: '15분 패러모터 비행', lo: 'ພາຣາມໍເຕີ 15 ນາທີ' },
+      name: { en: 'Tandem Paramotor Flight', zh: '万荣高空全景动力伞', th: 'พารามอเตอร์ชมวิววังเวียง', ko: '방비엥 패러모터 체험', lo: 'ຂີ່ພາຣາມໍເຕີຊົມວິວວັງວຽງ' },
+      desc: {
+        en: 'Fly with a certified pilot past dramatic limestone cliffs & Nam Song River. Thrilling yet smooth takeoff, hotel transfer included.',
+        zh: '专业飞行员一对一双人带飞，贴近万荣喀斯特悬崖与南松河低空翱翔（含酒店接送）。',
+        th: 'บินคู่กับนักบินมืออาชีพผ่านผาหินปูนและแม่น้ำซอง สนุกปลอดภัย รวมรถรับ-ส่งโรงแรม',
+        ko: '전문 조종사와 함께 절벽과 남송강 위를 나는 2인승 패러모터 (호텔 픽업 포함).',
+        lo: 'ບິນຄູ່ກັບນັກບິນມືອາຊີບຜ່ານຜາຫີນປູນ ແລະ ແມ່ນ້ຳຊອງ ພ້ອມຮັບ-ສົ່ງຟຣີ.'
+      },
+      tierLabels: {
+        en: ['15 Mins Flight', 'Certified Pilot', 'Hotel Transfer'],
+        zh: ['约15分钟航程', '持证飞行员', '含酒店接送'],
+        th: ['บิน 15 นาที', 'นักบินเชี่ยวชาญ', 'ฟรีรับ-ส่ง'],
+        ko: ['15분 비행', '전문 조종사', '호텔 픽업 포함'],
+        lo: ['ບິນ 15 ນາທີ', 'ນັກບິນຊຳນານ', 'ຮັບ-ສົ່ງຟຣີ']
+      },
+      fromTxt: { en: '$119 / pax', zh: '$119 / 位', th: '$119 / ท่าน', ko: '$119 / 1인', lo: '$119 / ຄົນ' },
+      amSub: { en: '06:00 AM Morning Flight', zh: '06:00 早场飞行接送', th: '06:00 รอบเช้า', ko: '06:00 오전 비행', lo: '06:00 ຮອບເຊົ້າ' },
+      pmSub: { en: '16:15 PM Sunset Flight', zh: '16:15 夕阳晚场接送', th: '16:15 รอบเย็น', ko: '16:15 일몰 비행', lo: '16:15 ຮອບແລງ' }
+    }
+  ]
+};
+
+const UI = {
+  en: {
+    brandSub: 'Official Tours & Flights · Ban Viengkeo',
+    navCta: 'Book Now →',
+    heroPill: '✨ VANG VIENG LOCAL OPERATOR · HORIZON COFFEE HOST',
+    heroH: 'Discover Beyond Boundaries in Vang Vieng',
+    heroP: 'Authentic Nam Song River kayaking, sunrise/sunset hot air balloons & scenic paramotor flights — instant confirmation directly with our local team.',
+    hb: ['✓ Operator Direct Pricing', '🚐 Hotel Pickup Included', '☕ Meet at Horizon Coffee'],
+    heroCta: 'Check Prices & Book Now ↓',
+    secH: 'Curated Vang Vieng Experiences',
+    secSub: 'Real local photos · Instant group tier calculator · No hidden fees',
+    btnSelect: 'Select & Calculate →',
+    moreNote: '📌 More Vang Vieng activities (Caving, Blue Lagoon & Tubing) will be added here as the remaining catalog is finalized.',
+    bookH: 'Reserve & Instant Guest Confirmation',
+    step1: '1. Choose Guests, Date & Preferred Slot',
+    step2: '2. Passenger Details & Confirmation Slip',
+    lblPax: 'Number of Guests',
+    perPerson: 'person',
+    weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    months: ['December 2026', 'January 2027'],
+    lblAm: '☀️ Morning Slot',
+    lblPm: '🌅 Sunset / Afternoon',
+    lblTourSel: 'Selected Activity',
+    lblName: 'Full Name',
+    lblHotel: 'Hotel / Guesthouse Pickup',
+    lblPhone: 'Your WhatsApp / Phone',
+    btnGen: '🎟️ Generate Booking Confirmation & Send',
+    rcBadge: '✓ GUEST BOOKING SLIP READY',
+    rcWa: '💬 Send Booking via WhatsApp',
+    rcEmail: '✉️ Email Copy',
+    hostH: 'Arthur Travel Desk @ Horizon Coffee',
+    hostP: 'Ban Viengkeo, Vang Vieng 10030, Laos · Direct WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Google Maps',
+    btnChat: '💬 Chat on WhatsApp'
+  },
+  zh: {
+    brandSub: '万荣当地直营体验 · Horizon Coffee 集合点',
+    navCta: '立即预订 →',
+    heroPill: '✨ 万荣本土直营 · HORIZON COFFEE 线下门店',
+    heroH: '探索无界奇境：万荣精品飞天与水上之旅',
+    heroP: '南松河全景皮划艇、日出/日落热气球、双人高空动力伞 — 实拍直订，秒出电子确认单。',
+    hb: ['✓ 运营商直营价', '🚐 含万荣酒店接送', '☕ Horizon Coffee 实体门店'],
+    heroCta: '在线算价并立即预约 ↓',
+    secH: '万荣精选户外 & 飞行体验',
+    secSub: '100% 实景拍摄 · 人数阶梯自动算价 · 绝无隐形消费',
+    btnSelect: '选这项目算价 →',
+    moreNote: '📌 更多万荣本地项目（溶洞探险、蓝色泻湖、轮胎漂流等）即将随完整清单陆续上线。',
+    bookH: '实时算价预订 & 秒出游客电子确认单',
+    step1: '1. 选择人数、出行日期与场次',
+    step2: '2. 填写联系方式并生成电子回执',
+    lblPax: '出行人数',
+    perPerson: '位',
+    weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+    months: ['2026年 12月', '2027年 1月'],
+    lblAm: '☀️ 早场 / 上午出发',
+    lblPm: '🌅 夕阳 / 下午出发',
+    lblTourSel: '已选活动项目',
+    lblName: '乘客姓名',
+    lblHotel: '万荣入住酒店（接送用）',
+    lblPhone: '您的 WhatsApp / 微信号或电话',
+    btnGen: '🎟️ 一键生成客人确认单并发送',
+    rcBadge: '✓ 预约电子回执已生成',
+    rcWa: '💬 立即发给商家 WhatsApp',
+    rcEmail: '✉️ 邮件备份发送',
+    hostH: 'Arthur Travel 线下接待点 @ Horizon Coffee',
+    hostP: '地址：Ban Viengkeo, Vang Vieng 10030 · WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 地图导航',
+    btnChat: '💬 联系店员咨询'
+  },
+  th: {
+    brandSub: 'ทัวร์วังเวียงโดยตรง · Ban Viengkeo',
+    navCta: 'จองเลย →',
+    heroPill: '✨ ผู้ให้บริการท้องถิ่น · หน้าร้าน HORIZON COFFEE',
+    heroH: 'ผจญภัยเหนือระดับที่วังเวียงกับ Arthur Travel',
+    heroP: 'พายเรือคายัคแม่น้ำซอง บอลลูนลมร้อนชมพระอาทิตย์ขึ้น-ตก และพารามอเตอร์ พร้อมรับใบยืนยันทันที',
+    hb: ['✓ ราคาตรงจากผู้ให้บริการ', '🚐 ฟรีรถรับ-ส่งโรงแรม', '☕ จุดนัดพบ Horizon Coffee'],
+    heroCta: 'เช็คราคาและจองเลย ↓',
+    secH: 'กิจกรรมยอดนิยมในวังเวียง',
+    secSub: 'ภาพจริงจากหน้างาน · คำนวณราคาตามจำนวนคนอัตโนมัติ',
+    btnSelect: 'เลือก & คำนวณราคา →',
+    moreNote: '📌 กิจกรรมอื่นๆ ในวังเวียง (บลูลากูน, ล่องห่วงยาง, ถ้ำ) กำลังทยอยอัปเดตเพิ่มเติมเร็วๆ นี้',
+    bookH: 'คำนวณราคา & ออกใบยืนยันการจองทันที',
+    step1: '1. เลือกจำนวนผู้เดินทาง วันที่ และรอบเวลา',
+    step2: '2. ข้อมูลติดต่อเพื่อรับใบยืนยัน',
+    lblPax: 'จำนวนผู้เดินทาง',
+    perPerson: 'ท่าน',
+    weekdays: ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'],
+    months: ['ธันวาคม 2026', 'มกราคม 2027'],
+    lblAm: '☀️ รอบเช้า',
+    lblPm: '🌅 รอบบ่าย / เย็น',
+    lblTourSel: 'กิจกรรมที่เลือก',
+    lblName: 'ชื่อ-นามสกุล',
+    lblHotel: 'โรงแรมสำหรับรับ-ส่ง',
+    lblPhone: 'เบอร์ WhatsApp / โทรศัพท์',
+    btnGen: '🎟️ สร้างใบยืนยันและส่งจองทันที',
+    rcBadge: '✓ ใบยืนยันการจองพร้อมส่ง',
+    rcWa: '💬 ส่งข้อมูลจองผ่าน WhatsApp',
+    rcEmail: '✉️ ส่งสำเนาทางอีเมล',
+    hostH: 'เคาน์เตอร์ Arthur Travel @ Horizon Coffee',
+    hostP: 'Ban Viengkeo, Vang Vieng 10030, Laos · WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 แผนที่ร้าน',
+    btnChat: '💬 แชท WhatsApp'
+  },
+  ko: {
+    brandSub: '방비엥 직영 투어 · Ban Viengkeo',
+    navCta: '지금 예약 →',
+    heroPill: '✨ 방비엥 현지 직영 · HORIZON COFFEE 미팅 포인트',
+    heroH: '방비엥에서 만나는 특별한 모험',
+    heroP: '남송강 카약, 일출/일몰 열기구, 파노라마 패러모터 — 인원별 즉시 견적 및 간편 확정.',
+    hb: ['✓ 현지 직영 특가', '🚐 호텔 무료 픽업/샌딩', '☕ Horizon Coffee 미팅'],
+    heroCta: '요금 계산 및 예약 ↓',
+    secH: '방비엥 인기 액티비티',
+    secSub: '100% 실제 사진 · 인원별 자동 할인 계산기',
+    btnSelect: '선택 및 요금 계산 →',
+    moreNote: '📌 블루라군, 동굴 튜빙 등 추가 투어 상품도 곧 업데이트될 예정입니다.',
+    bookH: '실시간 요금 계산 및 예약 확인증 발급',
+    step1: '1. 인원, 날짜 및 시간대 선택',
+    step2: '2. 예약자 정보 및 확인증 발급',
+    lblPax: '예약 인원',
+    perPerson: '인',
+    weekdays: ['월', '화', '수', '목', '금', '토', '일'],
+    months: ['2026년 12월', '2027년 1월'],
+    lblAm: '☀️ 오전 타임',
+    lblPm: '🌅 오후 / 일몰 타임',
+    lblTourSel: '선택한 투어',
+    lblName: '예약자 성함',
+    lblHotel: '방비엥 픽업 호텔명',
+    lblPhone: 'WhatsApp / 연락처',
+    btnGen: '🎟️ 예약 확인증 생성 및 전송',
+    rcBadge: '✓ 예약 요청 확인증 발급 완료',
+    rcWa: '💬 WhatsApp으로 즉시 전송',
+    rcEmail: '✉️ 이메일 사본 받기',
+    hostH: 'Arthur Travel 데스크 @ Horizon Coffee',
+    hostP: 'Ban Viengkeo, Vang Vieng 10030 · WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 구글 지도 보기',
+    btnChat: '💬 WhatsApp 문의'
+  },
+  lo: {
+    brandSub: 'ທົວວັງວຽງໂດຍກົງ · Ban Viengkeo',
+    navCta: 'ຈອງເລີຍ →',
+    heroPill: '✨ ບໍລິການທ້ອງຖິ່ນໂດຍກົງ · ຮ້ານ HORIZON COFFEE',
+    heroH: 'ສຳຜັດປະສົບການສຸດພິເສດທີ່ວັງວຽງ',
+    heroP: 'ພາຍເຮືອຄາຍັກແມ່ນ້ຳຊອງ, ຂຶ້ນບານລູນ ແລະ ພາຣາມໍເຕີ — ຄຳນວນລາຄາ ແລະ ຮັບໃບຢືນຢັນທັນທີ.',
+    hb: ['✓ ລາຄາໂດຍກົງບໍ່ຜ່ານນາຍໜ້າ', '🚐 ຮັບ-ສົ່ງໂຮງແຮມຟຣີ', '☕ ຈຸດນັດພົບ Horizon Coffee'],
+    heroCta: 'ກວດລາຄາ & ຈອງເລີຍ ↓',
+    secH: 'ກິດຈະກຳແນະນຳທີ່ວັງວຽງ',
+    secSub: 'ຮູບພາບຕົວຈິງ 100% · ຄຳນວນລາຄາຕາມຈຳນວນຄົນອັດຕະໂນມັດ',
+    btnSelect: 'ເລືອກ & ຄຳນວນລາຄາ →',
+    moreNote: '📌 ກິດຈະກຳອື່ນໆ (ບລູລາກູນ, ລອດຖ້ຳ) ຈະອັບເດດເພີ່ມເຕີມໃນໄວໆນີ້.',
+    bookH: 'ຈອງ ແລະ ອອກໃບຢືນຢັນການຈອງທັນທີ',
+    step1: '1. ເລືອກຈຳນວນຄົນ, ວັນທີ ແລະ ເວລາ',
+    step2: '2. ຂໍ້ມູນຜູ້ຈອງ & ໃບຢືນຢັນ',
+    lblPax: 'ຈຳນວນຜູ້ເດີນທາງ',
+    perPerson: 'ຄົນ',
+    weekdays: ['ຈ.', 'ອ.', 'ພ.', 'ພຫ.', 'ສ.', 'ສ.', 'ອາ.'],
+    months: ['ທັນວາ 2026', 'ມັງກອນ 2027'],
+    lblAm: '☀️ ຮອບເຊົ້າ',
+    lblPm: '🌅 ຮອບບ່າຍ / ແລງ',
+    lblTourSel: 'ກິດຈະກຳທີ່ເລືອກ',
+    lblName: 'ຊື່ ແລະ ນາມສະກຸນ',
+    lblHotel: 'ຊື່ໂຮງແຮມສຳລັບຮັບ-ສົ່ງ',
+    lblPhone: 'ເບີ WhatsApp / ໂທລະສັບ',
+    btnGen: '🎟️ ສ້າງໃບຢືນຢັນ & ສົ່ງການຈອງ',
+    rcBadge: '✓ ໃບຢືນຢັນການຈອງພ້ອມສົ່ງແລ້ວ',
+    rcWa: '💬 ສົ່ງຜ່ານ WhatsApp ດຽວນີ້',
+    rcEmail: '✉️ ສົ່ງສຳເນົາທາງອີເມວ',
+    hostH: 'ຈຸດບໍລິການ Arthur Travel @ Horizon Coffee',
+    hostP: 'Ban Viengkeo, Vang Vieng 10030 · WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Google Maps',
+    btnChat: '💬 ແຊັດ WhatsApp'
+  }
+};
+
+const CAL_MONTHS = [
+  { year: 2026, mNameIdx: 0, mShort: 'Dec', startOffset: 1, days: 31, minDay: 15 },
+  { year: 2027, mNameIdx: 1, mShort: 'Jan', startOffset: 4, days: 31, minDay: 1 }
+];
+
+let curLang = 'en';
+let curTourIdx = 0;
+let curPax = 2;
+let curMonthIdx = 0;
+let curDay = 15;
+let curSlot = 'am';
+let lastBookingText = '';
+
+if (!SITE_CONFIG.previewMode) {
+  document.getElementById('preview-bar').classList.add('hidden');
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function calcTourPricing(tour, pax) {
+  if (tour.flatPrice) {
+    return { unit: tour.flatPrice, total: tour.flatPrice * pax, tierNote: '' };
+  }
+  const tier = tour.tiers.find(t => pax >= t.min) || tour.tiers[tour.tiers.length - 1];
+  return { unit: tier.price, total: tier.price * pax, tierNote: `${pax} Pax Tier` };
+}
+
+function renderTours() {
+  const u = UI[curLang];
+  document.getElementById('tours-grid').innerHTML = SITE_CONFIG.tours.map((t, idx) => `
+    <div class="tour-card ${idx === curTourIdx ? 'active-tour' : ''}">
+      <div class="tc-media">
+        <img src="${t.img}" alt="${t.name[curLang]}">
+        <span class="tc-badge">${t.badge[curLang]}</span>
+      </div>
+      <div class="tc-body">
+        <h3>${t.name[curLang]}</h3>
+        <p>${t.desc[curLang]}</p>
+        <div class="tier-pills">
+          ${t.tierLabels[curLang].map(lb => `<span class="tier-pill">${lb}</span>`).join('')}
+        </div>
+        <div class="tc-foot">
+          <div class="tc-price">${t.fromTxt[curLang]}</div>
+          <button class="tc-btn" type="button" onclick="pickTourScroll(${idx})">${u.btnSelect}</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const sel = document.getElementById('sel-tour');
+  sel.innerHTML = SITE_CONFIG.tours.map(t => `<option>${t.name[curLang]}</option>`).join('');
+  sel.selectedIndex = curTourIdx;
+  updateLiveSummary();
+}
+
+function updateLiveSummary() {
+  const u = UI[curLang];
+  const t = SITE_CONFIG.tours[curTourIdx];
+  const pr = calcTourPricing(t, curPax);
+  document.getElementById('sel-tour-badge').textContent = `${t.name[curLang]} · $${pr.total}`;
+  document.getElementById('pax-val').textContent = curPax;
+  document.getElementById('live-total').textContent = `$${pr.total}`;
+  document.getElementById('live-unit').textContent = `$${pr.unit} / ${u.perPerson}`;
+  document.getElementById('sub-am').textContent = t.amSub[curLang];
+  document.getElementById('sub-pm').textContent = t.pmSub[curLang];
+}
+
+function pickTourScroll(idx) {
+  selectTour(idx);
+  document.getElementById('book-now').scrollIntoView({ behavior: 'smooth' });
+}
+
+function selectTour(idx) {
+  curTourIdx = idx;
+  renderTours();
+}
+
+function changePax(delta) {
+  curPax = Math.max(1, Math.min(15, curPax + delta));
+  updateLiveSummary();
+}
+
+function renderCalendar() {
+  const u = UI[curLang];
+  const cm = CAL_MONTHS[curMonthIdx];
+  document.getElementById('cal-month').textContent = u.months[cm.mNameIdx];
+  document.getElementById('cal-weekdays').innerHTML = u.weekdays.map(w => `<span>${w}</span>`).join('');
+
+  const cells = [];
+  for (let i = 0; i < cm.startOffset; i++) {
+    cells.push(`<div class="cal-day disabled"></div>`);
+  }
+  for (let d = 1; d <= cm.days; d++) {
+    const dis = d < cm.minDay;
+    const cls = 'cal-day' + (dis ? ' disabled' : (d === curDay ? ' selected' : ''));
+    const clk = dis ? '' : `onclick="selectDay(${d})"`;
+    cells.push(`<div class="${cls}" ${clk}>${d}</div>`);
+  }
+  document.getElementById('cal-days').innerHTML = cells.join('');
+}
+
+function shiftMonth(delta) {
+  const nxt = curMonthIdx + delta;
+  if (nxt < 0 || nxt >= CAL_MONTHS.length) return;
+  curMonthIdx = nxt;
+  curDay = CAL_MONTHS[curMonthIdx].minDay;
+  renderCalendar();
+}
+
+function selectDay(d) {
+  curDay = d;
+  renderCalendar();
+}
+
+function selectSlot(sl) {
+  curSlot = sl;
+  document.getElementById('slot-am').classList.toggle('active', sl === 'am');
+  document.getElementById('slot-pm').classList.toggle('active', sl === 'pm');
+}
+
+function setLang(code, btn) {
+  curLang = code;
+  document.querySelectorAll('.lp').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const u = UI[code];
+  document.getElementById('brand-sub').textContent = u.brandSub;
+  document.getElementById('nav-cta').textContent = u.navCta;
+  document.getElementById('hero-pill').textContent = u.heroPill;
+  document.getElementById('hero-h').textContent = u.heroH;
+  document.getElementById('hero-p').textContent = u.heroP;
+  u.hb.forEach((txt, i) => document.getElementById('hb-' + (i + 1)).textContent = txt);
+  document.getElementById('hero-cta').textContent = u.heroCta;
+  document.getElementById('sec-h').textContent = u.secH;
+  document.getElementById('sec-sub').textContent = u.secSub;
+  document.getElementById('more-note').textContent = u.moreNote;
+  document.getElementById('book-h').textContent = u.bookH;
+  document.getElementById('lbl-step1').textContent = u.step1;
+  document.getElementById('lbl-step2').textContent = u.step2;
+  document.getElementById('lbl-pax').textContent = u.lblPax;
+  document.getElementById('lbl-am').textContent = u.lblAm;
+  document.getElementById('lbl-pm').textContent = u.lblPm;
+  document.getElementById('lbl-tour-sel').textContent = u.lblTourSel;
+  document.getElementById('lbl-name').textContent = u.lblName;
+  document.getElementById('lbl-hotel').textContent = u.lblHotel;
+  document.getElementById('lbl-phone').textContent = u.lblPhone;
+  document.getElementById('btn-generate').textContent = u.btnGen;
+  document.getElementById('rc-badge').textContent = u.rcBadge;
+  document.getElementById('rc-wa-link').textContent = u.rcWa;
+  document.getElementById('rc-email-btn').textContent = u.rcEmail;
+  document.getElementById('host-h').textContent = u.hostH;
+  document.getElementById('host-p').textContent = u.hostP;
+  document.getElementById('btn-map').textContent = u.btnMap;
+  document.getElementById('btn-chat').textContent = u.btnChat;
+  renderTours();
+  renderCalendar();
+}
+
+function generateReceipt() {
+  const t = SITE_CONFIG.tours[curTourIdx];
+  const cm = CAL_MONTHS[curMonthIdx];
+  const pr = calcTourPricing(t, curPax);
+  const slotTxt = curSlot === 'am' ? t.amSub.en : t.pmSub.en;
+  const gName = document.getElementById('in-name').value.trim() || 'Valued Guest';
+  const hotel = document.getElementById('in-hotel').value.trim() || 'Horizon Coffee (Ban Viengkeo)';
+  const phone = document.getElementById('in-phone').value.trim() || 'Provided via WhatsApp';
+  const ref = `AT-${cm.year}${String(curDay).padStart(2,'0')}-${Math.floor(100 + Math.random()*899)}`;
+  const dateStr = `${cm.mShort} ${curDay}, ${cm.year}`;
+
+  document.getElementById('rc-id').textContent = `REF: ${ref}`;
+  document.getElementById('rc-rows').innerHTML = `
+    <div><strong>Activity:</strong> ${esc(t.name[curLang])}</div>
+    <div><strong>Date &amp; Slot:</strong> ${esc(dateStr)} · ${esc(slotTxt)}</div>
+    <div><strong>Guests &amp; Total:</strong> ${curPax} Pax ($${pr.unit}/pp) = <strong style="color:#784E36;">$${pr.total} USD</strong></div>
+    <div><strong>Guest Name:</strong> ${esc(gName)} · <strong>Contact:</strong> ${esc(phone)}</div>
+    <div><strong>Pickup Point:</strong> ${esc(hotel)}</div>
+  `;
+
+  lastBookingText = [
+    `Hello Arthur Travel! Booking Request [${ref}]:`,
+    `- Activity: ${t.name.en}`,
+    `- Date: ${dateStr} (${slotTxt})`,
+    `- Guests: ${curPax} Pax ($${pr.unit}/pax) => Total: $${pr.total} USD`,
+    `- Name: ${gName}`,
+    `- Pickup Hotel: ${hotel}`,
+    `- Contact: ${phone}`
+  ].join('\n');
+
+  document.getElementById('rc-wa-link').href = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(lastBookingText)}`;
+  const card = document.getElementById('receipt-card');
+  card.classList.add('open');
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function openEmailSummary() {
+  if (!SITE_CONFIG.notifyEmail) {
+    alert('Test Sandbox Mode: Email delivery link will point to your business email once you confirm which email address should receive guest bookings!');
+    return;
+  }
+  const subj = encodeURIComponent('Arthur Travel Booking Request');
+  window.location.href = `mailto:${SITE_CONFIG.notifyEmail}?subject=${subj}&body=${encodeURIComponent(lastBookingText)}`;
+}
+
+renderTours();
+renderCalendar();
+</script>
+</body>
+</html>
