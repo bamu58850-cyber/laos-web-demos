@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Souksakhon Buggy &amp; Motorbike · Vang Vieng Rental</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --navy: #0f172a;
+    --slate: #1e293b;
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --red-soft: #fef2f2;
+    --gold: #f59e0b;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Malgun Gothic", "Leelawadee UI", "DokChampa", sans-serif;
+    line-height: 1.48;
+  }
+
+  /* Sandbox preview protection bar */
+  .preview-bar {
+    background: linear-gradient(90deg, #991b1b, #dc2626, #ea580c);
+    color: #fff;
+    text-align: center;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    border-bottom: 1.5px solid #fbbf24;
+  }
+  .preview-bar.hidden { display: none; }
+  .preview-bar strong { color: #fef08a; }
+
+  /* Sticky navigation */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2.5px solid var(--red);
+    padding: 10px 16px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+  }
+  .topbar-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #dc2626, #f59e0b);
+    color: #fff; font-weight: 900; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
+  }
+  .brand-txt { min-width: 0; }
+  .brand-txt strong {
+    display: block; font-size: 15px; color: var(--navy); font-weight: 900;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-txt span {
+    display: block; font-size: 11px; color: var(--muted); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lang-wrap { position: relative; }
+  .lang-btn {
+    border: 1.5px solid var(--navy); background: #fff; color: var(--navy);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+  }
+  .lang-dd {
+    display: none; position: absolute; right: 0; top: 40px; min-width: 148px;
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 5px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16); z-index: 90;
+  }
+  .lang-dd.open { display: block; }
+  .lang-opt {
+    display: block; width: 100%; text-align: left; border: none; background: transparent;
+    padding: 8px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; color: var(--ink);
+  }
+  .lang-opt.active, .lang-opt:hover { background: var(--red-soft); color: var(--red); }
+
+  /* Hero section */
+  .hero-wrap { max-width: 1080px; margin: 14px auto 0; padding: 0 14px; }
+  .hero {
+    display: flex; flex-direction: row; align-items: stretch;
+    border-radius: 18px; overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    border: 1.5px solid #cbd5e1;
+  }
+  .hero-media {
+    flex: 0 0 48%; position: relative; min-height: 245px; background: #0f172a; cursor: zoom-in;
+  }
+  .hero-media img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center center; display: block;
+  }
+  .hero-inner {
+    flex: 1; padding: 22px 22px; display: flex; flex-direction: column; justify-content: center; min-width: 0;
+  }
+  .hero-pill {
+    display: inline-block; align-self: flex-start; background: #fbbf24; color: #111827;
+    font-size: 10.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 25px; font-weight: 900; line-height: 1.18; color: #fff; }
+  .hero p { margin: 0 0 15px; font-size: 13px; color: #cbd5e1; font-weight: 500; line-height: 1.48; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #fff; text-decoration: none;
+    padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 13px;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.42);
+  }
+  .hero-call {
+    display: inline-block; background: rgba(255, 255, 255, 0.12); color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.28); text-decoration: none;
+    padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  }
+  @media (max-width: 680px) {
+    .hero { flex-direction: column; }
+    .hero-media { flex: none; height: 220px; min-height: 220px; }
+    .hero-inner { padding: 16px 16px 18px; }
+    .hero h1 { font-size: 21px; }
+    .hero p { font-size: 12.5px; }
+  }
+
+  /* Main container */
+  .container { max-width: 1080px; margin: 0 auto; padding: 14px 14px 32px; }
+  .trust-strip {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px;
+  }
+  .t-pill {
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px;
+    padding: 5px 11px; font-size: 11.5px; font-weight: 700; color: #1e293b;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .sec-title {
+    margin: 0 0 12px; font-size: 18px; font-weight: 900; color: var(--navy);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-title::before {
+    content: ""; width: 4.5px; height: 18px; border-radius: 3px;
+    background: linear-gradient(180deg, var(--red), var(--gold));
+    display: inline-block; flex-shrink: 0;
+  }
+
+  /* Fleet cards */
+  .fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+  @media (max-width: 860px) { .fleet-grid { grid-template-columns: 1fr; } }
+
+  .vcard {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    display: flex; flex-direction: column;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .vcard.active-card {
+    border-color: var(--red);
+    box-shadow: 0 10px 26px rgba(220, 38, 38, 0.14);
+  }
+  .vcard-img {
+    position: relative; height: 250px; background: #e2e8f0; cursor: zoom-in; overflow: hidden;
+  }
+  .vcard-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .25s ease;
+  }
+  .vcard-img:hover img { transform: scale(1.03); }
+  .vbadge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    background: rgba(15, 23, 42, 0.88); color: #fbbf24;
+    padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  }
+  .vzoom {
+    position: absolute; bottom: 8px; right: 8px; z-index: 2;
+    background: rgba(15, 23, 42, 0.72); color: #fff;
+    padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  }
+  .vbody { padding: 13px 14px 14px; flex: 1; display: flex; flex-direction: column; }
+  .vbody h3 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: var(--navy); }
+  .vdesc { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+
+  .dur-label { font-size: 11px; font-weight: 800; color: #334155; margin-bottom: 6px; }
+  .dur-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .dur-btn {
+    border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e293b;
+    padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    transition: all .14s;
+  }
+  .dur-btn.active {
+    background: var(--red); color: #fff; border-color: var(--red);
+    box-shadow: 0 3px 9px rgba(220, 38, 38, 0.25);
+  }
+
+  .vfoot {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .vprice { font-size: 18.5px; font-weight: 900; color: var(--red); line-height: 1.15; }
+  .vprice small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .book-btn {
+    background: var(--green); color: #fff; border: none; border-radius: 999px;
+    padding: 8px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .book-btn:hover { background: var(--green-dark); }
+
+  /* Gallery */
+  .gallery-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px;
+  }
+  @media (max-width: 780px) { .gallery-row { grid-template-columns: repeat(2, 1fr); } }
+  .gitem {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); cursor: zoom-in;
+  }
+  .gitem img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .gitem div { padding: 7px 9px; font-size: 11.5px; font-weight: 700; color: #334155; }
+
+  /* Booking panel */
+  .book-panel {
+    background: #ffffff;
+    border: 2px solid var(--red);
+    border-radius: 18px; padding: 18px;
+    box-shadow: 0 10px 26px rgba(220, 38, 38, 0.08);
+    margin-bottom: 20px;
+  }
+  .book-head {
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .book-head strong { display: block; font-size: 18px; color: var(--navy); font-weight: 900; }
+  .book-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+  .total-chip {
+    background: var(--red-soft); border: 1.5px solid #fecaca; border-radius: 12px;
+    padding: 8px 13px; text-align: right; min-width: 150px;
+  }
+  .total-chip small { display: block; font-size: 10.5px; color: #991b1b; font-weight: 700; }
+  .total-chip strong { font-size: 19px; color: var(--red); font-weight: 900; }
+
+  .bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 14px; }
+  @media (max-width: 720px) { .bgrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .bgrid { grid-template-columns: 1fr; } }
+  .field label { display: block; font-size: 11.5px; font-weight: 800; color: #334155; margin-bottom: 4px; }
+  .field select, .field input {
+    width: 100%; padding: 9px 10px; border: 1.5px solid #cbd5e1;
+    border-radius: 9px; font-size: 13px; background: #fff; color: var(--ink);
+  }
+  .field select:focus, .field input:focus { outline: none; border-color: var(--red); }
+
+  .wa-btn {
+    width: 100%; background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #fff;
+    border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+  }
+  .wa-btn:hover { filter: brightness(1.04); }
+
+  /* Guest confirmation receipt card */
+  .receipt-card {
+    display: none; margin-top: 14px; background: #f0fdf4; border: 2px solid var(--green);
+    border-radius: 14px; padding: 14px 16px; color: #14532d;
+  }
+  .receipt-card.open { display: block; }
+  .rc-top {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px dashed #86efac;
+  }
+  .rc-top strong { font-size: 14.5px; color: #14532d; }
+  .rc-ref {
+    background: #166534; color: #fff; font-size: 11px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .rc-rows { font-size: 13px; line-height: 1.65; margin-bottom: 12px; }
+  .rc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rc-wa-link {
+    flex: 1; min-width: 210px; text-align: center; text-decoration: none;
+    background: #16a34a; color: #fff; padding: 10px 14px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 900;
+  }
+  .rc-copy-btn {
+    background: #fff; color: #166534; border: 1.5px solid #16a34a;
+    padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+
+  /* Terms & location card */
+  .info-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px; }
+  @media (max-width: 720px) { .info-grid { grid-template-columns: 1fr; } }
+  .info-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  .info-card h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--navy); font-weight: 900; }
+  .terms-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #334155; line-height: 1.65; }
+  .shop-contact { font-size: 12.5px; color: #334155; line-height: 1.65; margin-bottom: 10px; }
+  .map-btn {
+    display: inline-block; text-decoration: none;
+    background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 800;
+  }
+
+  footer {
+    text-align: center; padding: 14px 14px 26px; font-size: 11.5px; color: #64748b;
+  }
+
+  /* Lightbox modal */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 120;
+    background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner { position: relative; max-width: 920px; width: 100%; text-align: center; }
+  .lb-inner img {
+    max-width: 100%; max-height: 82vh; border-radius: 12px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+  }
+  .lb-cap { color: #f8fafc; font-size: 13px; font-weight: 700; margin-top: 8px; }
+  .lb-close {
+    position: absolute; top: -12px; right: -6px; width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid #fff; background: var(--red); color: #fff;
+    font-size: 18px; font-weight: 900; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="preview-bar">
+  ✨ <strong>LIVE SANDBOX TEST PREVIEW</strong> · Souksakhon Buggy &amp; Motorbike Vang Vieng · Clean Official Link Unlocks Upon Confirmation
+</div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <div class="brand-badge">SM</div>
+      <div class="brand-txt">
+        <strong>Souksakhon Buggy &amp; Bike</strong>
+        <span id="brand-sub">Vang Vieng · Real Fleet · Instant WhatsApp</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn" onclick="toggleLang()">🌐 English ▾</button>
+        <div class="lang-dd" id="lang-dd">
+          <button class="lang-opt active" onclick="setLang('en','English')">English</button>
+          <button class="lang-opt" onclick="setLang('zh','中文')">中文</button>
+          <button class="lang-opt" onclick="setLang('th','ไทย')">ไทย</button>
+          <button class="lang-opt" onclick="setLang('ko','한국어')">한국어</button>
+          <button class="lang-opt" onclick="setLang('lo','ລາວ')">ລາວ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hero-wrap" id="top">
+  <section class="hero">
+    <div class="hero-media" onclick="openLightbox('assets/buggy_2seat_green_car.jpg', UI[curLang].title)">
+      <img src="assets/buggy_2seat_green_car.jpg" alt="Souksakhon Brand-New Big Buggy">
+    </div>
+    <div class="hero-inner">
+      <span class="hero-pill" id="hero-pill">⭐ 4.6 RATED · BRAND-NEW RECARO BUGGIES</span>
+      <h1 id="hero-title">Off-Road Buggy &amp; Motorbike Rental</h1>
+      <p id="hero-desc">Brand-new 2-seat &amp; 4-seat big buggies with wrapped Recaro sport seats + clean Honda Click 125i / Scoopy automatic fleet in Vang Vieng.</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#book-box" id="hero-cta">Reserve Your Ride →</a>
+        <a class="hero-call" href="https://wa.me/8562055752333" target="_blank" rel="noopener">💬 +856 20 55 752 333</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="container">
+  <div class="trust-strip" id="trust-strip"></div>
+
+  <h2 class="sec-title" id="sec-fleet">Choose Your Ride &amp; Duration</h2>
+  <div class="fleet-grid" id="fleet-grid"></div>
+
+  <h2 class="sec-title" id="sec-gallery">Real Shop &amp; Fleet Gallery</h2>
+  <div class="gallery-row" id="gallery-row"></div>
+
+  <div class="book-panel" id="book-box">
+    <div class="book-head">
+      <div>
+        <strong id="book-title">Reserve Your Bike or Buggy on WhatsApp</strong>
+        <p id="book-sub">Pick vehicle, duration, quantity &amp; date — instant booking card + direct WhatsApp to owner.</p>
+      </div>
+      <div class="total-chip">
+        <small id="lbl-est">Estimated Total</small>
+        <strong id="live-total">600,000 KIP</strong>
+      </div>
+    </div>
+
+    <div class="bgrid">
+      <div class="field">
+        <label id="lbl-veh">Vehicle</label>
+        <select id="sel-veh" onchange="onVehChange()"></select>
+      </div>
+      <div class="field">
+        <label id="lbl-dur">Duration / Rate</label>
+        <select id="sel-dur" onchange="updateTotal()"></select>
+      </div>
+      <div class="field">
+        <label id="lbl-qty">Quantity</label>
+        <select id="sel-qty" onchange="updateTotal()">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="lbl-date">Pickup Date</label>
+        <input type="date" id="inp-date">
+      </div>
+      <div class="field">
+        <label id="lbl-time">Pickup Time</label>
+        <select id="sel-time">
+          <option value="08:30">08:30</option>
+          <option value="09:00" selected>09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="lbl-dep">Deposit Option</label>
+        <select id="sel-dep"></select>
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom: 12px;">
+      <label id="lbl-name">Guest Name / Hotel (Optional)</label>
+      <input type="text" id="inp-name" placeholder="e.g. Alex / Riverside Hotel">
+    </div>
+
+    <button class="wa-btn" id="btn-wa" onclick="buildBookingCard()">💬 Confirm &amp; Generate WhatsApp Booking</button>
+
+    <div class="receipt-card" id="receipt-card">
+      <div class="rc-top">
+        <strong id="rc-title">✅ Guest Booking Confirmation Card</strong>
+        <span class="rc-ref" id="rc-ref">REF: SK-000</span>
+      </div>
+      <div class="rc-rows" id="rc-rows"></div>
+      <div class="rc-actions">
+        <a class="rc-wa-link" id="rc-wa-link" href="#" target="_blank" rel="noopener">📲 Send to Shop WhatsApp Now →</a>
+        <button class="rc-copy-btn" id="rc-copy-btn" onclick="copyBookingText()">📋 Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4 id="terms-title">📌 Rental Terms &amp; Good to Know</h4>
+      <ul class="terms-list" id="terms-list"></ul>
+    </div>
+    <div class="info-card">
+      <h4 id="shop-title">📍 Souksakhon Shop &amp; Contact</h4>
+      <div class="shop-contact" id="shop-contact"></div>
+      <a class="map-btn" id="map-btn" href="https://www.google.com/maps/search/?api=1&query=Souksakone+Motorbike+Buggy+Vang+Vieng" target="_blank" rel="noopener">🗺️ Open on Google Maps →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span id="footer-txt">Souksakhon Buggy &amp; Motorbike Rental · Vang Vieng, Laos · Tel: 020 5532 5530 / 5575 2333</span>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox()">×</button>
+    <img id="lb-img" src="" alt="">
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+const SITE_CONFIG = {
+  previewMode: new URLSearchParams(window.location.search).get('preview') !== '0',
+  whatsapp: '8562055752333',
+  vehicles: [
+    {
+      id: 'buggy2',
+      img: 'assets/buggy_2seat_yellow_car.jpg',
+      pos: 'center 22%',
+      badge: { en: '2-Seat Big Size', zh: '2座大号越野车', th: 'บักกี้ใหญ่ 2 ที่นั่ง', ko: '2인승 빅 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 2 ບ່ອນນັ່ງ' },
+      title: { en: 'Buggy Car · 2-Seat Big Size', zh: '2座大号越野 Buggy', th: 'รถบักกี้ใหญ่ 2 ที่นั่ง', ko: '2인승 대형 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 2 ບ່ອນນັ່ງ' },
+      desc: {
+        en: 'Brand-new 2-seaters with wrapped Recaro sport seats & 4-point harness.',
+        zh: '全新黄红/绿红大号2座越野车，配 Recaro 运动桶椅与四点安全带。',
+        th: 'รถบักกี้ใหญ่สีสดใหม่ พร้อมเบาะแข่ง Recaro และเข็มขัดนิรภัย',
+        ko: '신형 레카로 스포츠 시트와 안전벨트 장착 대형 2인승 버기카',
+        lo: 'ລົດບັກກີ້ລຸ້ນໃໝ່ ບ່ອນນັ່ງສະປອດ Recaro ພ້ອມສາຍຮັດນິລະໄພ'
+      },
+      rates: [
+        { lbl: '2H', desc: { en: '2 Hours', zh: '2 小时', th: '2 ชั่วโมง', ko: '2시간', lo: '2 ຊົ່ວໂມງ' }, kip: 600000 },
+        { lbl: '3H', desc: { en: '3 Hours', zh: '3 小时', th: '3 ชั่วโมง', ko: '3시간', lo: '3 ຊົ່ວໂມງ' }, kip: 800000 },
+        { lbl: '4H', desc: { en: '4 Hours', zh: '4 小时', th: '4 ชั่วโมง', ko: '4시간', lo: '4 ຊົ່ວໂມງ' }, kip: 900000 },
+        { lbl: '5H', desc: { en: '5 Hours', zh: '5 小时', th: '5 ชั่วโมง', ko: '5시간', lo: '5 ຊົ່ວໂມງ' }, kip: 1100000 },
+        { lbl: '6H', desc: { en: '6 Hours', zh: '6 小时', th: '6 ชั่วโมง', ko: '6시간', lo: '6 ຊົ່ວໂມງ' }, kip: 1300000 }
+      ],
+      selectedIdx: 0
+    },
+    {
+      id: 'buggy4',
+      img: 'assets/buggy_4seat_action_car.jpg',
+      pos: 'center 25%',
+      badge: { en: '4-Seat Big Size', zh: '4座家庭/好友款', th: 'บักกี้ใหญ่ 4 ที่นั่ง', ko: '4인승 빅 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 4 ບ່ອນນັ່ງ' },
+      title: { en: 'Buggy Car · 4-Seat Big Size', zh: '4座大号越野 Buggy', th: 'รถบักกี้ใหญ่ 4 ที่นั่ง', ko: '4인승 대형 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 4 ບ່ອນນັ່ງ' },
+      desc: {
+        en: 'Spacious red & blue 4-seater built for friends & Blue Lagoon loops.',
+        zh: '宽敞红蓝四座大越野，好友或家庭结伴前往蓝色泻湖超拉风。',
+        th: 'บักกี้ 4 ที่นั่งกว้างขวาง เหมาะสำหรับกลุ่มเพื่อนและครอบครัวไปบลูลากูน',
+        ko: '친구·가족과 블루라군 투어에 딱 맞는 4인승 대형 버기카',
+        lo: 'ລົດບັກກີ້ 4 ບ່ອນນັ່ງກວ້າງຂວາງ ເໝາະກັບໝູ່ຄູ່ ແລະ ຄອບຄົວ'
+      },
+      rates: [
+        { lbl: '2H', desc: { en: '2 Hours', zh: '2 小时', th: '2 ชั่วโมง', ko: '2시간', lo: '2 ຊົ່ວໂມງ' }, kip: 800000 },
+        { lbl: '3H', desc: { en: '3 Hours', zh: '3 小时', th: '3 ชั่วโมง', ko: '3시간', lo: '3 ຊົ່ວໂມງ' }, kip: 900000 },
+        { lbl: '4H', desc: { en: '4 Hours', zh: '4 小时', th: '4 ชั่วโมง', ko: '4시간', lo: '4 ຊົ່ວໂມງ' }, kip: 1100000 },
+        { lbl: '5H', desc: { en: '5 Hours', zh: '5 小时', th: '5 ชั่วโมง', ko: '5시간', lo: '5 ຊົ່ວໂມງ' }, kip: 1300000 },
+        { lbl: '6H', desc: { en: '6 Hours', zh: '6 小时', th: '6 ชั่วโมง', ko: '6시간', lo: '6 ຊົ່ວໂມງ' }, kip: 1500000 }
+      ],
+      selectedIdx: 0
+    },
+    {
+      id: 'moto',
+      img: 'assets/bikes_close.jpg',
+      pos: 'center center',
+      badge: { en: 'Automatic Scooter', zh: '自动挡摩托', th: 'มอเตอร์ไซค์ออโต้', ko: '오토 스쿠터', lo: 'ລົດຈັກໂອໂຕ້' },
+      title: { en: 'Honda Click / Scoopy Automatic', zh: 'Honda Click / Scoopy 自动挡', th: 'ฮอนด้า Click / Scoopy ออโต้', ko: '혼다 클릭 / 스쿠피 오토', lo: 'ລົດຈັກ Honda Click / Scoopy' },
+      desc: {
+        en: 'Clean red & black Honda Click 125i / Scoopy fleet outside our shop. Free helmets included.',
+        zh: '店前整排崭新红黑 Honda Click 125i / Scoopy 自动挡，配免费头盔。',
+        th: 'รถใหม่สภาพดีเรียงพร้อมขับหน้าร้าน แถมหมวกกันน็อกฟรี',
+        ko: '매장 앞 깔끔하게 정비된 혼다 클릭/스쿠피 대여 (헬멧 무료)',
+        lo: 'ລົດຈັກໂອໂຕ້ສະພາບໃໝ່ຈອດໜ້າຮ້ານ ພ້ອມໝວກກັນກະທົບຟຣີ'
+      },
+      rates: [
+        { lbl: '8AM–7PM', desc: { en: '8:00 AM – 7:00 PM (Day)', zh: '早8点–晚7点（日租）', th: '08:00 – 19:00 น. (รายวัน)', ko: '오전 8시–오후 7시 (당일)', lo: '8:00 ໂມງ – 19:00 ໂມງ' }, kip: 150000 },
+        { lbl: '24 Hours', desc: { en: '24 Hours (Full Day)', zh: '24 小时全天', th: '24 ชั่วโมงเต็ม', ko: '24시간 종일', lo: '24 ຊົ່ວໂມງເຕັມ' }, kip: 200000 }
+      ],
+      selectedIdx: 0
+    }
+  ],
+  gallery: [
+    { img: 'assets/shop_bikes_row.jpg', pos: 'center 70%', cap: { en: 'Souksakhon Shopfront & Scooters', zh: 'Souksakhon 门头与整排摩托', th: 'หน้าร้าน Souksakhon และรถเช่า', ko: '매장 앞 오토바이 라인업', lo: 'ໜ້າຮ້ານ Souksakhon ແລະ ລົດຈັກ' } },
+    { img: 'assets/buggy_4seat_shop_car.jpg', pos: 'center center', cap: { en: 'Shopfront & 4-Seat Buggy', zh: '门店现车与红蓝4座 Buggy', th: 'หน้าร้านและรถบักกี้ 4 ที่นั่ง', ko: '매장 앞 4인승 버기카', lo: 'ໜ້າຮ້ານ ແລະ ລົດບັກກີ້ 4 ບ່ອນນັ່ງ' } },
+    { img: 'assets/buggy_2seat_green_car.jpg', pos: 'center center', cap: { en: 'Green/Red 2-Seat Big Buggy', zh: '绿红2座大号 Buggy 实拍', th: 'บักกี้ใหญ่ 2 ที่นั่ง สีเขียว-แดง', ko: '그린/레드 2인승 버기카', lo: 'ລຸ້ນ 2 ບ່ອນນັ່ງ ສີຂຽວ-ແດງ' } },
+    { img: 'assets/bikes_close.jpg', pos: 'center center', cap: { en: 'Honda Click 125i / Scoopy', zh: 'Honda Click / Scoopy 实拍近景', th: 'Honda Click / Scoopy สภาพใหม่', ko: '혼다 클릭 125i / 스쿠피', lo: 'Honda Click 125i / Scoopy' } }
+  ]
+};
+
+const UI = {
+  en: {
+    sub: 'Vang Vieng · Real Fleet · Instant WhatsApp',
+    pill: '⭐ 4.6 RATED · BRAND-NEW RECARO BUGGIES',
+    title: 'Off-Road Buggy & Motorbike Rental',
+    desc: 'Brand-new 2-seat & 4-seat big buggies with wrapped Recaro sport seats + clean Honda Click 125i / Scoopy automatic fleet in Vang Vieng.',
+    cta: 'Reserve Your Ride →',
+    trust: ['🪖 Free Helmets', '🏎️ New Recaro Seats', '📍 50 km Vang Vieng Range', '🏨 Passport / Hotel Guarantee'],
+    secFleet: 'Choose Your Ride & Duration',
+    secGallery: 'Real Shop & Fleet Gallery',
+    durLbl: 'Select Rental Time:',
+    bookBtn: 'Select →',
+    zoomHint: '🔍 Tap to zoom',
+    bookTitle: 'Reserve Your Bike or Buggy on WhatsApp',
+    bookSub: 'Pick vehicle, duration, quantity & date — generates confirmation card + direct WhatsApp to owner.',
+    est: 'Estimated Total',
+    lblVeh: 'Vehicle',
+    lblDur: 'Duration / Rate',
+    lblQty: 'Quantity',
+    lblDate: 'Pickup Date',
+    lblTime: 'Pickup Time',
+    lblDep: 'Deposit Option',
+    lblName: 'Guest Name / Hotel (Optional)',
+    namePh: 'e.g. Alex / Riverside Hotel',
+    deps: ['Passport Deposit', 'Hotel Signature / Guarantee', 'Cash Deposit'],
+    btnWa: '💬 Confirm & Generate WhatsApp Booking',
+    rcTitle: '✅ Guest Booking Confirmation Card',
+    rcSend: '📲 Send to Shop WhatsApp Now →',
+    rcCopy: '📋 Copy Summary',
+    rcCopied: '✅ Copied!',
+    termsTitle: '📌 Rental Terms & Good to Know',
+    terms: [
+      'Free helmets provided with every rental.',
+      'Flexible deposit: Original Passport, Hotel Signature / Guarantee, or Cash Deposit.',
+      'Riding area: within 50 km around Vang Vieng (exceeding 50 km south incurs a 500,000 KIP fee).',
+      'Pay in cash or LaoQR directly at the shop upon pickup.'
+    ],
+    shopTitle: '📍 Souksakhon Shop & Contact',
+    shopHtml: '<strong>Souksakhon Buggy &amp; Motorbike Rental</strong><br>Vang Vieng, Laos<br>WhatsApp / Phone: <strong>+856 20 55 752 333</strong><br>Shop Line: <strong>020 5532 5530</strong>',
+    mapBtn: '🗺️ Open on Google Maps →',
+    unitSuffix: 'unit(s)',
+    rVeh: 'Vehicle', rDur: 'Duration', rQty: 'Quantity', rTotal: 'Total', rDate: 'Pickup', rDep: 'Deposit', rGuest: 'Guest'
+  },
+  zh: {
+    sub: '万荣实拍车队 · 一键 WhatsApp 订车',
+    pill: '⭐ Google 4.6 高分 · 全新 Recaro 桶椅越野车',
+    title: '越野 Buggy & 摩托车出租',
+    desc: '全新带保护膜 Recaro 运动桶椅 2 座 / 4 座大号 Buggy + 整排干净 Honda Click 125i / Scoopy 自动挡，支持 5 语一键直订。',
+    cta: '立即预约取车 →',
+    trust: ['🪖 免费配头盔', '🏎️ 全新 Recaro 桶椅', '📍 万荣 50 公里范围', '🏨 护照/酒店担保皆可'],
+    secFleet: '选择车型与租车时长',
+    secGallery: '真实门店与车辆图库',
+    durLbl: '点击选择时长查看价格：',
+    bookBtn: '选这台 →',
+    zoomHint: '🔍 点击看大图',
+    bookTitle: '在线选车 · 一键发 WhatsApp 锁车',
+    bookSub: '选好车型、时长、数量与取车日期，生成电子预约回执并直接发给老板确认。',
+    est: '预计总价',
+    lblVeh: '选择车型',
+    lblDur: '租车时长 / 价格',
+    lblQty: '租车数量',
+    lblDate: '取车日期',
+    lblTime: '取车时间',
+    lblDep: '押金方式',
+    lblName: '姓名 / 入住酒店（选填）',
+    namePh: '例如：小王 / Riverside Hotel',
+    deps: ['押护照原件', '入住酒店担保签名', '现金押金'],
+    btnWa: '💬 生成预约回执并发送 WhatsApp',
+    rcTitle: '✅ 游客预约确认回执单',
+    rcSend: '📲 立即发送到老板 WhatsApp →',
+    rcCopy: '📋 复制预约信息',
+    rcCopied: '✅ 已复制！',
+    termsTitle: '📌 租车须知与门店规则',
+    terms: [
+      '每辆车均免费配备头盔，车况现检现提。',
+      '支持多种押金方式：护照原件、入住酒店签字担保或现金押金。',
+      '活动范围限万荣周边 50 公里内（往南超出 50 公里需加收 500,000 KIP）。',
+      '到店取车时再现场支付（现金或 LaoQR 均可）。'
+    ],
+    shopTitle: '📍 门店位置与联系方式',
+    shopHtml: '<strong>Souksakhon Buggy &amp; Motorbike Rental</strong><br>老挝万荣（Vang Vieng, Laos）<br>WhatsApp / 电话：<strong>+856 20 55 752 333</strong><br>门店备用电话：<strong>020 5532 5530</strong>',
+    mapBtn: '🗺️ 打开 Google 地图导航 →',
+    unitSuffix: '辆',
+    rVeh: '车型', rDur: '时长', rQty: '数量', rTotal: '总价', rDate: '取车时间', rDep: '押金方式', rGuest: '客人/酒店'
+  },
+  th: {
+    sub: 'วังเวียง · รถจริงหน้าร้าน · จองผ่าน WhatsApp',
+    pill: '⭐ รีวิว 4.6 · รถบักกี้ใหม่เอี่ยม เบาะ Recaro',
+    title: 'เช่ารถบักกี้ & มอเตอร์ไซค์ วังเวียง',
+    desc: 'รถบักกี้ใหญ่ 2 และ 4 ที่นั่งใหม่เอี่ยม เบาะ Recaro + Honda Click / Scoopy สภาพดี จองสะดวกผ่าน WhatsApp',
+    cta: 'จองรถเลย →',
+    trust: ['🪖 ฟรีหมวกกันน็อก', '🏎️ เบาะ Recaro ใหม่', '📍 รัศมี 50 กม. รอบวังเวียง', '🏨 มัดจำพาสปอร์ต/โรงแรม'],
+    secFleet: 'เลือกรถและระยะเวลาเช่า',
+    secGallery: 'ภาพรถและหน้าร้านจริง',
+    durLbl: 'เลือกระยะเวลาเช่า:',
+    bookBtn: 'เลือกคันนี้ →',
+    zoomHint: '🔍 แตะดูภาพใหญ่',
+    bookTitle: 'จองรถบักกี้ / มอเตอร์ไซค์ผ่าน WhatsApp',
+    bookSub: 'เลือกรุ่น เวลา จำนวน และวันที่รับรถ สร้างใบยืนยันและส่งถึงเจ้าของร้านทันที',
+    est: 'ราคารวมโดยประมาณ',
+    lblVeh: 'ประเภทรถ',
+    lblDur: 'ระยะเวลา / ราคา',
+    lblQty: 'จำนวนคัน',
+    lblDate: 'วันที่รับรถ',
+    lblTime: 'เวลารับรถ',
+    lblDep: 'การวางมัดจำ',
+    lblName: 'ชื่อผู้จอง / โรงแรม (ไม่บังคับ)',
+    namePh: 'เช่น Ploy / Riverside Hotel',
+    deps: ['วางพาสปอร์ต', 'ใบรับรอง/ลายเซ็นโรงแรม', 'มัดจำเงินสด'],
+    btnWa: '💬 ยืนยันและสร้างข้อความจอง WhatsApp',
+    rcTitle: '✅ บัตรยืนยันการจองรถ',
+    rcSend: '📲 ส่งข้อความไปที่ WhatsApp ร้านเลย →',
+    rcCopy: '📋 คัดลอกสรุปการจอง',
+    rcCopied: '✅ คัดลอกแล้ว!',
+    termsTitle: '📌 เงื่อนไขการเช่ารถ',
+    terms: [
+      'ฟรีหมวกกันน็อกทุกคัน',
+      'เลือกมัดจำได้: พาสปอร์ตตัวจริง, ลายเซ็นรับรองจากโรงแรม หรือเงินสด',
+      'ขอบเขตการใช้งานภายใน 50 กม. รอบวังเวียง (เกิน 50 กม. มีค่าปรับ 500,000 กีบ)',
+      'ชำระเงินสดหรือ LaoQR ที่หน้าร้านตอนรับรถ'
+    ],
+    shopTitle: '📍 ที่ตั้งร้านและติดต่อ',
+    shopHtml: '<strong>Souksakhon Buggy &amp; Motorbike Rental</strong><br>วังเวียง, ลาว (Vang Vieng, Laos)<br>WhatsApp / โทร: <strong>+856 20 55 752 333</strong><br>เบอร์ร้าน: <strong>020 5532 5530</strong>',
+    mapBtn: '🗺️ เปิดแผนที่ Google Maps →',
+    unitSuffix: 'คัน',
+    rVeh: 'รถที่เลือก', rDur: 'ระยะเวลา', rQty: 'จำนวน', rTotal: 'ยอดรวม', rDate: 'วัน-เวลารับรถ', rDep: 'มัดจำ', rGuest: 'ชื่อ/โรงแรม'
+  },
+  ko: {
+    sub: '방비엥 실물 차량 · WhatsApp 즉시 예약',
+    pill: '⭐ 평점 4.6 · 신형 레카로 시트 버기카',
+    title: '오프로드 버기카 & 오토바이 렌탈',
+    desc: '신형 레카로 시트 2인승/4인승 대형 버기카 및 깔끔한 혼다 클릭/스쿠피 오토 스쿠터. WhatsApp 간편 예약.',
+    cta: '지금 예약하기 →',
+    trust: ['🪖 헬멧 무료 제공', '🏎️ 신형 레카로 시트', '📍 방비엥 반경 50km', '🏨 여권/호텔 보증 가능'],
+    secFleet: '차량 및 이용 시간 선택',
+    secGallery: '실제 매장 및 차량 사진',
+    durLbl: '이용 시간 선택:',
+    bookBtn: '선택 →',
+    zoomHint: '🔍 크게 보기',
+    bookTitle: 'WhatsApp으로 간편 차량 예약',
+    bookSub: '차종, 시간, 수량, 날짜를 선택하면 예약 확인 카드가 생성되며 사장님께 바로 전송됩니다.',
+    est: '예상 총 금액',
+    lblVeh: '차량 선택',
+    lblDur: '이용 시간 / 요금',
+    lblQty: '수량',
+    lblDate: '픽업 날짜',
+    lblTime: '픽업 시간',
+    lblDep: '보증금 방식',
+    lblName: '예약자명 / 호텔 (선택)',
+    namePh: '예: 민수 / Riverside Hotel',
+    deps: ['여권 보관', '호텔 서명 보증', '현금 보증금'],
+    btnWa: '💬 예약 확인 카드 생성 및 WhatsApp 전송',
+    rcTitle: '✅ 고객 예약 확인 카드',
+    rcSend: '📲 매장 WhatsApp으로 지금 보내기 →',
+    rcCopy: '📋 예약 내용 복사',
+    rcCopied: '✅ 복사 완료!',
+    termsTitle: '📌 대여 안내 및 이용 규정',
+    terms: [
+      '모든 차량 대여 시 헬멧이 무료로 제공됩니다.',
+      '보증 방식 선택 가능: 여권 원본, 숙박 호텔 서명 보증, 또는 현금 보증금.',
+      '주행 가능 범위: 방비엥 반경 50km 이내 (초과 시 500,000 KIP 추가 요금).',
+      '매장 픽업 시 현금 또는 LaoQR로 결제하시면 됩니다.'
+    ],
+    shopTitle: '📍 매장 위치 및 연락처',
+    shopHtml: '<strong>Souksakhon Buggy &amp; Motorbike Rental</strong><br>방비엥, 라오스 (Vang Vieng, Laos)<br>WhatsApp / 전화: <strong>+856 20 55 752 333</strong><br>매장 번호: <strong>020 5532 5530</strong>',
+    mapBtn: '🗺️ Google 지도에서 보기 →',
+    unitSuffix: '대',
+    rVeh: '차량', rDur: '시간', rQty: '수량', rTotal: '합계', rDate: '픽업 일시', rDep: '보증금', rGuest: '예약자/호텔'
+  },
+  lo: {
+    sub: 'ວັງວຽງ · ລົດຈິງໜ້າຮ້ານ · ຈອງຜ່ານ WhatsApp',
+    pill: '⭐ 4.6 ດາວ · ລົດບັກກີ້ໃໝ່ ບ່ອນນັ່ງ Recaro',
+    title: 'ບໍລິການໃຫ້ເຊົ່າລົດບັກກີ້ & ລົດຈັກ',
+    desc: 'ລົດບັກກີ້ໃຫຍ່ 2 ແລະ 4 ບ່ອນນັ່ງລຸ້ນໃໝ່ ພ້ອມລົດຈັກ Honda Click / Scoopy ສະອາດພ້ອມຂັບ ຢູ່ວັງວຽງ.',
+    cta: 'ຈອງລົດດຽວນີ້ →',
+    trust: ['🪖 ຟຣີໝວກກັນກະທົບ', '🏎️ ບ່ອນນັ່ງ Recaro ໃໝ່', '📍 ຂອບເຂດ 50 ກມ.', '🏨 ມັດຈຳໜັງສືຜ່ານແດນ/ໂຮງແຮມ'],
+    secFleet: 'ເລືອກລົດ ແລະ ຊົ່ວໂມງເຊົ່າ',
+    secGallery: 'ຮູບພາບຕົວຈິງໜ້າຮ້ານ ແລະ ລົດ',
+    durLbl: 'ເລືອກເວລາເຊົ່າ:',
+    bookBtn: 'ເລືອກຄັນນີ້ →',
+    zoomHint: '🔍 ແຕະເບິ່ງຮູບໃຫຍ່',
+    bookTitle: 'ຈອງລົດບັກກີ້ ຫຼື ລົດຈັກຜ່ານ WhatsApp',
+    bookSub: 'ເລືອກລຸ້ນລົດ, ຈຳນວນຊົ່ວໂມງ, ຈຳນວນຄັນ ແລະ ວັນທີເພື່ອສົ່ງຫາເຈົ້າຂອງຮ້ານທັນທີ.',
+    est: 'ລາຄາລວມໂດຍປະມານ',
+    lblVeh: 'ເລືອກລົດ',
+    lblDur: 'ໄລຍະເວລາ / ລາຄາ',
+    lblQty: 'ຈຳນວນຄັນ',
+    lblDate: 'ວັນທີຮັບລົດ',
+    lblTime: 'ເວລາຮັບລົດ',
+    lblDep: 'ການມັດຈຳ',
+    lblName: 'ຊື່ລູກຄ້າ / ໂຮງແຮມ (ຖ້າມີ)',
+    namePh: 'ຕົວຢ່າງ: Somchai / Riverside Hotel',
+    deps: ['ມັດຈຳໜັງສືຜ່ານແດນ', 'ໃບຮັບຮອງ/ລາຍເຊັນໂຮງແຮມ', 'ມັດຈຳເງິນສົດ'],
+    btnWa: '💬 ຢືນຢັນ ແລະ ສ້າງໃບຈອງ WhatsApp',
+    rcTitle: '✅ ໃບຢືນຢັນການຈອງລົດ',
+    rcSend: '📲 ສົ່ງຫາ WhatsApp ຮ້ານດຽວນີ້ →',
+    rcCopy: '📋 ຄັດລອກຂໍ້ມູນ',
+    rcCopied: '✅ ຄັດລອກແລ້ວ!',
+    termsTitle: '📌 ເງື່ອນໄຂການເຊົ່າລົດ',
+    terms: [
+      'ແຖມໝວກກັນກະທົບຟຣີທຸກຄັນ.',
+      'ມັດຈຳໄດ້ຫຼາຍແບບ: ໜັງສືຜ່ານແດນ, ລາຍເຊັນຮັບຮອງຈາກໂຮງແຮມ ຫຼື ເງິນສົດ.',
+      'ຂອບເຂດຂັບຂີ່ພາຍໃນ 50 ກມ. ອ້ອມວັງວຽງ (ເກີນ 50 ກມ. ປັບໄໝ 500,000 ກີບ).',
+      'ຈ່າຍເງິນສົດ ຫຼື LaoQR ທີ່ໜ້າຮ້ານເວລາຮັບລົດ.'
+    ],
+    shopTitle: '📍 ທີ່ຕັ້ງຮ້ານ ແລະ ຕິດຕໍ່',
+    shopHtml: '<strong>Souksakhon Buggy &amp; Motorbike Rental</strong><br>ວັງວຽງ, ລາວ (Vang Vieng, Laos)<br>WhatsApp / ໂທ: <strong>+856 20 55 752 333</strong><br>ເບີຮ້ານ: <strong>020 5532 5530</strong>',
+    mapBtn: '🗺️ ເປີດແຜນທີ່ Google Maps →',
+    unitSuffix: 'ຄັນ',
+    rVeh: 'ລົດ', rDur: 'ເວລາ', rQty: 'ຈຳນວນ', rTotal: 'ລວມ', rDate: 'ວັນ-ເວລາຮັບ', rDep: 'ມັດຈຳ', rGuest: 'ລູກຄ້າ/ໂຮງແຮມ'
+  }
+};
+
+let curLang = 'en';
+let activeVehIdx = 0;
+let lastWaText = '';
+
+if (!SITE_CONFIG.previewMode) {
+  document.getElementById('preview-bar').classList.add('hidden');
+}
+
+// Default pickup date = tomorrow (local)
+(function initDate() {
+  const inp = document.getElementById('inp-date');
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  inp.value = `${yyyy}-${mm}-${dd}`;
+  const today = new Date();
+  const ty = today.getFullYear();
+  const tm = String(today.getMonth() + 1).padStart(2, '0');
+  const td = String(today.getDate()).padStart(2, '0');
+  inp.min = `${ty}-${tm}-${td}`;
+})();
+
+function fmtKip(num) {
+  return Number(num).toLocaleString('en-US') + ' KIP';
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
+
+function toggleLang() {
+  document.getElementById('lang-dd').classList.toggle('open');
+}
+document.addEventListener('click', ev => {
+  if (!ev.target.closest('.lang-wrap')) document.getElementById('lang-dd').classList.remove('open');
+});
+
+function selectDur(vIdx, rIdx) {
+  SITE_CONFIG.vehicles[vIdx].selectedIdx = rIdx;
+  activeVehIdx = vIdx;
+  renderFleet();
+  syncFormFromCard(vIdx);
+}
+
+function pickVehicle(vIdx) {
+  activeVehIdx = vIdx;
+  renderFleet();
+  syncFormFromCard(vIdx);
+  document.getElementById('book-box').scrollIntoView({ behavior: 'smooth' });
+}
+
+function syncFormFromCard(vIdx) {
+  const selV = document.getElementById('sel-veh');
+  selV.selectedIndex = vIdx;
+  populateDurOptions(vIdx, SITE_CONFIG.vehicles[vIdx].selectedIdx);
+  updateTotal();
+}
+
+function onVehChange() {
+  const vIdx = document.getElementById('sel-veh').selectedIndex;
+  activeVehIdx = vIdx;
+  renderFleet();
+  populateDurOptions(vIdx, SITE_CONFIG.vehicles[vIdx].selectedIdx);
+  updateTotal();
+}
+
+function populateVehOptions() {
+  const selV = document.getElementById('sel-veh');
+  const prevIdx = Math.max(0, selV.selectedIndex);
+  selV.innerHTML = SITE_CONFIG.vehicles.map((v, i) => `<option value="${i}">${esc(v.title[curLang])}</option>`).join('');
+  selV.selectedIndex = activeVehIdx >= 0 ? activeVehIdx : prevIdx;
+}
+
+function populateDurOptions(vIdx, rateIdx) {
+  const v = SITE_CONFIG.vehicles[vIdx] || SITE_CONFIG.vehicles[0];
+  const selD = document.getElementById('sel-dur');
+  selD.innerHTML = v.rates.map((r, i) => `<option value="${i}">${esc(r.desc[curLang])} · ${fmtKip(r.kip)}</option>`).join('');
+  selD.selectedIndex = Math.min(rateIdx || 0, v.rates.length - 1);
+}
+
+function populateDepOptions() {
+  const selDep = document.getElementById('sel-dep');
+  const prevIdx = Math.max(0, selDep.selectedIndex);
+  selDep.innerHTML = UI[curLang].deps.map((d, i) => `<option value="${i}">${esc(d)}</option>`).join('');
+  selDep.selectedIndex = prevIdx;
+}
+
+function updateTotal() {
+  const vIdx = Math.max(0, document.getElementById('sel-veh').selectedIndex);
+  const rIdx = Math.max(0, document.getElementById('sel-dur').selectedIndex);
+  const qty = parseInt(document.getElementById('sel-qty').value, 10) || 1;
+  const v = SITE_CONFIG.vehicles[vIdx] || SITE_CONFIG.vehicles[0];
+  v.selectedIdx = rIdx;
+  const r = v.rates[rIdx] || v.rates[0];
+  document.getElementById('live-total').textContent = fmtKip(r.kip * qty);
+}
+
+function renderFleet() {
+  const u = UI[curLang];
+  document.getElementById('fleet-grid').innerHTML = SITE_CONFIG.vehicles.map((v, vIdx) => {
+    const r = v.rates[v.selectedIdx];
+    const btns = v.rates.map((rt, rIdx) => `
+      <button class="dur-btn ${rIdx === v.selectedIdx ? 'active' : ''}" onclick="selectDur(${vIdx},${rIdx})">${esc(rt.lbl)}</button>
+    `).join('');
+    return `
+      <div class="vcard ${vIdx === activeVehIdx ? 'active-card' : ''}">
+        <div class="vcard-img" onclick="openLightbox('${v.img}', '${esc(v.title[curLang])}')">
+          <img src="${v.img}" alt="${esc(v.title[curLang])}" style="object-position:${v.pos || 'center center'}">
+          <span class="vbadge">${esc(v.badge[curLang])}</span>
+          <span class="vzoom">${esc(u.zoomHint)}</span>
+        </div>
+        <div class="vbody">
+          <h3>${esc(v.title[curLang])}</h3>
+          <p class="vdesc">${esc(v.desc[curLang])}</p>
+          <div class="dur-label">${esc(u.durLbl)}</div>
+          <div class="dur-row">${btns}</div>
+          <div class="vfoot">
+            <div class="vprice">
+              ${fmtKip(r.kip)}
+              <small>${esc(r.desc[curLang])}</small>
+            </div>
+            <button class="book-btn" onclick="pickVehicle(${vIdx})">${esc(u.bookBtn)}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('gallery-row').innerHTML = SITE_CONFIG.gallery.map(g => `
+    <div class="gitem" onclick="openLightbox('${g.img}', '${esc(g.cap[curLang])}')">
+      <img src="${g.img}" alt="${esc(g.cap[curLang])}" style="object-position:${g.pos || 'center center'}">
+      <div>${esc(g.cap[curLang])}</div>
+    </div>
+  `).join('');
+}
+
+function applyUI() {
+  const u = UI[curLang];
+  document.getElementById('brand-sub').textContent = u.sub;
+  document.getElementById('hero-pill').textContent = u.pill;
+  document.getElementById('hero-title').textContent = u.title;
+  document.getElementById('hero-desc').textContent = u.desc;
+  document.getElementById('hero-cta').textContent = u.cta;
+  document.getElementById('trust-strip').innerHTML = u.trust.map(x => `<div class="t-pill">${esc(x)}</div>`).join('');
+  document.getElementById('sec-fleet').textContent = u.secFleet;
+  document.getElementById('sec-gallery').textContent = u.secGallery;
+  document.getElementById('book-title').textContent = u.bookTitle;
+  document.getElementById('book-sub').textContent = u.bookSub;
+  document.getElementById('lbl-est').textContent = u.est;
+  document.getElementById('lbl-veh').textContent = u.lblVeh;
+  document.getElementById('lbl-dur').textContent = u.lblDur;
+  document.getElementById('lbl-qty').textContent = u.lblQty;
+  document.getElementById('lbl-date').textContent = u.lblDate;
+  document.getElementById('lbl-time').textContent = u.lblTime;
+  document.getElementById('lbl-dep').textContent = u.lblDep;
+  document.getElementById('lbl-name').textContent = u.lblName;
+  document.getElementById('inp-name').placeholder = u.namePh;
+  document.getElementById('btn-wa').textContent = u.btnWa;
+  document.getElementById('rc-title').textContent = u.rcTitle;
+  document.getElementById('rc-wa-link').textContent = u.rcSend;
+  document.getElementById('rc-copy-btn').textContent = u.rcCopy;
+  document.getElementById('terms-title').textContent = u.termsTitle;
+  document.getElementById('terms-list').innerHTML = u.terms.map(t => `<li>${esc(t)}</li>`).join('');
+  document.getElementById('shop-title').textContent = u.shopTitle;
+  document.getElementById('shop-contact').innerHTML = u.shopHtml;
+  document.getElementById('map-btn').textContent = u.mapBtn;
+
+  populateVehOptions();
+  populateDurOptions(activeVehIdx, SITE_CONFIG.vehicles[activeVehIdx].selectedIdx);
+  populateDepOptions();
+  renderFleet();
+  updateTotal();
+}
+
+function setLang(lang, name) {
+  curLang = lang;
+  document.getElementById('lang-btn').textContent = '🌐 ' + name + ' ▾';
+  document.getElementById('lang-dd').classList.remove('open');
+  const codes = ['en', 'zh', 'th', 'ko', 'lo'];
+  document.querySelectorAll('.lang-opt').forEach((el, i) => el.classList.toggle('active', codes[i] === lang));
+  applyUI();
+}
+
+function buildBookingCard() {
+  const u = UI[curLang];
+  const vIdx = Math.max(0, document.getElementById('sel-veh').selectedIndex);
+  const rIdx = Math.max(0, document.getElementById('sel-dur').selectedIndex);
+  const qty = parseInt(document.getElementById('sel-qty').value, 10) || 1;
+  const dt = document.getElementById('inp-date').value || 'TBD';
+  const tm = document.getElementById('sel-time').value;
+  const depIdx = Math.max(0, document.getElementById('sel-dep').selectedIndex);
+  const guest = document.getElementById('inp-name').value.trim() || '-';
+
+  const v = SITE_CONFIG.vehicles[vIdx];
+  const r = v.rates[rIdx];
+  const totalKip = r.kip * qty;
+  const ref = `SK-${dt.replace(/-/g, '').slice(-6)}-${Math.floor(100 + Math.random() * 899)}`;
+
+  document.getElementById('rc-ref').textContent = `REF: ${ref}`;
+  document.getElementById('rc-rows').innerHTML = `
+    <div><strong>${esc(u.rVeh)}:</strong> ${esc(v.title[curLang])}</div>
+    <div><strong>${esc(u.rDur)}:</strong> ${esc(r.desc[curLang])} (${fmtKip(r.kip)})</div>
+    <div><strong>${esc(u.rQty)} &amp; ${esc(u.rTotal)}:</strong> ${qty} ${esc(u.unitSuffix)} = <strong style="color:#dc2626;">${fmtKip(totalKip)}</strong></div>
+    <div><strong>${esc(u.rDate)}:</strong> ${esc(dt)} · ${esc(tm)}</div>
+    <div><strong>${esc(u.rDep)}:</strong> ${esc(u.deps[depIdx])}</div>
+    <div><strong>${esc(u.rGuest)}:</strong> ${esc(guest)}</div>
+  `;
+
+  // Send clear English summary to owner on WhatsApp
+  lastWaText = [
+    `Hello Souksakhon Buggy & Motorbike! Booking Request [${ref}]:`,
+    `- Vehicle: ${v.title.en}`,
+    `- Duration: ${r.desc.en} (${fmtKip(r.kip)})`,
+    `- Quantity: ${qty} => Total: ${fmtKip(totalKip)}`,
+    `- Pickup: ${dt} at ${tm}`,
+    `- Deposit: ${UI.en.deps[depIdx]}`,
+    guest !== '-' ? `- Guest/Hotel: ${guest}` : null
+  ].filter(Boolean).join('\n');
+
+  document.getElementById('rc-wa-link').href = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(lastWaText)}`;
+  const card = document.getElementById('receipt-card');
+  card.classList.add('open');
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function copyBookingText() {
+  if (!lastWaText) return;
+  const btn = document.getElementById('rc-copy-btn');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastWaText).then(() => {
+      btn.textContent = UI[curLang].rcCopied;
+      setTimeout(() => { btn.textContent = UI[curLang].rcCopy; }, 1800);
+    });
+  }
+}
+
+function openLightbox(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap || '';
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox(ev) {
+  if (!ev || ev.target.id === 'lightbox' || ev.target.classList.contains('lb-close')) {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+applyUI();
+</script>
+</body>
+</html>
