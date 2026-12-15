@@ -265,6 +265,26 @@
   }
   .field select:focus, .field input:focus { outline: none; border-color: var(--red); }
 
+  .qty-stepper {
+    display: flex; align-items: stretch; border: 1.5px solid #cbd5e1;
+    border-radius: 9px; overflow: hidden; background: #fff;
+  }
+  .qty-stepper:focus-within { border-color: var(--red); }
+  .qty-btn {
+    width: 38px; border: none; background: #f8fafc; color: var(--navy);
+    font-size: 17px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    transition: background .12s;
+  }
+  .qty-btn:hover { background: var(--red-soft); color: var(--red); }
+  .qty-btn:active { background: #fee2e2; }
+  .qty-stepper input {
+    border: none !important; border-radius: 0 !important; text-align: center;
+    font-weight: 800; font-size: 14px; padding: 8px 4px; width: 100%; min-width: 0;
+    -moz-appearance: textfield;
+  }
+  .qty-stepper input::-webkit-outer-spin-button,
+  .qty-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
   .wa-btn {
     width: 100%; background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #fff;
     border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 900; cursor: pointer;
@@ -418,18 +438,11 @@
       </div>
       <div class="field">
         <label id="lbl-qty">Vehicles</label>
-        <select id="sel-qty" onchange="updateTotal()">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-          <option value="7">7</option>
-          <option value="8">8</option>
-          <option value="9">9</option>
-          <option value="10">10</option>
-        </select>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease">−</button>
+          <input type="number" id="sel-qty" value="1" min="1" max="99" inputmode="numeric" oninput="updateTotal()" onblur="normalizeQty()">
+          <button type="button" class="qty-btn" onclick="changeQty(1)" aria-label="Increase">+</button>
+        </div>
       </div>
       <div class="field">
         <label id="lbl-date">Pickup Date</label>
@@ -883,10 +896,27 @@ function populateDepOptions() {
   selDep.selectedIndex = prevIdx;
 }
 
+function getQty() {
+  const raw = parseInt(document.getElementById('sel-qty').value, 10);
+  if (isNaN(raw) || raw < 1) return 1;
+  return Math.min(99, raw);
+}
+
+function normalizeQty() {
+  document.getElementById('sel-qty').value = getQty();
+  updateTotal();
+}
+
+function changeQty(delta) {
+  const next = Math.max(1, Math.min(99, getQty() + delta));
+  document.getElementById('sel-qty').value = next;
+  updateTotal();
+}
+
 function updateTotal() {
   const vIdx = Math.max(0, document.getElementById('sel-veh').selectedIndex);
   const rIdx = Math.max(0, document.getElementById('sel-dur').selectedIndex);
-  const qty = parseInt(document.getElementById('sel-qty').value, 10) || 1;
+  const qty = getQty();
   const v = SITE_CONFIG.vehicles[vIdx] || SITE_CONFIG.vehicles[0];
   v.selectedIdx = rIdx;
   const r = v.rates[rIdx] || v.rates[0];
@@ -980,10 +1010,11 @@ function setLang(lang, name) {
 }
 
 function buildBookingCard() {
+  normalizeQty();
   const u = UI[curLang];
   const vIdx = Math.max(0, document.getElementById('sel-veh').selectedIndex);
   const rIdx = Math.max(0, document.getElementById('sel-dur').selectedIndex);
-  const qty = parseInt(document.getElementById('sel-qty').value, 10) || 1;
+  const qty = getQty();
   const dt = document.getElementById('inp-date').value || 'TBD';
   const tm = document.getElementById('sel-time').value;
   const depIdx = Math.max(0, document.getElementById('sel-dep').selectedIndex);
