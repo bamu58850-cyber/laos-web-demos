@@ -247,7 +247,7 @@
     padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
   .host-left { display: flex; align-items: center; gap: 14px; }
-  .coffee-logo { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; flex-shrink: 0; }
+  .host-logo { height: 52px; width: auto; border-radius: 10px; border: 1.5px solid var(--gold); display: block; flex-shrink: 0; box-shadow: 0 3px 10px rgba(51, 54, 35, 0.14); }
   .host-info h3 { margin: 0 0 3px; font-size: 16px; color: var(--olive); font-weight: 800; }
   .host-info p { margin: 0; font-size: 12.5px; color: var(--muted); }
   .host-links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -273,7 +273,7 @@
       <img class="logo-img" src="assets/arthur_travel_logo.jpg" alt="Arthur Travel Logo">
       <div class="brand-meta">
         <strong>Arthur Travel · Vang Vieng</strong>
-        <span id="brand-sub">Official Tours &amp; Flights · Ban Viengkeo</span>
+        <span id="brand-sub">Official Tours &amp; Flights · Vang Vieng</span>
       </div>
     </a>
     <div class="nav-right">
@@ -294,13 +294,13 @@
   <div class="hero-grad"></div>
   <div class="hero-in">
     <div class="hero-box">
-      <span class="hero-pill" id="hero-pill">✨ VANG VIENG LOCAL OPERATOR · HORIZON COFFEE HOST</span>
+      <span class="hero-pill" id="hero-pill">✨ VANG VIENG LOCAL OPERATOR · DIRECT BOOKING</span>
       <h1 class="serif" id="hero-h">Discover Beyond Boundaries in Vang Vieng</h1>
       <p id="hero-p">Authentic Nam Song River kayaking, sunrise/sunset hot air balloons &amp; scenic paramotor flights — instant confirmation directly with our local team.</p>
       <div class="hero-badges">
         <span class="h-badge" id="hb-1">✓ Operator Direct Pricing</span>
         <span class="h-badge" id="hb-2">🚐 Hotel Pickup Included</span>
-        <span class="h-badge" id="hb-3">☕ Meet at Horizon Coffee</span>
+        <span class="h-badge" id="hb-3">🎟️ Instant Booking Slip</span>
       </div>
       <a class="hero-cta" id="hero-cta" href="#book-now">Check Prices &amp; Book Now ↓</a>
     </div>
@@ -403,14 +403,14 @@
 
   <section class="host-card">
     <div class="host-left">
-      <img class="coffee-logo" src="assets/horizon_coffee_logo.jpg" alt="Horizon Coffee Logo">
+      <img class="host-logo" src="assets/arthur_travel_logo.jpg" alt="Arthur Travel Logo">
       <div class="host-info">
-        <h3 class="serif" id="host-h">Arthur Travel Desk @ Horizon Coffee</h3>
-        <p id="host-p">Ban Viengkeo, Vang Vieng 10030, Laos · Direct WhatsApp: +856 20 29 290 245</p>
+        <h3 class="serif" id="host-h">Arthur Travel · Vang Vieng Office</h3>
+        <p id="host-p">Vang Vieng, Laos · Direct WhatsApp: +856 20 29 290 245</p>
       </div>
     </div>
     <div class="host-links">
-      <a class="host-btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Horizon+Coffee+Vang+Vieng+Laos" id="btn-map">📍 Google Maps</a>
+      <a class="host-btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/g7V8pXY57Fjdqbk89?g_st=ac" id="btn-map">📍 Arthur Travel Map</a>
       <a class="host-btn" target="_blank" rel="noopener" href="https://wa.me/8562029290245" id="btn-chat">💬 Chat on WhatsApp</a>
     </div>
   </section>
@@ -507,12 +507,12 @@ const SITE_CONFIG = {
 
 const UI = {
   en: {
-    brandSub: 'Official Tours & Flights · Ban Viengkeo',
+    brandSub: 'Official Tours & Flights · Vang Vieng',
     navCta: 'Book Now →',
-    heroPill: '✨ VANG VIENG LOCAL OPERATOR · HORIZON COFFEE HOST',
+    heroPill: '✨ VANG VIENG LOCAL OPERATOR · DIRECT BOOKING',
     heroH: 'Discover Beyond Boundaries in Vang Vieng',
     heroP: 'Authentic Nam Song River kayaking, sunrise/sunset hot air balloons & scenic paramotor flights — instant confirmation directly with our local team.',
-    hb: ['✓ Operator Direct Pricing', '🚐 Hotel Pickup Included', '☕ Meet at Horizon Coffee'],
+    hb: ['✓ Operator Direct Pricing', '🚐 Hotel Pickup Included', '🎟️ Instant Booking Slip'],
     heroCta: 'Check Prices & Book Now ↓',
     secH: 'Curated Vang Vieng Experiences',
     secSub: 'Real local photos · Instant group tier calculator · No hidden fees',
@@ -535,18 +535,18 @@ const UI = {
     rcBadge: '✓ GUEST BOOKING SLIP READY',
     rcWa: '💬 Send Booking via WhatsApp',
     rcEmail: '✉️ Email Copy',
-    hostH: 'Arthur Travel Desk @ Horizon Coffee',
-    hostP: 'Ban Viengkeo, Vang Vieng 10030, Laos · Direct WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 Google Maps',
+    hostH: 'Arthur Travel · Vang Vieng Office',
+    hostP: 'Vang Vieng, Laos · Direct WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel Map',
     btnChat: '💬 Chat on WhatsApp'
   },
   zh: {
-    brandSub: '万荣当地直营体验 · Horizon Coffee 集合点',
+    brandSub: '万荣当地直营体验 · Arthur Travel',
     navCta: '立即预订 →',
-    heroPill: '✨ 万荣本土直营 · HORIZON COFFEE 线下门店',
+    heroPill: '✨ 万荣本土直营 · 实拍直订零中介费',
     heroH: '探索无界奇境：万荣精品飞天与水上之旅',
     heroP: '南松河全景皮划艇、日出/日落热气球、双人高空动力伞 — 实拍直订，秒出电子确认单。',
-    hb: ['✓ 运营商直营价', '🚐 含万荣酒店接送', '☕ Horizon Coffee 实体门店'],
+    hb: ['✓ 运营商直营价', '🚐 含万荣酒店接送', '🎟️ 秒出电子确认单'],
     heroCta: '在线算价并立即预约 ↓',
     secH: '万荣精选户外 & 飞行体验',
     secSub: '100% 实景拍摄 · 人数阶梯自动算价 · 绝无隐形消费',
@@ -569,18 +569,18 @@ const UI = {
     rcBadge: '✓ 预约电子回执已生成',
     rcWa: '💬 立即发给商家 WhatsApp',
     rcEmail: '✉️ 邮件备份发送',
-    hostH: 'Arthur Travel 线下接待点 @ Horizon Coffee',
-    hostP: '地址：Ban Viengkeo, Vang Vieng 10030 · WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 地图导航',
-    btnChat: '💬 联系店员咨询'
+    hostH: 'Arthur Travel 万荣直营门店',
+    hostP: 'Vang Vieng, Laos · WhatsApp 直线: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel 地图定位',
+    btnChat: '💬 联系客服咨询'
   },
   th: {
-    brandSub: 'ทัวร์วังเวียงโดยตรง · Ban Viengkeo',
+    brandSub: 'ทัวร์วังเวียงโดยตรง · Vang Vieng',
     navCta: 'จองเลย →',
-    heroPill: '✨ ผู้ให้บริการท้องถิ่น · หน้าร้าน HORIZON COFFEE',
+    heroPill: '✨ ผู้ให้บริการท้องถิ่น · จองตรงจากหน้างาน',
     heroH: 'ผจญภัยเหนือระดับที่วังเวียงกับ Arthur Travel',
     heroP: 'พายเรือคายัคแม่น้ำซอง บอลลูนลมร้อนชมพระอาทิตย์ขึ้น-ตก และพารามอเตอร์ พร้อมรับใบยืนยันทันที',
-    hb: ['✓ ราคาตรงจากผู้ให้บริการ', '🚐 ฟรีรถรับ-ส่งโรงแรม', '☕ จุดนัดพบ Horizon Coffee'],
+    hb: ['✓ ราคาตรงจากผู้ให้บริการ', '🚐 ฟรีรถรับ-ส่งโรงแรม', '🎟️ ออกใบยืนยันทันที'],
     heroCta: 'เช็คราคาและจองเลย ↓',
     secH: 'กิจกรรมยอดนิยมในวังเวียง',
     secSub: 'ภาพจริงจากหน้างาน · คำนวณราคาตามจำนวนคนอัตโนมัติ',
@@ -603,18 +603,18 @@ const UI = {
     rcBadge: '✓ ใบยืนยันการจองพร้อมส่ง',
     rcWa: '💬 ส่งข้อมูลจองผ่าน WhatsApp',
     rcEmail: '✉️ ส่งสำเนาทางอีเมล',
-    hostH: 'เคาน์เตอร์ Arthur Travel @ Horizon Coffee',
-    hostP: 'Ban Viengkeo, Vang Vieng 10030, Laos · WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 แผนที่ร้าน',
+    hostH: 'Arthur Travel วังเวียง (สำนักงานหลัก)',
+    hostP: 'Vang Vieng, Laos · WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 แผนที่ Arthur Travel',
     btnChat: '💬 แชท WhatsApp'
   },
   ko: {
-    brandSub: '방비엥 직영 투어 · Ban Viengkeo',
+    brandSub: '방비엥 직영 투어 · Vang Vieng',
     navCta: '지금 예약 →',
-    heroPill: '✨ 방비엥 현지 직영 · HORIZON COFFEE 미팅 포인트',
+    heroPill: '✨ 방비엥 현지 직영 · 즉시 확인서 발급',
     heroH: '방비엥에서 만나는 특별한 모험',
     heroP: '남송강 카약, 일출/일몰 열기구, 파노라마 패러모터 — 인원별 즉시 견적 및 간편 확정.',
-    hb: ['✓ 현지 직영 특가', '🚐 호텔 무료 픽업/샌딩', '☕ Horizon Coffee 미팅'],
+    hb: ['✓ 현지 직영 특가', '🚐 호텔 무료 픽업/샌딩', '🎟️ 모바일 예약 확인증'],
     heroCta: '요금 계산 및 예약 ↓',
     secH: '방비엥 인기 액티비티',
     secSub: '100% 실제 사진 · 인원별 자동 할인 계산기',
@@ -637,18 +637,18 @@ const UI = {
     rcBadge: '✓ 예약 요청 확인증 발급 완료',
     rcWa: '💬 WhatsApp으로 즉시 전송',
     rcEmail: '✉️ 이메일 사본 받기',
-    hostH: 'Arthur Travel 데스크 @ Horizon Coffee',
-    hostP: 'Ban Viengkeo, Vang Vieng 10030 · WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 구글 지도 보기',
+    hostH: 'Arthur Travel 방비엥 오피스',
+    hostP: 'Vang Vieng, Laos · WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel 위치 보기',
     btnChat: '💬 WhatsApp 문의'
   },
   lo: {
-    brandSub: 'ທົວວັງວຽງໂດຍກົງ · Ban Viengkeo',
+    brandSub: 'ທົວວັງວຽງໂດຍກົງ · Vang Vieng',
     navCta: 'ຈອງເລີຍ →',
-    heroPill: '✨ ບໍລິການທ້ອງຖິ່ນໂດຍກົງ · ຮ້ານ HORIZON COFFEE',
+    heroPill: '✨ ບໍລິການທ້ອງຖິ່ນໂດຍກົງ · ຢືນຢັນການຈອງທັນທີ',
     heroH: 'ສຳຜັດປະສົບການສຸດພິເສດທີ່ວັງວຽງ',
     heroP: 'ພາຍເຮືອຄາຍັກແມ່ນ້ຳຊອງ, ຂຶ້ນບານລູນ ແລະ ພາຣາມໍເຕີ — ຄຳນວນລາຄາ ແລະ ຮັບໃບຢືນຢັນທັນທີ.',
-    hb: ['✓ ລາຄາໂດຍກົງບໍ່ຜ່ານນາຍໜ້າ', '🚐 ຮັບ-ສົ່ງໂຮງແຮມຟຣີ', '☕ ຈຸດນັດພົບ Horizon Coffee'],
+    hb: ['✓ ລາຄາໂດຍກົງບໍ່ຜ່ານນາຍໜ້າ', '🚐 ຮັບ-ສົ່ງໂຮງແຮມຟຣີ', '🎟️ ໃບຢືນຢັນອັດຕະໂນມັດ'],
     heroCta: 'ກວດລາຄາ & ຈອງເລີຍ ↓',
     secH: 'ກິດຈະກຳແນະນຳທີ່ວັງວຽງ',
     secSub: 'ຮູບພາບຕົວຈິງ 100% · ຄຳນວນລາຄາຕາມຈຳນວນຄົນອັດຕະໂນມັດ',
@@ -671,9 +671,9 @@ const UI = {
     rcBadge: '✓ ໃບຢືນຢັນການຈອງພ້ອມສົ່ງແລ້ວ',
     rcWa: '💬 ສົ່ງຜ່ານ WhatsApp ດຽວນີ້',
     rcEmail: '✉️ ສົ່ງສຳເນົາທາງອີເມວ',
-    hostH: 'ຈຸດບໍລິການ Arthur Travel @ Horizon Coffee',
-    hostP: 'Ban Viengkeo, Vang Vieng 10030 · WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 Google Maps',
+    hostH: 'ຫ້ອງການ Arthur Travel · ວັງວຽງ',
+    hostP: 'Vang Vieng, Laos · WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 ແຜນທີ່ Arthur Travel',
     btnChat: '💬 ແຊັດ WhatsApp'
   }
 };
@@ -843,7 +843,7 @@ function generateReceipt() {
   const pr = calcTourPricing(t, curPax);
   const slotTxt = curSlot === 'am' ? t.amSub.en : t.pmSub.en;
   const gName = document.getElementById('in-name').value.trim() || 'Valued Guest';
-  const hotel = document.getElementById('in-hotel').value.trim() || 'Horizon Coffee (Ban Viengkeo)';
+  const hotel = document.getElementById('in-hotel').value.trim() || 'Arthur Travel Office (Vang Vieng Center)';
   const phone = document.getElementById('in-phone').value.trim() || 'Provided via WhatsApp';
   const ref = `AT-${cm.year}${String(curDay).padStart(2,'0')}-${Math.floor(100 + Math.random()*899)}`;
   const dateStr = `${cm.mShort} ${curDay}, ${cm.year}`;
