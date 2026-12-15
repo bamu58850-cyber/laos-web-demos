@@ -371,8 +371,8 @@
 
 <div class="hero-wrap" id="top">
   <section class="hero">
-    <div class="hero-media" onclick="openLightbox('assets/buggy_2seat_green_car.jpg', UI[curLang].title)">
-      <img src="assets/buggy_2seat_green_car.jpg" alt="Souksakhon Brand-New Big Buggy">
+    <div class="hero-media" onclick="openLightbox('assets/buggy_2seat_green_car.jpg?v=2', UI[curLang].title)">
+      <img src="assets/buggy_2seat_green_car.jpg?v=2" alt="Souksakhon Brand-New Big Buggy">
     </div>
     <div class="hero-inner">
       <span class="hero-pill" id="hero-pill">⭐ 4.6 RATED · BRAND-NEW RECARO BUGGIES</span>
@@ -403,7 +403,7 @@
       </div>
       <div class="total-chip">
         <small id="lbl-est">Estimated Total</small>
-        <strong id="live-total">600,000 KIP</strong>
+        <strong id="live-total" class="notranslate" translate="no">600,000 LAK</strong>
       </div>
     </div>
 
@@ -501,7 +501,7 @@ const SITE_CONFIG = {
   vehicles: [
     {
       id: 'buggy2',
-      img: 'assets/buggy_2seat_yellow_car.jpg',
+      img: 'assets/buggy_2seat_yellow_car.jpg?v=2',
       pos: 'center 22%',
       badge: { en: '2-Seat Big Size', zh: '2座大号越野车', th: 'บักกี้ใหญ่ 2 ที่นั่ง', ko: '2인승 빅 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 2 ບ່ອນນັ່ງ' },
       title: { en: 'Buggy Car · 2-Seat Big Size', zh: '2座大号越野 Buggy', th: 'รถบักกี้ใหญ่ 2 ที่นั่ง', ko: '2인승 대형 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 2 ບ່ອນນັ່ງ' },
@@ -523,7 +523,7 @@ const SITE_CONFIG = {
     },
     {
       id: 'buggy4',
-      img: 'assets/buggy_4seat_action_car.jpg',
+      img: 'assets/buggy_4seat_action_car.jpg?v=2',
       pos: 'center 25%',
       badge: { en: '4-Seat Big Size', zh: '4座家庭/好友款', th: 'บักกี้ใหญ่ 4 ที่นั่ง', ko: '4인승 빅 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 4 ບ່ອນນັ່ງ' },
       title: { en: 'Buggy Car · 4-Seat Big Size', zh: '4座大号越野 Buggy', th: 'รถบักกี้ใหญ่ 4 ที่นั่ง', ko: '4인승 대형 버기카', lo: 'ລົດບັກກີ້ໃຫຍ່ 4 ບ່ອນນັ່ງ' },
@@ -545,7 +545,7 @@ const SITE_CONFIG = {
     },
     {
       id: 'moto',
-      img: 'assets/bikes_close.jpg',
+      img: 'assets/bikes_close.jpg?v=2',
       pos: 'center center',
       badge: { en: 'Automatic Scooter', zh: '自动挡摩托', th: 'มอเตอร์ไซค์ออโต้', ko: '오토 스쿠터', lo: 'ລົດຈັກໂອໂຕ້' },
       title: { en: 'Honda Click / Scoopy Automatic', zh: 'Honda Click / Scoopy 自动挡', th: 'ฮอนด้า Click / Scoopy ออโต้', ko: '혼다 클릭 / 스쿠피 오토', lo: 'ລົດຈັກ Honda Click / Scoopy' },
@@ -564,10 +564,10 @@ const SITE_CONFIG = {
     }
   ],
   gallery: [
-    { img: 'assets/shop_bikes_row.jpg', pos: 'center 70%', cap: { en: 'Souksakhon Shopfront & Scooters', zh: 'Souksakhon 门头与整排摩托', th: 'หน้าร้าน Souksakhon และรถเช่า', ko: '매장 앞 오토바이 라인업', lo: 'ໜ້າຮ້ານ Souksakhon ແລະ ລົດຈັກ' } },
-    { img: 'assets/buggy_4seat_shop_car.jpg', pos: 'center center', cap: { en: 'Shopfront & 4-Seat Buggy', zh: '门店现车与红蓝4座 Buggy', th: 'หน้าร้านและรถบักกี้ 4 ที่นั่ง', ko: '매장 앞 4인승 버기카', lo: 'ໜ້າຮ້ານ ແລະ ລົດບັກກີ້ 4 ບ່ອນນັ່ງ' } },
-    { img: 'assets/buggy_2seat_green_car.jpg', pos: 'center center', cap: { en: 'Green/Red 2-Seat Big Buggy', zh: '绿红2座大号 Buggy 实拍', th: 'บักกี้ใหญ่ 2 ที่นั่ง สีเขียว-แดง', ko: '그린/레드 2인승 버기카', lo: 'ລຸ້ນ 2 ບ່ອນນັ່ງ ສີຂຽວ-ແດງ' } },
-    { img: 'assets/bikes_close.jpg', pos: 'center center', cap: { en: 'Honda Click 125i / Scoopy', zh: 'Honda Click / Scoopy 实拍近景', th: 'Honda Click / Scoopy สภาพใหม่', ko: '혼다 클릭 125i / 스쿠피', lo: 'Honda Click 125i / Scoopy' } }
+    { img: 'assets/shop_bikes_row.jpg?v=2', pos: 'center 70%', cap: { en: 'Souksakhon Shopfront & Scooters', zh: 'Souksakhon 门头与整排摩托', th: 'หน้าร้าน Souksakhon และรถเช่า', ko: '매장 앞 오토바이 라인업', lo: 'ໜ້າຮ້ານ Souksakhon ແລະ ລົດຈັກ' } },
+    { img: 'assets/buggy_4seat_shop_car.jpg?v=2', pos: 'center center', cap: { en: 'Shopfront & 4-Seat Buggy', zh: '门店现车与红蓝4座 Buggy', th: 'หน้าร้านและรถบักกี้ 4 ที่นั่ง', ko: '매장 앞 4인승 버기카', lo: 'ໜ້າຮ້ານ ແລະ ລົດບັກກີ້ 4 ບ່ອນນັ່ງ' } },
+    { img: 'assets/buggy_2seat_green_car.jpg?v=2', pos: 'center center', cap: { en: 'Green/Red 2-Seat Big Buggy', zh: '绿红2座大号 Buggy 实拍', th: 'บักกี้ใหญ่ 2 ที่นั่ง สีเขียว-แดง', ko: '그린/레드 2인승 버기카', lo: 'ລຸ້ນ 2 ບ່ອນນັ່ງ ສີຂຽວ-ແດງ' } },
+    { img: 'assets/bikes_close.jpg?v=2', pos: 'center center', cap: { en: 'Honda Click 125i / Scoopy', zh: 'Honda Click / Scoopy 实拍近景', th: 'Honda Click / Scoopy สภาพใหม่', ko: '혼다 클릭 125i / 스쿠피', lo: 'Honda Click 125i / Scoopy' } }
   ]
 };
 
@@ -605,7 +605,7 @@ const UI = {
     terms: [
       'Free helmets provided with every rental.',
       'Flexible deposit: Original Passport, Hotel Signature / Guarantee, or Cash Deposit.',
-      'Riding area: within 50 km around Vang Vieng (exceeding 50 km south incurs a 500,000 KIP fee).',
+      'Riding area: within 50 km around Vang Vieng (exceeding 50 km south incurs a 500,000 LAK fee).',
       'Pay in cash or LaoQR directly at the shop upon pickup.'
     ],
     shopTitle: '📍 Souksakhon Shop & Contact',
@@ -647,7 +647,7 @@ const UI = {
     terms: [
       '每辆车均免费配备头盔，车况现检现提。',
       '支持多种押金方式：护照原件、入住酒店签字担保或现金押金。',
-      '活动范围限万荣周边 50 公里内（往南超出 50 公里需加收 500,000 KIP）。',
+      '活动范围限万荣周边 50 公里内（往南超出 50 公里需加收 500,000 基普 / LAK）。',
       '到店取车时再现场支付（现金或 LaoQR 均可）。'
     ],
     shopTitle: '📍 门店位置与联系方式',
@@ -731,7 +731,7 @@ const UI = {
     terms: [
       '모든 차량 대여 시 헬멧이 무료로 제공됩니다.',
       '보증 방식 선택 가능: 여권 원본, 숙박 호텔 서명 보증, 또는 현금 보증금.',
-      '주행 가능 범위: 방비엥 반경 50km 이내 (초과 시 500,000 KIP 추가 요금).',
+      '주행 가능 범위: 방비엥 반경 50km 이내 (초과 시 500,000 LAK 추가 요금).',
       '매장 픽업 시 현금 또는 LaoQR로 결제하시면 됩니다.'
     ],
     shopTitle: '📍 매장 위치 및 연락처',
@@ -809,7 +809,12 @@ if (!SITE_CONFIG.previewMode) {
 })();
 
 function fmtKip(num) {
-  return Number(num).toLocaleString('en-US') + ' KIP';
+  const n = Number(num).toLocaleString('en-US');
+  return curLang === 'zh' ? `${n} 基普 (LAK)` : `${n} LAK`;
+}
+
+function fmtKipEn(num) {
+  return Number(num).toLocaleString('en-US') + ' LAK';
 }
 
 function esc(s) {
@@ -904,7 +909,7 @@ function renderFleet() {
           <div class="dur-row">${btns}</div>
           <div class="vfoot">
             <div class="vprice">
-              ${fmtKip(r.kip)}
+              <span class="notranslate" translate="no">${fmtKip(r.kip)}</span>
               <small>${esc(r.desc[curLang])}</small>
             </div>
             <button class="book-btn" onclick="pickVehicle(${vIdx})">${esc(u.bookBtn)}</button>
@@ -987,8 +992,8 @@ function buildBookingCard() {
   document.getElementById('rc-ref').textContent = `REF: ${ref}`;
   document.getElementById('rc-rows').innerHTML = `
     <div><strong>${esc(u.rVeh)}:</strong> ${esc(v.title[curLang])}</div>
-    <div><strong>${esc(u.rDur)}:</strong> ${esc(r.desc[curLang])} (${fmtKip(r.kip)})</div>
-    <div><strong>${esc(u.rQty)} &amp; ${esc(u.rTotal)}:</strong> ${qty} ${esc(u.unitSuffix)} = <strong style="color:#dc2626;">${fmtKip(totalKip)}</strong></div>
+    <div><strong>${esc(u.rDur)}:</strong> ${esc(r.desc[curLang])} (<span class="notranslate" translate="no">${fmtKip(r.kip)}</span>)</div>
+    <div><strong>${esc(u.rQty)} &amp; ${esc(u.rTotal)}:</strong> ${qty} ${esc(u.unitSuffix)} = <strong class="notranslate" translate="no" style="color:#dc2626;">${fmtKip(totalKip)}</strong></div>
     <div><strong>${esc(u.rDate)}:</strong> ${esc(dt)} · ${esc(tm)}</div>
     <div><strong>${esc(u.rDep)}:</strong> ${esc(u.deps[depIdx])}</div>
     <div><strong>${esc(u.rGuest)}:</strong> ${esc(guest)}</div>
@@ -998,8 +1003,8 @@ function buildBookingCard() {
   lastWaText = [
     `Hello Souksakhon Buggy & Motorbike! Booking Request [${ref}]:`,
     `- Vehicle: ${v.title.en}`,
-    `- Duration: ${r.desc.en} (${fmtKip(r.kip)})`,
-    `- Quantity: ${qty} => Total: ${fmtKip(totalKip)}`,
+    `- Duration: ${r.desc.en} (${fmtKipEn(r.kip)})`,
+    `- Quantity: ${qty} => Total: ${fmtKipEn(totalKip)}`,
     `- Pickup: ${dt} at ${tm}`,
     `- Deposit: ${UI.en.deps[depIdx]}`,
     guest !== '-' ? `- Guest/Hotel: ${guest}` : null
