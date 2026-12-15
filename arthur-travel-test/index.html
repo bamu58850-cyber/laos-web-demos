@@ -154,11 +154,56 @@
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     padding-top: 10px; border-top: 1px solid #E8E2D5;
   }
-  .tc-price { font-size: 18px; font-weight: 900; color: var(--bronze); }
+  .tc-price { font-size: 17px; font-weight: 900; color: var(--bronze); white-space: nowrap; }
   .tc-price small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .tc-actions { display: flex; gap: 6px; align-items: center; }
+  .tc-det-btn {
+    background: #fff; color: var(--olive); border: 1.5px solid var(--gold);
+    padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .tc-det-btn:hover { background: var(--sand); }
   .tc-btn {
     background: var(--olive); color: var(--cream); border: 1px solid var(--gold);
-    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .tc-clickable { cursor: pointer; }
+  .cal-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 120;
+    background: rgba(20, 23, 14, 0.65); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    background: var(--cream); border: 2px solid var(--gold); border-radius: 18px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35); position: relative;
+  }
+  .modal-hero { position: relative; height: 210px; background: #E4DFD1; }
+  .modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-close {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid var(--gold); background: rgba(34, 37, 26, 0.85); color: #fff;
+    font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  .modal-body { padding: 16px 18px 20px; }
+  .modal-pill {
+    display: inline-block; background: var(--sand); color: var(--bronze);
+    border: 1px solid var(--gold); font-size: 11px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .modal-body h3 { margin: 0 0 6px; font-size: 20px; color: var(--olive); }
+  .modal-intro { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .modal-sec {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 9px;
+  }
+  .modal-sec h4 { margin: 0 0 5px; font-size: 12.5px; color: var(--olive); font-weight: 800; }
+  .modal-sec ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #333623; line-height: 1.55; }
+  .modal-book-btn {
+    width: 100%; margin-top: 6px; background: var(--olive); color: var(--cream);
+    border: 1.5px solid var(--gold); border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 900; cursor: pointer;
   }
 
   .more-note {
@@ -357,9 +402,9 @@
         </div>
 
         <div class="cal-header">
-          <button class="cal-nav" type="button" onclick="shiftMonth(-1)">&lt;</button>
+          <button class="cal-nav" type="button" id="cal-prev" onclick="shiftMonth(-1)">&lt;</button>
           <span id="cal-month">December 2026</span>
-          <button class="cal-nav" type="button" onclick="shiftMonth(1)">&gt;</button>
+          <button class="cal-nav" type="button" id="cal-next" onclick="shiftMonth(1)">&gt;</button>
         </div>
         <div class="cal-weekdays" id="cal-weekdays"></div>
         <div class="cal-days" id="cal-days"></div>
@@ -432,6 +477,33 @@
   <span id="foot-txt">© 2026 Arthur Travel · Vang Vieng, Laos · Domain reserved: arthur-travel-vangvieng.la</span>
 </footer>
 
+<div class="modal-backdrop" id="tour-modal" onclick="if(event.target===this) closeDetails()">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-hero">
+      <img id="md-img" src="" alt="">
+      <button class="modal-close" type="button" onclick="closeDetails()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="modal-pill" id="md-badge"></span>
+      <h3 class="serif" id="md-title"></h3>
+      <p class="modal-intro" id="md-intro"></p>
+      <div class="modal-sec">
+        <h4 id="md-h-hi">Highlights &amp; Experience</h4>
+        <ul id="md-ul-hi"></ul>
+      </div>
+      <div class="modal-sec">
+        <h4 id="md-h-inc">What's Included</h4>
+        <ul id="md-ul-inc"></ul>
+      </div>
+      <div class="modal-sec">
+        <h4 id="md-h-note">Good to Know</h4>
+        <ul id="md-ul-note"></ul>
+      </div>
+      <button class="modal-book-btn" type="button" id="md-book-btn" onclick="bookFromModal()">Select This Tour &amp; Calculate →</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const SITE_CONFIG = {
   previewMode: new URLSearchParams(window.location.search).get('preview') !== '0',
@@ -462,7 +534,31 @@ const SITE_CONFIG = {
       },
       fromTxt: { en: 'From $20 / pax', zh: '低至 $20 / 位起', th: 'เริ่มต้น $20 / ท่าน', ko: '최저 $20 / 1인', lo: 'ເລີ່ມຕົ້ນ $20 / ຄົນ' },
       amSub: { en: '09:00 AM River Departure', zh: '上午 09:00 出发', th: 'รอบเช้า 09:00 น.', ko: '오전 09:00 출발', lo: 'ອອກເດີນທາງ 09:00' },
-      pmSub: { en: '13:30 PM Afternoon Trip', zh: '下午 13:30 出发', th: 'รอบบ่าย 13:30 น.', ko: '오후 13:30 출발', lo: 'ອອກເດີນທາງ 13:30' }
+      pmSub: { en: '13:30 PM Afternoon Trip', zh: '下午 13:30 出发', th: 'รอบบ่าย 13:30 น.', ko: '오후 13:30 출발', lo: 'ອອກເດີນທາງ 13:30' },
+      details: {
+        duration: { en: 'Approx. 2.5 – 3 Hours', zh: '时长约 2.5 – 3 小时', th: 'ระยะเวลา 2.5 – 3 ชั่วโมง', ko: '소요 시간 약 2.5~3시간', lo: 'ໃຊ້ເວລາປະມານ 2.5 – 3 ຊົ່ວໂມງ' },
+        hi: {
+          en: ['Paddle along the scenic Nam Song River past dramatic karst cliffs', 'Stop at riverside viewpoints & bamboo rest areas along the route', 'Automatic group discount: 1 Pax $55 · 2–3 Pax $30/pp · 4+ Pax $20/pp'],
+          zh: ['乘皮划艇畅游风景如画的南松河，近距离欣赏万荣喀斯特峰林', '沿途经过河畔竹亭观景点，轻松拍照打卡', '人多更划算阶梯价：1人 $55 · 2–3人 $30/位 · 4人+ $20/位'],
+          th: ['พายเรือคายัคชมวิวภูเขาหินปูนสองฝั่งแม่น้ำซอง', 'แวะจุดพักและชมวิวธรรมชาติริมแม่น้ำ', 'ยิ่งมาหลายคนยิ่งถูก: 1 ท่าน $55 · 2–3 ท่าน $30 · 4+ ท่าน $20/คน'],
+          ko: ['남송강을 따라 방비엥 카르스트 절경을 감상하며 카약킹', '강변 뷰포인트 및 대나무 쉼터에서 휴식과 사진 촬영', '인원별 자동 할인: 1인 $55 · 2–3인 $30/인 · 4인+ $20/인'],
+          lo: ['ພາຍເຮືອຄາຍັກຊົມວິວພູຫີນປູນທີ່ສວຍງາມຕາມລຳແມ່ນ້ຳຊອງ', 'ແວ່ພັກຜ່ອນ ແລະ ຖ່າຍຮູບຕາມຈຸດຊົມວິວແຄມນ້ຳ', 'ລາຄາຫຼຸດຕາມຈຳນວນ: 1 ຄົນ $55 · 2–3 ຄົນ $30/ຄົນ · 4+ ຄົນ $20/ຄົນ']
+        },
+        inc: {
+          en: ['Experienced local English-speaking guide', 'Life vest, helmet, paddle & waterproof dry bag', 'Hotel pickup & return transfer in Vang Vieng town'],
+          zh: ['经验丰富的本地英语向导全程陪同', '救生衣、头盔、船桨及防水收纳袋', '万荣市区酒店往返免费接送'],
+          th: ['ไกด์ท้องถิ่นมากประสบการณ์คอยดูแลตลอดเส้นทาง', 'เสื้อชูชีพ หมวกกันน็อก ไม้พาย และกระเป๋ากันน้ำ', 'รถรับ-ส่งโรงแรมในตัวเมืองวังเวียงฟรี'],
+          ko: ['현지 베테랑 가이드 동행 및 안전 안내', '구명조끼, 헬멧, 패들 및 방수 드라이백 제공', '방비엥 시내 호텔 무료 픽업 및 샌딩'],
+          lo: ['ໄກ້ທ້ອງຖິ່ນຜູ້ຊຳນານດູແລຕະຫຼອດເສັ້ນທາງ', 'ເສື້ອຊູຊີບ, ໝວກກັນກະທົບ, ໄມ້ພາຍ ແລະ ຖົງກັນນ້ຳ', 'ລົດຮັບ-ສົ່ງໂຮງແຮມໃນເມືອງວັງວຽງຟຣີ']
+        },
+        note: {
+          en: ['Bring swimwear or quick-dry clothes and sandals/water shoes', 'Full operator schedule & extra details can be customized anytime'],
+          zh: ['建议穿着速干衣物或泳装及凉鞋/涉水鞋', '可根据您的详细安排继续补充更多停靠点与细节'],
+          th: ['แนะนำใส่ชุดแห้งเร็วหรือชุดว่ายน้ำ และรองเท้าแตะรัดส้น', 'รายละเอียดจุดแวะพักเพิ่มเติมสามารถปรับตามข้อมูลจากทางร้านได้'],
+          ko: ['래쉬가드 등 빠르게 마르는 복장과 아쿠아슈즈/샌들을 권장합니다', '상세 일정은 업체 안내에 따라 추가 업데이트됩니다'],
+          lo: ['ແນະນຳໃຫ້ໃສ່ຊຸດທີ່ແຫ້ງໄວ ແລະ ເກີບລຸຍນ້ຳ', 'ລາຍລະອຽດຈຸດແວ່ຕ່າງໆຈະເພີ່ມເຕີມຕາມຂໍ້ມູນລະອຽດຂອງຮ້ານ']
+        }
+      }
     },
     {
       id: 'balloon',
@@ -487,7 +583,31 @@ const SITE_CONFIG = {
       },
       fromTxt: { en: '$119 / pax', zh: '$119 / 位', th: '$119 / ท่าน', ko: '$119 / 1인', lo: '$119 / ຄົນ' },
       amSub: { en: '05:30 AM Sunrise Pickup', zh: '05:30 日出早场接送', th: '05:30 รอบชมพระอาทิตย์ขึ้น', ko: '05:30 일출 픽업', lo: '05:30 ຮອບຕາເວັນຂຶ້ນ' },
-      pmSub: { en: '16:00 PM Sunset Pickup', zh: '16:00 日落夕阳接送', th: '16:00 รอบชมพระอาทิตย์ตก', ko: '16:00 일몰 픽업', lo: '16:00 ຮອບຕາເວັນຕົກ' }
+      pmSub: { en: '16:00 PM Sunset Pickup', zh: '16:00 日落夕阳接送', th: '16:00 รอบชมพระอาทิตย์ตก', ko: '16:00 일몰 픽업', lo: '16:00 ຮອບຕາເວັນຕົກ' },
+      details: {
+        duration: { en: '30 Minutes Air Flight (~1.5h total with transfer)', zh: '高空飞行 30 分钟（含接送约 1.5 小时）', th: 'บินจริง 30 นาที (รวมรับ-ส่งประมาณ 1.5 ชม.)', ko: '비행 시간 30분 (픽업 포함 약 1.5시간)', lo: 'ເວລາບິນ 30 ນາທີ (ລວມຮັບ-ສົ່ງປະມານ 1.5 ຊົ່ວໂມງ)' },
+        hi: {
+          en: ['30 minutes scenic flight soaring smoothly over Vang Vieng karst peaks & Nam Song River', 'Choose Morning Sunrise (05:30 AM pickup) or Sunset (16:00 PM pickup)', 'Panoramic photo views across mist-covered valleys and golden skies'],
+          zh: ['实飞 30 分钟高空观景，缓缓飞越万荣山谷、南松河与喀斯特群峰', '可选日出早场（05:30接送）或日落晚场（16:00接送）', '360° 全景捕捉晨雾云海与金色晚霞大片'],
+          th: ['บินชมวิวมุมสูง 30 นาทีเหนือแม่น้ำซองและภูเขาหินปูนวังเวียง', 'เลือกรอบเช้าชมพระอาทิตย์ขึ้น (05:30) หรือรอบเย็นชมพระอาทิตย์ตก (16:00)', 'วิวพาโนรามา 360 องศา เหมาะสำหรับการถ่ายภาพประทับใจ'],
+          ko: ['남송강과 방비엥 카르스트 봉우리 위를 30분간 유유히 비행', '오전 일출 타임(05:30 픽업) 또는 오후 일몰 타임(16:00 픽업) 선택', '안개 낀 계곡과 황금빛 하늘이 어우러진 360도 파노라마 뷰'],
+          lo: ['ບິນຊົມວິວສູງ 30 ນາທີ ເໜືອແມ່ນ້ຳຊອງ ແລະ ພູຫີນປູນວັງວຽງ', 'ເລືອກຮອບຕາເວັນຂຶ້ນ (05:30) ຫຼື ຮອບຕາເວັນຕົກ (16:00)', 'ຊົມວິວພາໂນຣາມາ 360 ອົງສາ ສຳລັບການຖ່າຍຮູບທີ່ສວຍງາມ']
+        },
+        inc: {
+          en: ['30-minute shared hot air balloon flight with licensed pilot', 'Free round-trip hotel pickup & drop-off in Vang Vieng', 'Pre-flight tea/coffee & flight safety briefing'],
+          zh: ['30 分钟共享热气球观光飞行（持证资深飞行员驾驶）', '万荣市区酒店往返免费接送', '起飞前热茶/咖啡简餐及安全须知讲解'],
+          th: ['ขึ้นบอลลูนชมวิว 30 นาทีพร้อมนักบินที่ได้รับใบอนุญาต', 'บริการรถรับ-ส่งโรงแรมฟรีไป-กลับในวังเวียง', 'ชา/กาแฟก่อนขึ้นบิน และคำแนะนำด้านความปลอดภัย'],
+          ko: ['공인 조종사와 함께하는 30분 열기구 비행', '방비엥 시내 호텔 왕복 무료 픽업/샌딩', '비행 전 차/커피 제공 및 안전 브리핑'],
+          lo: ['ບິນບານລູນ 30 ນາທີ ພ້ອມນັກບິນທີ່ມີໃບອະນຸຍາດ', 'ບໍລິການລົດຮັບ-ສົ່ງໂຮງແຮມຟຣີໄປ-ກັບໃນວັງວຽງ', 'ຊາ/ກາເຟກ່ອນຂຶ້ນບິນ ແລະ ການແນະນຳຄວາມປອດໄພ']
+        },
+        note: {
+          en: ['Flight times depend on wind & weather for your safety — free reschedule or refund if grounded', 'Exact pickup window confirmed via WhatsApp the evening before'],
+          zh: ['具体起飞视当日风力与天气而定；如遇天气原因禁飞可免费改期或退改', '出发前一天傍晚通过 WhatsApp 确认具体酒店大堂接车时间'],
+          th: ['เวลาบินขึ้นอยู่กับสภาพอากาศและความปลอดภัย หากบินไม่ได้สามารถเลื่อนรอบหรือขอคืนเงินได้', 'แจ้งเวลารถรับที่แน่นอนทาง WhatsApp ล่วงหน้า 1 วัน'],
+          ko: ['안전을 위해 기상 상황에 따라 비행 시간이 조정되며, 결항 시 무료 일정 변경/환불 가능', '정확한 호텔 픽업 시간은 투어 전날 저녁 WhatsApp으로 안내됩니다'],
+          lo: ['ການບິນຂຶ້ນກັບສະພາບອາກາດເພື່ອຄວາມປອດໄພ — ຫາກບິນບໍ່ໄດ້ສາມາດປ່ຽນມື້ ຫຼື ຍົກເລີກໄດ້', 'ຢືນຢັນເວລາຮັບທີ່ໂຮງແຮມຜ່ານ WhatsApp ກ່ອນມື້ເດີນທາງ']
+        }
+      }
     },
     {
       id: 'paramotor',
@@ -512,7 +632,31 @@ const SITE_CONFIG = {
       },
       fromTxt: { en: '$119 / pax', zh: '$119 / 位', th: '$119 / ท่าน', ko: '$119 / 1인', lo: '$119 / ຄົນ' },
       amSub: { en: '06:00 AM Morning Flight', zh: '06:00 早场飞行接送', th: '06:00 รอบเช้า', ko: '06:00 오전 비행', lo: '06:00 ຮອບເຊົ້າ' },
-      pmSub: { en: '16:15 PM Sunset Flight', zh: '16:15 夕阳晚场接送', th: '16:15 รอบเย็น', ko: '16:15 일몰 비행', lo: '16:15 ຮອບແລງ' }
+      pmSub: { en: '16:15 PM Sunset Flight', zh: '16:15 夕阳晚场接送', th: '16:15 รอบเย็น', ko: '16:15 일몰 비행', lo: '16:15 ຮອບແລງ' },
+      details: {
+        duration: { en: '15 Minutes Powered Flight', zh: '高空动力伞飞 15 分钟', th: 'บินพารามอเตอร์ 15 นาที', ko: '패러모터 비행 15분', lo: 'ເວລາບິນພາຣາມໍເຕີ 15 ນາທີ' },
+        hi: {
+          en: ['15 minutes thrilling tandem paramotor flight gliding close to limestone cliffs & rice paddies', 'No running or jumping needed — smooth wheeled trike takeoff & landing', 'Available in fresh morning mist (06:00 AM) or golden sunset glow (16:15 PM)'],
+          zh: ['15 分钟高空双人动力伞航程，低空贴近喀斯特悬崖、稻田与南松河盘旋', '轮式座架起降，无需跑步起跳、平稳安全好上手', '可选清晨云雾（06:00）或金色晚霞（16:15）时段'],
+          th: ['บินพารามอเตอร์คู่ 15 นาที ผ่านผาหินปูน ทุ่งนา และแม่น้ำซอง', 'ขึ้น-ลงด้วยล้ออย่างนุ่มนวล ไม่ต้องวิ่งออกตัว', 'เลือกรอบเช้าชมหมอก (06:00) หรือรอบเย็นชมอาทิตย์ตก (16:15)'],
+          ko: ['15분간 석회암 절벽과 들판, 남송강 가까이에서 즐기는 짜릿한 비행', '바퀴가 달린 트라이크 이착륙으로 달리지 않고 편안하게 탑승', '상쾌한 아침(06:00) 또는 노을 지는 오후(16:15) 선택 가능'],
+          lo: ['ບິນພາຣາມໍເຕີຄູ່ 15 ນາທີ ໃກ້ຊິດຜາຫີນປູນ, ທົ່ງນາ ແລະ ແມ່ນ້ຳຊອງ', 'ຂຶ້ນ-ລົງດ້ວຍລໍ້ນຸ້ມນວນ ບໍ່ຈຳເປັນຕ້ອງແລ່ນອອກໂຕ', 'ເລືອກຮອບເຊົ້າ (06:00) ຫຼື ຮອບຕາເວັນຕົກ (16:15)']
+        },
+        inc: {
+          en: ['15-minute tandem flight with certified experienced pilot', 'Safety helmet, harness & protective flight gear', 'Free round-trip pickup from your hotel in Vang Vieng'],
+          zh: ['15 分钟持证资深飞行员一对一双人带飞', '专业航空头盔、安全背带及防护装备', '万荣市区酒店免费往返专车接送'],
+          th: ['บินคู่ 15 นาทีกับนักบินมืออาชีพที่ผ่านการรับรอง', 'หมวกกันน็อกและอุปกรณ์นิรภัยครบชุด', 'รถรับ-ส่งโรงแรมฟรีไป-กลับในวังเวียง'],
+          ko: ['전문 자격을 갖춘 조종사와의 15분 탠덤 비행', '안전 헬멧 및 하네스 장비 일체 포함', '방비엥 시내 호텔 왕복 무료 픽업/샌딩'],
+          lo: ['ບິນຄູ່ 15 ນາທີ ພ້ອມນັກບິນທີ່ມີໃບອະນຸຍາດ', 'ໝວກກັນກະທົບ ແລະ ອຸປະກອນຄວາມປອດໄພຄົບຊຸດ', 'ລົດຮັບ-ສົ່ງໂຮງແຮມຟຣີໄປ-ກັບໃນວັງວຽງ']
+        },
+        note: {
+          en: ['No prior experience needed — pilots handle everything from takeoff to landing', 'Action camera (GoPro / 360°) photo & video add-on available on site'],
+          zh: ['无需任何飞行经验，飞行员全程操控起降与安全', '现场可选配运动相机 / 360° 全景拍摄服务'],
+          th: ['ไม่ต้องมีประสบการณ์มาก่อน นักบินดูแลทุกขั้นตอน', 'สามารถสอบถามบริการเช่ากล้อง GoPro / 360° เพิ่มเติมหน้างานได้'],
+          ko: ['경험이 전혀 없어도 조종사가 이착륙을 전담하므로 안심하고 탑승 가능', '현장에서 액션캠(GoPro/360도) 촬영 옵션 추가 문의 가능'],
+          lo: ['ບໍ່ຈຳເປັນຕ້ອງມີປະສົບການ ນັກບິນດູແລທຸກຂັ້ນຕອນ', 'ສາມາດສອບຖາມເຊົ່າກ້ອງຖ່າຍຮູບ GoPro / 360° ເພີ່ມເຕີມໜ້າງານໄດ້']
+        }
+      }
     }
   ]
 };
@@ -528,7 +672,14 @@ const UI = {
     heroCta: 'Check Prices & Book Now ↓',
     secH: 'Curated Vang Vieng Experiences',
     secSub: 'Real local photos · Instant group tier calculator · No hidden fees',
-    btnSelect: 'Select & Calculate →',
+    btnSelect: 'Book →',
+    btnDetails: 'Details',
+    detHighlights: 'Highlights & Explanations',
+    detIncluded: "What's Included",
+    detNotes: 'Good to Know',
+    detBook: 'Select This Tour & Calculate Price →',
+    tierHintAuto: 'Auto group tier pricing applied',
+    tierHintFlat: 'Standard per-person operator rate',
     moreNote: '📌 More Vang Vieng activities (Caving, Blue Lagoon & Tubing) will be added here as the remaining catalog is finalized.',
     bookH: 'Reserve & Instant Guest Confirmation',
     step1: '1. Choose Guests, Date & Preferred Slot',
@@ -536,7 +687,7 @@ const UI = {
     lblPax: 'Number of Guests',
     perPerson: 'person',
     weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    months: ['December 2026', 'January 2027'],
+    monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     lblAm: '☀️ Morning Slot',
     lblPm: '🌅 Sunset / Afternoon',
     lblTourSel: 'Selected Activity',
@@ -562,7 +713,14 @@ const UI = {
     heroCta: '在线算价并立即预约 ↓',
     secH: '万荣精选户外 & 飞行体验',
     secSub: '100% 实景拍摄 · 人数阶梯自动算价 · 绝无隐形消费',
-    btnSelect: '选这项目算价 →',
+    btnSelect: '去预订 →',
+    btnDetails: '查看详情',
+    detHighlights: '行程亮点与详细说明',
+    detIncluded: '费用包含服务',
+    detNotes: '出行温馨提示',
+    detBook: '选择该项目并算价预订 →',
+    tierHintAuto: '已自动按人数匹配阶梯优惠价',
+    tierHintFlat: '标准直营单人统一定价',
     moreNote: '📌 更多万荣本地项目（溶洞探险、蓝色泻湖、轮胎漂流等）即将随完整清单陆续上线。',
     bookH: '实时算价预订 & 秒出游客电子确认单',
     step1: '1. 选择人数、出行日期与场次',
@@ -570,7 +728,7 @@ const UI = {
     lblPax: '出行人数',
     perPerson: '位',
     weekdays: ['一', '二', '三', '四', '五', '六', '日'],
-    months: ['2026年 12月', '2027年 1月'],
+    monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
     lblAm: '☀️ 早场 / 上午出发',
     lblPm: '🌅 夕阳 / 下午出发',
     lblTourSel: '已选活动项目',
@@ -596,7 +754,14 @@ const UI = {
     heroCta: 'เช็คราคาและจองเลย ↓',
     secH: 'กิจกรรมยอดนิยมในวังเวียง',
     secSub: 'ภาพจริงจากหน้างาน · คำนวณราคาตามจำนวนคนอัตโนมัติ',
-    btnSelect: 'เลือก & คำนวณราคา →',
+    btnSelect: 'จอง →',
+    btnDetails: 'รายละเอียด',
+    detHighlights: 'รายละเอียดและไฮไลท์ทัวร์',
+    detIncluded: 'สิ่งที่รวมในแพ็กเกจ',
+    detNotes: 'ข้อแนะนำเพิ่มเติม',
+    detBook: 'เลือกทัวร์นี้ & คำนวณราคา →',
+    tierHintAuto: 'คำนวณราคาส่วนลดตามจำนวนคนอัตโนมัติ',
+    tierHintFlat: 'ราคาตรงมาตรฐานต่อท่าน',
     moreNote: '📌 กิจกรรมอื่นๆ ในวังเวียง (บลูลากูน, ล่องห่วงยาง, ถ้ำ) กำลังทยอยอัปเดตเพิ่มเติมเร็วๆ นี้',
     bookH: 'คำนวณราคา & ออกใบยืนยันการจองทันที',
     step1: '1. เลือกจำนวนผู้เดินทาง วันที่ และรอบเวลา',
@@ -604,7 +769,7 @@ const UI = {
     lblPax: 'จำนวนผู้เดินทาง',
     perPerson: 'ท่าน',
     weekdays: ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'],
-    months: ['ธันวาคม 2026', 'มกราคม 2027'],
+    monthNames: ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'],
     lblAm: '☀️ รอบเช้า',
     lblPm: '🌅 รอบบ่าย / เย็น',
     lblTourSel: 'กิจกรรมที่เลือก',
@@ -630,7 +795,14 @@ const UI = {
     heroCta: '요금 계산 및 예약 ↓',
     secH: '방비엥 인기 액티비티',
     secSub: '100% 실제 사진 · 인원별 자동 할인 계산기',
-    btnSelect: '선택 및 요금 계산 →',
+    btnSelect: '예약 →',
+    btnDetails: '상세보기',
+    detHighlights: '투어 상세 안내 및 특징',
+    detIncluded: '포함 사항',
+    detNotes: '이용 안내사항',
+    detBook: '이 투어 선택 및 요금 계산 →',
+    tierHintAuto: '인원별 자동 할인 요금 적용됨',
+    tierHintFlat: '현지 직영 표준 1인 요금',
     moreNote: '📌 블루라군, 동굴 튜빙 등 추가 투어 상품도 곧 업데이트될 예정입니다.',
     bookH: '실시간 요금 계산 및 예약 확인증 발급',
     step1: '1. 인원, 날짜 및 시간대 선택',
@@ -638,7 +810,7 @@ const UI = {
     lblPax: '예약 인원',
     perPerson: '인',
     weekdays: ['월', '화', '수', '목', '금', '토', '일'],
-    months: ['2026년 12월', '2027년 1월'],
+    monthNames: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
     lblAm: '☀️ 오전 타임',
     lblPm: '🌅 오후 / 일몰 타임',
     lblTourSel: '선택한 투어',
@@ -664,7 +836,14 @@ const UI = {
     heroCta: 'ກວດລາຄາ & ຈອງເລີຍ ↓',
     secH: 'ກິດຈະກຳແນະນຳທີ່ວັງວຽງ',
     secSub: 'ຮູບພາບຕົວຈິງ 100% · ຄຳນວນລາຄາຕາມຈຳນວນຄົນອັດຕະໂນມັດ',
-    btnSelect: 'ເລືອກ & ຄຳນວນລາຄາ →',
+    btnSelect: 'ຈອງ →',
+    btnDetails: 'ລາຍລະອຽດ',
+    detHighlights: 'ລາຍລະອຽດ ແລະ ຈຸດເດັ່ນຂອງທົວ',
+    detIncluded: 'ສິ່ງທີ່ລວມຢູ່ໃນແພັກເກັດ',
+    detNotes: 'ຂໍ້ຄວນຮູ້ເພີ່ມເຕີມ',
+    detBook: 'ເລືອກທົວນີ້ & ຄຳນວນລາຄາ →',
+    tierHintAuto: 'ຄຳນວນລາຄາຫຼຸດຕາມຈຳນວນຄົນອັດຕະໂນມັດ',
+    tierHintFlat: 'ລາຄາມາດຕະຖານຕໍ່ຄົນ',
     moreNote: '📌 ກິດຈະກຳອື່ນໆ (ບລູລາກູນ, ລອດຖ້ຳ) ຈະອັບເດດເພີ່ມເຕີມໃນໄວໆນີ້.',
     bookH: 'ຈອງ ແລະ ອອກໃບຢືນຢັນການຈອງທັນທີ',
     step1: '1. ເລືອກຈຳນວນຄົນ, ວັນທີ ແລະ ເວລາ',
@@ -672,7 +851,7 @@ const UI = {
     lblPax: 'ຈຳນວນຜູ້ເດີນທາງ',
     perPerson: 'ຄົນ',
     weekdays: ['ຈ.', 'ອ.', 'ພ.', 'ພຫ.', 'ສ.', 'ສ.', 'ອາ.'],
-    months: ['ທັນວາ 2026', 'ມັງກອນ 2027'],
+    monthNames: ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'],
     lblAm: '☀️ ຮອບເຊົ້າ',
     lblPm: '🌅 ຮອບບ່າຍ / ແລງ',
     lblTourSel: 'ກິດຈະກຳທີ່ເລືອກ',
@@ -690,13 +869,31 @@ const UI = {
   }
 };
 
-const CAL_MONTHS = [
-  { year: 2026, mNameIdx: 0, mShort: 'Dec', startOffset: 1, days: 31, minDay: 15 },
-  { year: 2027, mNameIdx: 1, mShort: 'Jan', startOffset: 4, days: 31, minDay: 1 }
-];
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function buildDynamicMonths(startYear, startMonth0, count) {
+  const list = [];
+  for (let i = 0; i < count; i++) {
+    const dt = new Date(startYear, startMonth0 + i, 1);
+    const y = dt.getFullYear();
+    const m0 = dt.getMonth();
+    const days = new Date(y, m0 + 1, 0).getDate();
+    const startOffset = (dt.getDay() + 6) % 7; // Mon=0..Sun=6
+    list.push({
+      year: y,
+      month0: m0,
+      mShort: SHORT_MONTHS[m0],
+      startOffset,
+      days,
+      minDay: (i === 0) ? 15 : 1
+    });
+  }
+  return list;
+}
+const CAL_MONTHS = buildDynamicMonths(2026, 11, 25); // Dec 2026 through Dec 2028
 
 let curLang = 'en';
 let curTourIdx = 0;
+let modalTourIdx = 0;
 let curPax = 2;
 let curMonthIdx = 0;
 let curDay = 15;
@@ -723,19 +920,22 @@ function renderTours() {
   const u = UI[curLang];
   document.getElementById('tours-grid').innerHTML = SITE_CONFIG.tours.map((t, idx) => `
     <div class="tour-card ${idx === curTourIdx ? 'active-tour' : ''}">
-      <div class="tc-media">
+      <div class="tc-media tc-clickable" onclick="openDetails(${idx})">
         <img src="${t.img}" alt="${t.name[curLang]}" style="object-position:${t.pos||'center center'}">
         <span class="tc-badge">${t.badge[curLang]}</span>
       </div>
       <div class="tc-body">
-        <h3>${t.name[curLang]}</h3>
+        <h3 class="tc-clickable" onclick="openDetails(${idx})">${t.name[curLang]}</h3>
         <p>${t.desc[curLang]}</p>
         <div class="tier-pills">
           ${t.tierLabels[curLang].map(lb => `<span class="tier-pill">${lb}</span>`).join('')}
         </div>
         <div class="tc-foot">
           <div class="tc-price">${t.fromTxt[curLang]}</div>
-          <button class="tc-btn" type="button" onclick="pickTourScroll(${idx})">${u.btnSelect}</button>
+          <div class="tc-actions">
+            <button class="tc-det-btn" type="button" onclick="openDetails(${idx})">${u.btnDetails}</button>
+            <button class="tc-btn" type="button" onclick="pickTourScroll(${idx})">${u.btnSelect}</button>
+          </div>
         </div>
       </div>
     </div>
@@ -752,6 +952,7 @@ function updateLiveSummary() {
   const t = SITE_CONFIG.tours[curTourIdx];
   const pr = calcTourPricing(t, curPax);
   document.getElementById('sel-tour-badge').textContent = `${t.name[curLang]} · $${pr.total}`;
+  document.getElementById('tier-hint').textContent = t.flatPrice ? u.tierHintFlat : u.tierHintAuto;
   document.getElementById('pax-val').textContent = curPax;
   document.getElementById('live-total').textContent = `$${pr.total}`;
   document.getElementById('live-unit').textContent = `$${pr.unit} / ${u.perPerson}`;
@@ -774,10 +975,19 @@ function changePax(delta) {
   updateLiveSummary();
 }
 
+function formatMonthTitle(cm, lang) {
+  const mName = UI[lang].monthNames[cm.month0];
+  if (lang === 'zh') return `${cm.year}年 ${mName}`;
+  if (lang === 'ko') return `${cm.year}년 ${mName}`;
+  return `${mName} ${cm.year}`;
+}
+
 function renderCalendar() {
   const u = UI[curLang];
   const cm = CAL_MONTHS[curMonthIdx];
-  document.getElementById('cal-month').textContent = u.months[cm.mNameIdx];
+  document.getElementById('cal-month').textContent = formatMonthTitle(cm, curLang);
+  document.getElementById('cal-prev').disabled = (curMonthIdx === 0);
+  document.getElementById('cal-next').disabled = (curMonthIdx === CAL_MONTHS.length - 1);
   document.getElementById('cal-weekdays').innerHTML = u.weekdays.map(w => `<span>${w}</span>`).join('');
 
   const cells = [];
@@ -893,6 +1103,38 @@ function openEmailSummary() {
   const subj = encodeURIComponent('Arthur Travel Booking Request');
   window.location.href = `mailto:${SITE_CONFIG.notifyEmail}?subject=${subj}&body=${encodeURIComponent(lastBookingText)}`;
 }
+
+function openDetails(idx) {
+  modalTourIdx = idx;
+  const t = SITE_CONFIG.tours[idx];
+  const u = UI[curLang];
+  document.getElementById('md-img').src = t.img;
+  document.getElementById('md-img').style.objectPosition = t.pos || 'center center';
+  document.getElementById('md-badge').textContent = `⏱ ${t.details.duration[curLang]}`;
+  document.getElementById('md-title').textContent = t.name[curLang];
+  document.getElementById('md-intro').textContent = t.desc[curLang];
+  document.getElementById('md-h-hi').textContent = u.detHighlights;
+  document.getElementById('md-h-inc').textContent = u.detIncluded;
+  document.getElementById('md-h-note').textContent = u.detNotes;
+  document.getElementById('md-ul-hi').innerHTML = t.details.hi[curLang].map(x => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('md-ul-inc').innerHTML = t.details.inc[curLang].map(x => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('md-ul-note').innerHTML = t.details.note[curLang].map(x => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('md-book-btn').textContent = u.detBook;
+  document.getElementById('tour-modal').classList.add('open');
+}
+
+function closeDetails() {
+  document.getElementById('tour-modal').classList.remove('open');
+}
+
+function bookFromModal() {
+  closeDetails();
+  pickTourScroll(modalTourIdx);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDetails();
+});
 
 renderTours();
 renderCalendar();
