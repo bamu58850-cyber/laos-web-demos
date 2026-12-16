@@ -397,6 +397,16 @@
   #terms-modal .modal-sec ul { font-size: 13px; line-height: 1.58; }
   #terms-modal .modal-sec li { margin-bottom: 5px; }
   #terms-modal .modal-book-btn { margin-top: 0; }
+  .tm-full-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; margin-bottom: 10px; }
+  .tm-full-box h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--olive); font-weight: 900; border-bottom: 1px solid #EAE4D6; padding-bottom: 4px; }
+  .tm-full-box h5 { margin: 9px 0 4px; font-size: 12.5px; color: var(--bronze); font-weight: 800; }
+  .tm-full-box p { margin: 0 0 6px; font-size: 12.5px; color: #2C2E20; line-height: 1.55; }
+  .tm-full-box ul { margin: 0 0 7px; padding-left: 18px; font-size: 12.5px; color: #2C2E20; line-height: 1.52; }
+  .tm-full-box li { margin-bottom: 3px; }
+  .tm-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 9px; font-size: 12px; }
+  .tm-tbl th, .tm-tbl td { border: 1px solid #DFD9CC; padding: 5px 8px; text-align: left; }
+  .tm-tbl th { background: var(--sand); color: var(--olive); font-weight: 800; }
+  .tm-note-banner { background: #FBF7EC; border: 1px dashed var(--gold); border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; color: var(--bronze); margin-bottom: 9px; }
   .weight-box {
     display: none; background: var(--sand); border: 1.5px solid #D4C5AE;
     border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
@@ -669,7 +679,7 @@
             <span class="pay-pill" id="pp-card">💳 Card</span>
             <a class="pay-pill" id="pp-loca" href="https://loca.la/locapay/" target="_blank" rel="noopener">🔗 Loca Pay Link ↗</a>
           </div>
-          <div class="pay-fee-note" id="lbl-card-fee">⚠️ Pay Cash/Card at office 1 day prior to activity (bank fee applies for card), or pay online via Loca Pay.</div>
+          <div class="pay-fee-note" id="lbl-card-fee">⚠️ Pay Cash/Card at office 1 day prior (local card fee: Visa 3%, Mastercard 6%), or pay online via Loca Pay.</div>
         </div>
         <div class="weight-box" id="weight-box">
           <div class="weight-head">
@@ -1129,7 +1139,7 @@ const UI = {
     ppCash: '💵 Cash (1 Day Prior)',
     ppCard: '💳 Card (Bank Fee)',
     ppLoca: '🔗 Loca Pay Link ↗',
-    cardFeeNote: '⚠️ Pay Cash/Card at office 1 day prior to activity (bank fee applies for card), or pay online via Loca Pay.',
+    cardFeeNote: '⚠️ Pay Cash/Card at office 1 day prior (local card fee: Visa 3%, Mastercard 6%), or pay online via Loca Pay.',
     weightH: '⚖️ Weight for Each Passenger (kg)',
     weightSub: 'Required for Hot Air Balloon & Paramotor safety',
     paxWeightLbl: 'Passenger',
@@ -1220,7 +1230,7 @@ const UI = {
     ppCash: '💵 Espèces (J-1)',
     ppCard: '💳 Carte (frais)',
     ppLoca: '🔗 Lien Loca Pay ↗',
-    cardFeeNote: '⚠️ Paiement espèces/carte au bureau 1 jour avant l’activité (frais bancaires par carte), ou en ligne via Loca Pay.',
+    cardFeeNote: '⚠️ Espèces/carte au bureau 1 jour avant (frais carte : Visa 3%, Mastercard 6%), ou en ligne via Loca Pay.',
     weightH: '⚖️ Poids de chaque passager (kg)',
     weightSub: 'Obligatoire pour la sécurité en montgolfière & paramoteur',
     paxWeightLbl: 'Passager',
@@ -1311,7 +1321,7 @@ const UI = {
     ppCash: '💵 Bar (1 Tag vorher)',
     ppCard: '💳 Karte (Gebühr)',
     ppLoca: '🔗 Loca Pay Link ↗',
-    cardFeeNote: '⚠️ Bar-/Kartenzahlung 1 Tag vor der Aktivität im Büro (bei Karte fällt eine Bankgebühr an) oder online per Loca Pay.',
+    cardFeeNote: '⚠️ Bar-/Kartenzahlung 1 Tag vorher im Büro (Kartengebühr: Visa 3%, Mastercard 6%) oder online per Loca Pay.',
     weightH: '⚖️ Gewicht pro Passagier (kg)',
     weightSub: 'Erforderlich für Heißluftballon- & Paramotor-Sicherheit',
     paxWeightLbl: 'Passagier',
@@ -1402,7 +1412,7 @@ const UI = {
     ppCash: '💵 नकद (1 दिन पहले)',
     ppCard: '💳 कार्ड (बैंक शुल्क)',
     ppLoca: '🔗 Loca Pay लिंक ↗',
-    cardFeeNote: '⚠️ नकद/कार्ड भुगतान गतिविधि से 1 दिन पहले ऑफिस में करें (कार्ड पर बैंक शुल्क लागू होगा), या Loca Pay से ऑनलाइन भुगतान करें।',
+    cardFeeNote: '⚠️ नकद/कार्ड भुगतान 1 दिन पहले ऑफिस में करें (कार्ड शुल्क: Visa 3%, Mastercard 6%) या Loca Pay से ऑनलाइन करें।',
     weightH: '⚖️ प्रत्येक यात्री का वजन (kg)',
     weightSub: 'हॉट एयर बलून और पैरामोटर सुरक्षा के लिए अनिवार्य',
     paxWeightLbl: 'यात्री',
@@ -1493,7 +1503,7 @@ const UI = {
     ppCash: '💵 Наличные (за 1 день)',
     ppCard: '💳 Карта (комиссия)',
     ppLoca: '🔗 Ссылка Loca Pay ↗',
-    cardFeeNote: '⚠️ Оплата наличными/картой в офисе за 1 день до активности (при оплате картой взимается комиссия банка) или онлайн через Loca Pay.',
+    cardFeeNote: '⚠️ Оплата наличными/картой в офисе за 1 день (комиссия по карте: Visa 3%, Mastercard 6%) или онлайн через Loca Pay.',
     weightH: '⚖️ Вес каждого пассажира (кг)',
     weightSub: 'Обязательно для безопасности полёта на шаре и парамоторе',
     paxWeightLbl: 'Пассажир',
@@ -1584,7 +1594,7 @@ const UI = {
     ppCash: '💵 现金（提前1天到店）',
     ppCard: '💳 刷卡（含手续费）',
     ppLoca: '🔗 Loca Pay 在线链接 ↗',
-    cardFeeNote: '⚠️ 温馨提示：现金或刷卡请于活动前 1 天到门店支付（刷卡需收取银行手续费），或通过 Loca Pay 提前线上支付。',
+    cardFeeNote: '⚠️ 温馨提示：现金或刷卡请于活动前 1 天到门店支付（刷卡手续费：Visa 3%、Mastercard 6%），或通过 Loca Pay 提前线上支付。',
     weightH: '⚖️ 每位乘客体重（kg）',
     weightSub: '热气球与动力伞飞行安全配载必填',
     paxWeightLbl: '乘客',
@@ -1985,18 +1995,232 @@ function clearTermsWarn() {
   document.getElementById('terms-consent').classList.remove('warn');
 }
 
+const FULL_TERMS_EN_HTML = `
+<div class="tm-full-box">
+  <h4>Book with Confidence</h4>
+  <p>If your activity cannot operate before it begins because of unsafe weather, safety concerns or operational problems, we will normally offer another available date or time. If rescheduling is not possible or reasonably suitable, you can receive a full refund.</p>
+  <p>Transportation services already provided are non-refundable.</p>
+  <p>Please read these Terms and Conditions before completing your booking. By completing payment or participating in an activity booked through <strong>Arthur Travel</strong>, you confirm that you have read, understood and agreed to these terms.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>1. Booking, Payment, and Confirmation</h4>
+  <h5>1.1 Book Early During Your Stay</h5>
+  <p>Paramotor and hot air balloon activities depend on weather, wind, visibility, safety and operational conditions. We strongly recommend booking for the earliest suitable day of your stay. Booking on your final day may leave no opportunity to reschedule if the activity cannot operate.</p>
+  <h5>1.2 Advance Booking and Payment</h5>
+  <p>Availability may be limited, especially during busy periods. Unless otherwise agreed in writing, full payment should be completed at least 48 hours before the scheduled activity.</p>
+  <p>A booking is confirmed only when:</p>
+  <ul>
+    <li>The required payment has been received.</li>
+    <li>Arthur Travel has confirmed the booking.</li>
+    <li>The customer has received a confirmation message, email or booking voucher.</li>
+  </ul>
+  <p>Unpaid reservations may be placed on a waiting list. Priority is given to fully paid bookings. Payment at the activity location or during hotel pick-up is not normally accepted unless approved by Arthur Travel in advance.</p>
+  <h5>1.3 Prices and Promotions</h5>
+  <p>The price confirmed at the time of booking applies to that booking. Prices and promotions may differ between Arthur Travel, local operators, hotels, travel agents, online platforms and other sellers. Finding a lower price after booking is not a valid reason for a refund or price adjustment. Promotions may be limited by date, time, availability, booking channel, activity package or promotional code.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>2. Customer and Travel Information</h4>
+  <p>Customers must provide complete and accurate information, which may include:</p>
+  <ul>
+    <li>Full name as shown on the passport.</li>
+    <li>Passport number or a clear passport information-page photo, where required.</li>
+    <li>Telephone number, email address and WhatsApp number.</li>
+    <li>Number, age and weight of participants where required.</li>
+    <li>Hotel name, accommodation address or meeting location.</li>
+    <li>Arrival date and time at the destination.</li>
+    <li>Departure date and time from the destination.</li>
+    <li>Relevant health, mobility or safety information.</li>
+  </ul>
+  <p>Passport information may be required for passenger registration, insurance, aviation compliance, activity-site requirements or verification by the operator or relevant authorities.</p>
+  <p>Arrival and departure information helps our team recommend the earliest suitable activity date and identify possible rescheduling opportunities if weather conditions change. Providing travel details does not guarantee suitable weather or activity availability. Customers remain responsible for allowing sufficient flexibility in their travel plans.</p>
+  <p>Arthur Travel is not responsible for delays, missed activities, denied participation or additional costs caused by incorrect, incomplete or late information supplied by the customer.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>3. Activity Times, Weather, and Operational Decisions</h4>
+  <h5>3.1 Estimated Times</h5>
+  <p>Activity times, hotel pick-up times, take-off times, meeting times and activity durations are estimates and may change because of:</p>
+  <ul>
+    <li>Weather or visibility; wind direction or speed.</li>
+    <li>Airspace or aviation restrictions.</li>
+    <li>Equipment or staff availability.</li>
+    <li>Road or transportation conditions.</li>
+    <li>Safety or operational requirements; delays involving other participants.</li>
+  </ul>
+  <p>Customers must remain reachable and check WhatsApp, email or the agreed communication channel before the activity.</p>
+  <h5>3.2 Weather Decisions</h5>
+  <p>Weather forecasts are not guarantees. Conditions may change quickly, and the final decision may be made shortly before the scheduled activity. The pilot, operator or authorised local team has final authority to delay, modify, reschedule or cancel an activity for safety reasons. Customers must not pressure a pilot, driver, operator or staff member to proceed when conditions are considered unsafe.</p>
+  <h5>3.3 Sunrise and Sunset Experiences</h5>
+  <p>Sunrise and sunset bookings are scheduled to provide the best reasonable opportunity to experience those periods of the day. Arthur Travel cannot guarantee that the sun, sunrise, sunset, specific colours, lighting or photographic conditions will be visible. Visibility may be affected by clouds, rain, fog, haze, mountains, delayed take-off, route changes, aviation restrictions or other circumstances outside our control.</p>
+  <p>If the activity operates during the booked sunrise or sunset period, it is considered delivered even when the sun is partially visible or not visible. If the main activity is completed at another time, the refund applies only to the Exclusive Sunrise or Sunset Add-On and not to the main activity price.</p>
+  <h5>3.4 Voluntary Refusal to Participate</h5>
+  <p>Customers are always free to decline participation. If the authorised pilot or operator determines that the activity can proceed safely, a decision not to participate due to personal preference, fear, weather forecasts or expected visibility is treated as a customer-initiated cancellation under Section 6. This does not limit rights relating to genuine safety concerns, service failures or applicable legal protections.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>4. Routes and Activity Changes</h4>
+  <h5>4.1 Hot Air Balloon Routes</h5>
+  <p>Hot air balloons travel according to wind direction. A specific route, altitude, landmark, landing location or flight direction cannot be guaranteed. Changes resulting from natural wind movement do not qualify for a refund when the activity is safely completed.</p>
+  <h5>4.2 Paramotor Routes</h5>
+  <p>Paramotor pilots may change the planned route because of weather, wind, visibility, airspace restrictions or safety requirements. If a specifically booked route cannot be flown safely before take-off, the customer may be offered:</p>
+  <ul>
+    <li>The option to reschedule for another available date when the original route is possible; or</li>
+    <li>An alternative route with a partial refund equal to the applicable price difference.</li>
+  </ul>
+  <p>The customer's choice must be confirmed before the activity begins whenever reasonably possible. If conditions change after take-off and the pilot must modify the route immediately for safety, Arthur Travel will review the service actually provided and offer a fair resolution where there is a meaningful difference between the purchased route and the completed route. A safety-related route change does not automatically qualify for a full refund.</p>
+  <h5>4.3 Activities Changed After Starting</h5>
+  <p>If an activity must be shortened, redirected, interrupted or ended early after it begins, any refund or alternative arrangement will depend on how much of the activity was completed, the reason for the change, the pilot's or operator's safety decision, and the difference between the booked and delivered service. A full refund is not automatic once an activity has begun.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>5. Pick-Up, Drop-Off, and Meeting Points</h4>
+  <p>Hotel pick-up and drop-off is an optional add-on unless clearly stated as included in the selected package. Customers must check whether the Pick-Up and Drop-Off Service is included.</p>
+  <h5>5.1 Customers with the Transfer</h5>
+  <p>Customers must provide the correct hotel name, location and reachable contact number, and must be ready at the confirmed pick-up point before the stated time. Drivers may be unable to wait because other customers and scheduled activities may be affected. Pick-up times may change because of weather, road conditions, schedules or operational requirements.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>6. Customer Cancellations and Changes</h4>
+  <h5>6.1 Seasonal Cancellation and Refund Policy</h5>
+  <p>These conditions apply to customer-initiated cancellations. The applicable season is determined by the scheduled activity date, not the booking or cancellation date. All deadlines are calculated using Lao/Thai local time (UTC+7), based on the scheduled activity start time.</p>
+  <p><strong>High Season (1 September – 31 March)</strong></p>
+  <table class="tm-tbl">
+    <thead><tr><th>Notice before activity</th><th>Refund</th></tr></thead>
+    <tbody>
+      <tr><td>72 hours or more</td><td><strong>100%</strong></td></tr>
+      <tr><td>48 to less than 72 hours</td><td><strong>50%</strong></td></tr>
+      <tr><td>24 to less than 48 hours</td><td><strong>25%</strong></td></tr>
+      <tr><td>Less than 24 hours</td><td><strong>0%</strong></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Low Season (1 April – 31 August)</strong></p>
+  <table class="tm-tbl">
+    <thead><tr><th>Notice before activity</th><th>Refund</th></tr></thead>
+    <tbody>
+      <tr><td>48 hours or more</td><td><strong>100%</strong></td></tr>
+      <tr><td>24 to less than 48 hours</td><td><strong>50%</strong></td></tr>
+      <tr><td>Less than 24 hours</td><td><strong>0%</strong></td></tr>
+    </tbody>
+  </table>
+  <p>The cancellation time is based on when Arthur Travel receives the written request through an official communication channel.</p>
+  <h5>6.2 Cancellation Within 24 Hours</h5>
+  <p>Cancellations made less than 24 hours before the scheduled start time are non-refundable. Changes to the date, time, activity, participant or pick-up arrangements within 24 hours are not guaranteed and may be refused.</p>
+  <h5>6.3 Customer-Requested Rescheduling</h5>
+  <p>Rescheduling requested more than 24 hours in advance is subject to availability and current pricing. Any price difference, transportation charge, add-on cost or non-refundable third-party fee may be payable by the customer. If a booking is rescheduled at the customer's request, any subsequent cancellation is subject to the original cancellation conditions or those applicable to the rescheduled activity, whichever results in the lower refund. This restriction does not apply to rescheduling initiated by Arthur Travel or its operating provider due to weather, safety or operational reasons.</p>
+  <h5>6.4 Emergencies</h5>
+  <p>Customers experiencing illness, accidents, travel disruption or another genuine emergency should contact Arthur Travel as soon as possible. An emergency does not automatically guarantee a refund. Arthur Travel may offer rescheduling or another reasonable solution after reviewing the circumstances and available evidence.</p>
+  <h5>6.5 Partial Group Cancellations</h5>
+  <p>Cancellation conditions apply individually to each cancelled participant. If a partial cancellation affects eligibility for a group discount, package price or promotional offer, the remaining booking may be recalculated only under conditions disclosed before booking. Any adjustment will be clearly communicated.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>7. Late Arrival and No-Shows</h4>
+  <p>A customer may be considered late or a no-show when they:</p>
+  <ul>
+    <li>Are not ready at the confirmed pick-up time or fail to arrive at the meeting point on time.</li>
+    <li>Cannot be contacted or provide an incorrect hotel/meeting location.</li>
+    <li>Oversleep, forget the booking, or miss the activity due to personal travel arrangements.</li>
+    <li>Decide not to participate without sufficient notice.</li>
+  </ul>
+  <p>Drivers and operators may be unable to delay the activity for late customers. Where availability permits, Arthur Travel may offer a later time or rescheduling, but this is not guaranteed and may involve additional charges. No-show bookings are non-refundable.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>8. Cancellation or Changes by Arthur Travel</h4>
+  <p>Arthur Travel or the operating provider may delay, modify, reschedule or cancel an activity because of unsafe weather, equipment problems, pilot or staff illness, safety concerns, aviation or government restrictions, operational problems, or other circumstances preventing safe operation.</p>
+  <p>If the activity is cancelled before it begins, customers will normally be offered an alternative date or time, or a full refund if rescheduling is not possible or reasonably suitable. If Arthur Travel or the provider makes a significant change to the booked service, the available resolution will depend on the type of change and may include rescheduling, a partial refund, an alternative service or a full refund.</p>
+  <p>Seasonal customer cancellation restrictions do not apply to cancellations initiated by Arthur Travel or its provider. A full flight refund excludes transportation already provided.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>9. Payments, Refunds, Fees, and Exchange Rates</h4>
+  <h5>9.1 Online Card Payments</h5>
+  <p>Secure online card payments are processed normally in USD. Arthur Travel does not absorb its standard online card-processing cost. The customer's bank or card provider may still charge its own international transaction, conversion or account fees.</p>
+  <h5>9.2 Local Payments in Laos</h5>
+  <p>Approved local payments are normally charged in Lao Kip using a local commercial exchange rate that may be higher than the international mid-market or bank rate. Physical credit card payments made locally are subject to an additional <strong>3% bank fee for Visa</strong> and <strong>6% bank fee for Mastercard</strong>. The final local amount and applicable exchange rate should be confirmed before payment.</p>
+  <h5>9.3 Refund Processing</h5>
+  <p>Refunds are processed in cash in local currency (LAK) or USD.</p>
+  <h5>9.4 Refund Currency and Exchange-Rate Differences</h5>
+  <p>Arthur Travel processes refunds based on the booking amount and currency received by Arthur Travel. If the customer paid through a bank, card, Wise or another provider using a different currency, the amount shown in the customer's local currency may vary due to exchange-rate fluctuations, refund-date rates, issuer/provider conversion rates, international transfer charges, or non-refundable processing fees. Arthur Travel is not required to refund more than the amount payable in the original settlement currency.</p>
+  <h5>9.5 Customer-Initiated Refund Costs</h5>
+  <p>When a refund is requested for a reason not caused by Arthur Travel or the operating provider, non-refundable processing fees, transfer fees, currency-conversion costs and other third-party charges may be deducted where permitted.</p>
+  <h5>9.6 Arthur Travel or Provider Error</h5>
+  <p>If a refund is required because of a confirmed error, cancellation or service failure caused by Arthur Travel or the assigned provider, Arthur Travel will cover reasonable refund-processing costs under its control. Exchange-rate movements and independent third-party bank charges remain outside Arthur Travel's control.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>10. Safety, Health, and Customer Conduct</h4>
+  <h5>10.1 Safety Instructions</h5>
+  <p>Customers must follow all reasonable instructions given by pilots, operators, drivers and local staff. Participation may be refused or stopped without refund if a customer ignores safety instructions, acts aggressively or dangerously, interferes with the pilot or equipment, refuses required safety gear, creates a risk to themselves or others, or appears unable to participate safely.</p>
+  <h5>10.2 Health and Personal Responsibility</h5>
+  <p>Paramotor and hot air balloon activities do not normally require a high level of physical fitness. Customers with a medical condition, injury, pregnancy, recent surgery, mobility concern or any health issue that may affect participation should inform Arthur Travel before the activity. By participating, customers acknowledge the ordinary risks of outdoor aviation activities. Arthur Travel is not responsible for a pre-existing medical condition aggravated during or after the activity when not caused by negligence and not disclosed beforehand. Nothing in these Terms excludes liability that cannot legally be excluded.</p>
+  <h5>10.3 Alcohol and Drugs</h5>
+  <p>Participation while impaired by alcohol, illegal drugs or another substance affecting judgment or coordination is prohibited and may be refused without refund.</p>
+  <h5>10.4 Age, Weight, and Participation Requirements</h5>
+  <p>Some activities have age, weight, height, health or mobility restrictions. Customers must provide accurate information before booking. Participation may be refused without refund when inaccurate or undisclosed information makes the customer ineligible or creates a safety risk.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>11. Local Operating Partners and Customer Support</h4>
+  <p>Arthur Travel provides booking, payment, customer service and activity coordination. The activity itself may be delivered by carefully selected local operators, pilots, drivers and other service providers. Operational decisions involving routes, pilot assignment, equipment, schedules, launch locations, landing locations and transportation may be made by the local provider.</p>
+  <p>Arthur Travel remains the customer's main point of contact and will coordinate with the provider to work toward a fair and reasonable resolution if any issue occurs. Please report concerns to local staff immediately or contact Arthur Travel as soon as possible.</p>
+  <h5>11.1 Third-Party Bookings</h5>
+  <p>Bookings made through third-party websites, travel agencies, hotels or independent resellers may be subject to their own booking and cancellation conditions. Refund requests for such bookings should normally be submitted through the original booking channel.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>12. Risk, Liability, Force Majeure, and General Terms</h4>
+  <h5>12.1 Assumption of Risk</h5>
+  <p>Paramotoring and hot air ballooning involve inherent risks associated with aviation, outdoor activities, weather, transportation, take-off, landing and changing operational conditions. By participating, customers voluntarily accept the ordinary risks associated with the selected activity.</p>
+  <h5>12.2 Personal Belongings</h5>
+  <p>Customers are responsible for their phones, cameras, passports, money, bags, jewellery, clothing and other personal belongings. Arthur Travel is not responsible for loss or damage unless directly caused by negligence for which liability cannot legally be excluded.</p>
+  <h5>12.3 Photos and Videos</h5>
+  <p>Photo and video services depend on equipment availability and technical performance. Arthur Travel cannot guarantee that every part of an activity will be recorded or meet a particular creative expectation. If a paid media add-on cannot be delivered due to a confirmed technical failure, the remedy is limited to the amount paid for that add-on.</p>
+  <h5>12.4 Limitation of Liability</h5>
+  <p>To the extent permitted by applicable law, Arthur Travel is not responsible for indirect or consequential losses such as missed flights, buses or trains, additional hotels or transportation, loss of holiday time or income, independent travel expenses, or personal disappointment caused by weather or natural conditions. Customers should allow sufficient time between the activity and onward travel. Nothing excludes liability for gross negligence, willful misconduct or liability that cannot legally be excluded.</p>
+  <h5>12.5 Force Majeure</h5>
+  <p>Arthur Travel is not liable for delays, interruptions, schedule changes or inability to operate caused by events beyond its reasonable control, including severe weather, natural disasters, floods, fires, road closures, government or aviation/airspace restrictions, political unrest, public-health emergencies, power/internet failures, or transportation disruption. Where possible, Arthur Travel will make reasonable efforts to offer an alternative date, time or practical solution.</p>
+  <h5>12.6 Complaints and Disputes</h5>
+  <p>Customers should contact Arthur Travel directly and allow a reasonable opportunity to investigate and resolve any complaint, considering independent mediation before litigation where permitted by law. This does not affect mandatory consumer rights.</p>
+  <h5>12.7 Policy Updates · 12.8 Discretionary Exceptions · 12.9 Severability · 12.10 Consumer Rights</h5>
+  <p>Arthur Travel may update these Terms when legal, operational, payment, safety or service requirements change; the version available at booking confirmation normally applies. Any goodwill refund or discretionary exception is assessed case by case. If any provision is unenforceable, the remaining provisions continue in full effect. Nothing limits mandatory consumer rights under applicable law.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>Acceptance</h4>
+  <p>By proceeding with the booking, you confirm that:</p>
+  <ul>
+    <li>You have read and understood these Terms and Conditions.</li>
+    <li>You understand the cancellation and refund rules.</li>
+    <li>You understand that activities depend on weather and safety conditions.</li>
+    <li>You understand that schedules, routes and locations may change.</li>
+    <li>You understand that sunrise or sunset visibility cannot be guaranteed.</li>
+    <li>You agree to follow all safety instructions.</li>
+    <li>You accept these Terms for yourself and for any participant included in your booking whom you are authorised to represent.</li>
+    <li>You accept the version of these Terms applicable at the time of booking.</li>
+  </ul>
+</div>
+`;
+
 function openTermsModal() {
   const u = UI[curLang];
   document.getElementById('tm-title').textContent = u.tmTitle;
   document.getElementById('tm-sub').textContent = u.tmSub;
   document.getElementById('tm-agree-btn').textContent = u.tmAgreeBtn;
   const bodyEl = document.getElementById('tm-body');
-  bodyEl.innerHTML = u.tmSections.map(sec => `
-    <div class="modal-sec">
-      <h4>${esc(sec.h)}</h4>
-      <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
-    </div>
-  `).join('');
+  if (curLang === 'en') {
+    bodyEl.innerHTML = FULL_TERMS_EN_HTML;
+  } else {
+    const summaryHtml = u.tmSections.map(sec => `
+      <div class="modal-sec">
+        <h4>${esc(sec.h)}</h4>
+        <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+    bodyEl.innerHTML = summaryHtml + '<div class="tm-note-banner">📜 Official Full Terms &amp; Conditions (Sections 1–12 &amp; Acceptance · English Binding Text)</div>' + FULL_TERMS_EN_HTML;
+  }
   bodyEl.scrollTop = 0;
   document.body.classList.add('modal-open');
   document.getElementById('terms-modal').classList.add('open');
