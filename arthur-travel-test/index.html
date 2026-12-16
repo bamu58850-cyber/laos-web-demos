@@ -214,8 +214,40 @@
     background: var(--cream); border: 2px solid var(--gold); border-radius: 18px;
     box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35); position: relative;
   }
-  .modal-hero { position: relative; height: 195px; background: #E4DFD1; flex-shrink: 0; }
+  .modal-hero { position: relative; height: 225px; background: #191B14; flex-shrink: 0; transition: height 0.2s ease; }
+  .modal-hero.is-video { height: 310px; background: #10120D; }
   .modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-hero video { width: 100%; height: 100%; object-fit: contain; display: block; background: #10120D; }
+  .mg-counter {
+    position: absolute; top: 10px; left: 12px; z-index: 5;
+    background: rgba(24, 27, 19, 0.78); color: #F7F4EB; border: 1px solid rgba(203, 181, 130, 0.55);
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.3px;
+  }
+  .mg-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid rgba(203, 181, 130, 0.8); background: rgba(24, 27, 19, 0.75); color: #fff;
+    font-size: 18px; line-height: 1; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mg-arrow:hover { background: rgba(51, 54, 35, 0.95); }
+  .mg-prev { left: 10px; }
+  .mg-next { right: 10px; }
+  .modal-thumbs {
+    display: flex; align-items: center; gap: 7px; padding: 8px 14px;
+    background: #F4EFE4; border-bottom: 1px solid var(--border);
+    overflow-x: auto; flex-shrink: 0; -webkit-overflow-scrolling: touch;
+  }
+  .modal-thumbs.hidden { display: none; }
+  .mg-tab {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px;
+    border-radius: 999px; border: 1.5px solid var(--border); background: #fff;
+    color: var(--olive); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; flex-shrink: 0; transition: all 0.15s;
+  }
+  .mg-tab img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; }
+  .mg-tab.active { border-color: var(--gold); background: var(--olive); color: #F7F4EB; box-shadow: 0 2px 8px rgba(51,54,35,0.18); }
+  .mg-tab.vid-tab { padding: 5px 11px; }
   .modal-close {
     position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
     border: 1.5px solid var(--gold); background: rgba(34, 37, 26, 0.85); color: #fff;
@@ -752,10 +784,16 @@
 
 <div class="modal-backdrop" id="tour-modal" onclick="if(event.target===this) closeDetails()">
   <div class="modal-card" role="dialog" aria-modal="true">
-    <div class="modal-hero">
-      <img id="md-img" src="" alt="">
+    <div class="modal-hero" id="md-hero">
+      <div id="md-media-stage" style="width:100%;height:100%;">
+        <img id="md-img" src="" alt="">
+      </div>
+      <span class="mg-counter" id="md-counter" style="display:none;">1 / 2</span>
+      <button class="mg-arrow mg-prev" id="md-prev" type="button" onclick="stepModalMedia(-1)" aria-label="Previous" style="display:none;">‹</button>
+      <button class="mg-arrow mg-next" id="md-next" type="button" onclick="stepModalMedia(1)" aria-label="Next" style="display:none;">›</button>
       <button class="modal-close" type="button" onclick="closeDetails()" aria-label="Close">✕</button>
     </div>
+    <div class="modal-thumbs hidden" id="md-thumbs"></div>
     <div class="modal-body">
       <span class="modal-pill" id="md-badge"></span>
       <h3 class="serif" id="md-title"></h3>
@@ -898,16 +936,30 @@ const SITE_CONFIG = {
     {
       id: 'balloon',
       requiresWeight: true,
-      img: 'assets/real_balloon.jpg',
-      pos: 'center 35%',
+      img: 'assets/balloon_sunrise_aerial.jpg',
+      pos: 'center 42%',
+      media: [
+        {
+          type: 'img',
+          src: 'assets/balloon_sunrise_aerial.jpg',
+          pos: 'center 42%',
+          label: { en: 'Sunrise Aerial', fr: 'Vue aérienne', de: 'Luftaufnahme', hi: 'हवाई दृश्य', ru: 'Вид с высоты', zh: '朝霞俯瞰' }
+        },
+        {
+          type: 'img',
+          src: 'assets/balloon_golden_mist.jpg',
+          pos: 'center 48%',
+          label: { en: 'Golden Sunrise', fr: 'Lever du soleil', de: 'Sonnenaufgang', hi: 'सूर्योदय दृश्य', ru: 'Рассвет в горах', zh: '金色日出' }
+        }
+      ],
       flatPrice: 119,
       badge: {
-        en: '30 Mins Scenic Flight',
-        fr: 'Vol panoramique 30 min',
-        de: '30 Min. Panoramarundflug',
-        hi: '30 मिनट की दर्शनीय उड़ान',
-        ru: 'Полёт 30 минут',
-        zh: '高空约 30 分钟'
+        en: '25–30 Mins Scenic Flight',
+        fr: 'Vol panoramique 25–30 min',
+        de: '25–30 Min. Panoramarundflug',
+        hi: '25–30 मिनट की दर्शनीय उड़ान',
+        ru: 'Полёт 25–30 минут',
+        zh: '高空飞行 25–30 分钟'
       },
       name: {
         en: 'Hot Air Balloon Over Vang Vieng',
@@ -918,20 +970,20 @@ const SITE_CONFIG = {
         zh: '万荣全景热气球体验'
       },
       desc: {
-        en: 'Unforgettable sunrise or sunset hot air balloon ride soaring over Vang Vieng valley. Free round-trip hotel pickup included.',
-        fr: 'Vol inoubliable en montgolfière au lever ou coucher du soleil sur la vallée de Vang Vieng. Transfert hôtel A/R inclus.',
-        de: 'Unvergessliche Heißluftballonfahrt bei Sonnenauf- oder -untergang über das Tal von Vang Vieng. Hoteltransfer inklusive.',
-        hi: 'वांग विएंग घाटी के ऊपर सूर्योदय या सूर्यास्त की यादगार हॉट एयर बलून उड़ान। होटल पिकअप और ड्रॉप शामिल।',
-        ru: 'Незабываемый полёт на воздушном шаре на рассвете или закате над долиной Ванг Вьенга. Трансфер из отеля включён.',
-        zh: '晨雾日出或金色晚霞中随热气球缓缓升空，360°俯瞰万荣田园河谷（含酒店往返接送）。'
+        en: 'Float gently high above Vang Vieng with the sun, taking in breathtaking views of Laos from above. Includes hotel pickup & 25–30 min flight.',
+        fr: 'Flottez doucement au-dessus de Vang Vieng avec le soleil et admirez le Laos vu du ciel. Transfert hôtel et vol de 25–30 min inclus.',
+        de: 'Schweben Sie sanft mit der Sonne über Vang Vieng und genießen Sie atemberaubende Ausblicke auf Laos. Inkl. Hoteltransfer & 25–30 Min. Flug.',
+        hi: 'सूरज के साथ वांग विएंग के आसमान में शांति से उड़ें और लाओस के अद्भुत नज़ारे देखें। होटल पिकअप और 25–30 मिनट की उड़ान शामिल।',
+        ru: 'Плавно поднимитесь над Ванг Вьенгом вместе с солнцем и насладитесь видами Лаоса с высоты. Трансфер из отеля и полёт 25–30 мин включены.',
+        zh: '迎着朝阳乘热气球缓缓升空，俯瞰万荣群峰与南松河震撼全景（含酒店往返接送及 25–30 分钟飞行）。'
       },
       tierLabels: {
-        en: ['30 Mins Flight', 'Sunrise / Sunset', 'Hotel Transfer'],
-        fr: ['Vol 30 min', 'Lever / Coucher', 'Transfert inclus'],
-        de: ['30 Min. Flug', 'Sonnenauf-/-untergang', 'Hoteltransfer'],
-        hi: ['30 मिनट उड़ान', 'सूर्योदय / सूर्यास्त', 'होटल ट्रांसफर'],
-        ru: ['Полёт 30 мин', 'Рассвет / Закат', 'Трансфер из отеля'],
-        zh: ['约30分钟飞行', '日出/日落场', '含酒店接送']
+        en: ['25–30 Mins Flight', 'Sunrise / Sunset', 'Hotel Transfer'],
+        fr: ['Vol 25–30 min', 'Lever / Coucher', 'Transfert inclus'],
+        de: ['25–30 Min. Flug', 'Sonnenauf-/-untergang', 'Hoteltransfer'],
+        hi: ['25–30 मिनट उड़ान', 'सूर्योदय / सूर्यास्त', 'होटल ट्रांसफर'],
+        ru: ['Полёт 25–30 мин', 'Рассвет / Закат', 'Трансфер из отеля'],
+        zh: ['25–30分钟飞行', '日出/日落场', '含酒店接送']
       },
       fromTxt: {
         en: '$119 / pax',
@@ -959,52 +1011,181 @@ const SITE_CONFIG = {
       },
       details: {
         duration: {
-          en: '30 Minutes Air Flight (~1.5h total with transfer)',
-          fr: '30 min de vol (~1h30 au total avec transfert)',
-          de: '30 Minuten Flugzeit (ca. 1,5 Std. inkl. Transfer)',
-          hi: '30 मिनट की उड़ान (ट्रांसफर सहित लगभग 1.5 घंटे)',
-          ru: '30 минут в воздухе (~1,5 часа с трансфером)',
-          zh: '高空飞行 30 分钟（含接送约 1.5 小时）'
+          en: '25–30 Minutes Tour Flight (Sunrise or Sunset)',
+          fr: 'Vol de 25 à 30 minutes (Lever ou coucher du soleil)',
+          de: '25–30 Minuten Rundflug (Sonnenauf- oder -untergang)',
+          hi: '25–30 मिनट की दर्शनीय उड़ान (सूर्योदय या सूर्यास्त)',
+          ru: 'Полёт 25–30 минут (Рассвет или закат)',
+          zh: '25–30 分钟观光飞行（日出 / 日落可选）'
+        },
+        intro: {
+          en: 'Imagine floating high above Vang Vieng in a hot air balloon, gently rising with the sun. As you glide through the sky, you’ll see breathtaking views of the landscape below — a peaceful journey perfect for a special outing with family or someone you love. Experience total freedom taking in the beauty of Laos from above and make lasting memories.',
+          fr: 'Imaginez flotter au-dessus de Vang Vieng en montgolfière, vous élevant doucement avec le soleil. En glissant dans le ciel, vous découvrirez des panoramas à couper le souffle — un voyage paisible idéal en famille ou en couple, pour ressentir une liberté totale et créer des souvenirs inoubliables au Laos.',
+          de: 'Stellen Sie sich vor, wie Sie im Heißluftballon sanft mit der Sonne über Vang Vieng aufsteigen und atemberaubende Ausblicke auf die Landschaft genießen. Diese ruhige Fahrt ist perfekt für einen besonderen Ausflug mit Familie oder Liebsten — ein Gefühl völliger Freiheit und unvergessliche Erinnerungen über Laos.',
+          hi: 'कल्पना कीजिए कि आप हॉट एयर बैलून में सूरज के साथ वांग विएंग के ऊपर धीरे-धीरे उड़ रहे हैं और नीचे के अद्भुत नज़ारे देख रहे हैं। परिवार या अपने खास के साथ यह शांत यात्रा पूर्ण स्वतंत्रता का अहसास और लाओस की अविस्मरणीय यादें देती है।',
+          ru: 'Представьте, как вы плавно поднимаетесь на воздушном шаре над Ванг Вьенгом вместе с солнцем, любуясь захватывающими пейзажами внизу. Это спокойное путешествие идеально подходит для семьи или близкого человека и дарит чувство полной свободы и незабываемые воспоминания о Лаосе.',
+          zh: '想象一下乘着热气球漂浮在万荣高空，迎着朝阳缓缓升起，脚下壮丽山水尽收眼底。这段宁静的空中之旅非常适合与家人或挚爱共度特别时光，带给您彻底自由的云端体验与难忘的老挝回忆。'
+        },
+        secTitles: {
+          h1: { en: 'What to Expect', fr: 'À quoi s’attendre', de: 'Was Sie erwartet', hi: 'यात्रा में क्या उम्मीद करें', ru: 'Что вас ждёт', zh: '行程体验（What to Expect）' },
+          h2: { en: 'What Is Included', fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What Is Included）' },
+          h3: { en: 'What to Bring & Good to Know', fr: 'À emporter & Bon à savoir', de: 'Was Sie mitbringen sollten', hi: 'क्या साथ लाएँ', ru: 'Что взять с собой', zh: '建议携带与须知（What to Bring）' }
         },
         hi: {
-          en: ['30 minutes scenic flight soaring smoothly over Vang Vieng karst peaks & Nam Song River', 'Choose Morning Sunrise (05:30 AM pickup) or Sunset (16:00 PM pickup)', 'Panoramic photo views across mist-covered valleys and golden skies'],
-          fr: ['30 minutes de vol paisible au-dessus des pics karstiques et de la rivière Nam Song', 'Au choix : lever du soleil (05h30) ou coucher du soleil (16h00)', 'Vue panoramique à 360° sur les vallées brumeuses et le ciel doré'],
-          de: ['30 Minuten ruhiger Flug über die Karstgipfel und den Nam Song Fluss', 'Wählen Sie Sonnenaufgang (05:30 Uhr) oder Sonnenuntergang (16:00 Uhr)', '360°-Panoramablick über nebelverhangene Täler und goldene Berge'],
-          hi: ['नाम सोंग नदी और पहाड़ियों के ऊपर 30 मिनट की शांत और सुंदर उड़ान', 'सुबह सूर्योदय (05:30) या शाम सूर्यास्त (16:00) का समय चुनें', 'धुंध भरी घाटियों और सुनहरे आसमान के 360° फोटो दृश्य'],
-          ru: ['30 минут плавного полёта над карстовыми горами и рекой Нам Сонг', 'На выбор: рассвет (трансфер в 05:30) или закат (трансфер в 16:00)', 'Панорамные виды на 360° над туманной долиной и золотыми горами'],
-          zh: ['实飞 30 分钟高空观景，缓缓飞越万荣山谷、南松河与喀斯特群峰', '可选日出早场（05:30接送）或日落晚场（16:00接送）', '360° 全景捕捉晨雾云海与金色晚霞大片']
+          en: [
+            'Your experience begins with a scenic drive to our launch site, where you’ll witness the balloon inflation before dawn breaks or as the sun rises or sets.',
+            'After a comprehensive safety briefing, you’ll ascend smoothly into the sky for a serene flight over Vang Vieng’s picturesque karst landscapes.',
+            'The flight typically lasts about 25–30 minutes (half an hour), offering breathtaking views and unforgettable memories.',
+            'Special accommodations can be arranged for celebrations or private group bookings — just mention it when booking.'
+          ],
+          fr: [
+            'Votre journée débute par un trajet panoramique jusqu’au site de lancement, où vous assisterez au gonflage du ballon avant l’aube ou au coucher du soleil.',
+            'Après un briefing sécurité complet, vous vous élèverez en douceur pour un vol paisible au-dessus des paysages karstiques de Vang Vieng.',
+            'Le vol dure généralement 25 à 30 minutes (environ une demi-heure), offrant des vues spectaculaires et des souvenirs inoubliables.',
+            'Des arrangements spéciaux sont possibles pour les célébrations ou les réservations de groupe.'
+          ],
+          de: [
+            'Ihr Erlebnis beginnt mit einer malerischen Fahrt zum Startplatz, wo Sie das Aufrüsten und Befüllen des Ballons vor Sonnenaufgang oder zum Sonnenuntergang hautnah miterleben.',
+            'Nach einer gründlichen Sicherheitseinweisung steigen Sie sanft in den Himmel auf und gleiten ruhig über die Karstlandschaft von Vang Vieng.',
+            'Der Flug dauert in der Regel etwa 25–30 Minuten (ca. eine halbe Stunde) voller atemberaubender Ausblicke.',
+            'Für besondere Anlässe, Feiern oder Gruppenbuchungen organisieren wir gerne individuelle Arrangements.'
+          ],
+          hi: [
+            'आपकी यात्रा लॉन्च साइट तक की सुंदर ड्राइव से शुरू होती है, जहाँ आप भोर से पहले या सूर्योदय/सूर्यास्त के समय बैलून को हवा भरते हुए देख सकते हैं।',
+            'सुरक्षा ब्रीफिंग के बाद आप वांग विएंग के मनोरम पहाड़ों और नदियों के ऊपर शांत उड़ान के लिए आसमान में ऊपर उठेंगे।',
+            'उड़ान सामान्यतः लगभग 25–30 मिनट (आधा घंटा) चलती है, जो अद्भुत दृश्य और यादगार अनुभव देती है।',
+            'खास जश्न या ग्रुप बुकिंग के लिए विशेष व्यवस्था उपलब्ध है।'
+          ],
+          ru: [
+            'Поездка начинается с живописного трансфера на стартовую площадку, где вы увидите наполнение шара перед рассветом или на закате.',
+            'После подробного инструктажа по безопасности вы плавно подниметесь в небо над живописными карстовыми горами Ванг Вьенга.',
+            'Полёт обычно длится около 25–30 минут (полчаса), даря потрясающие виды и незабываемые эмоции.',
+            'Доступны особые условия для праздников и групповых бронирований — просто укажите это при заказе.'
+          ],
+          zh: [
+            '行程从沿风景路线乘车前往起飞场地开始，您将在黎明前或日出/日落时分亲眼见证热气球充气起竖的壮观时刻。',
+            '完成全面安全讲解后缓缓升空，在如画的万荣喀斯特山水上空享受宁静平缓的云端漂浮。',
+            '整个飞行通常持续约 25–30 分钟（约半小时），为您带来令人惊叹的高空视野与难忘回忆。',
+            '支持纪念日庆典或团队包场专属安排，如需定制可在预订时一并备注。'
+          ]
         },
         inc: {
-          en: ['30-minute shared hot air balloon flight with licensed pilot', 'Free round-trip hotel pickup & drop-off in Vang Vieng', 'Pre-flight tea/coffee & flight safety briefing'],
-          fr: ['Vol partagé de 30 min avec pilote certifié', 'Transfert aller-retour gratuit depuis votre hôtel à Vang Vieng', 'Thé/café avant le vol et briefing sécurité'],
-          de: ['30-minütige Ballonfahrt mit lizenziertem Piloten', 'Kostenloser Hin- und Rücktransfer ab Hotel in Vang Vieng', 'Tee/Kaffee vor dem Start & Sicherheitsbriefing'],
-          hi: ['लाइसेंस प्राप्त पायलट के साथ 30 मिनट की हॉट एयर बलून उड़ान', 'वांग विएंग में मुफ्त होटल पिकअप और ड्रॉप-ऑफ', 'उड़ान से पहले चाय/कॉफी और सुरक्षा ब्रीफिंग'],
-          ru: ['30-минутный полёт на воздушном шаре с лицензированным пилотом', 'Бесплатный трансфер от и до отеля в Ванг Вьенге', 'Чай/кофе перед полётом и инструктаж по безопасности'],
-          zh: ['30 分钟共享热气球观光飞行（持证资深飞行员驾驶）', '万荣市区酒店往返免费接送', '起飞前热茶/咖啡简餐及安全须知讲解']
+          en: [
+            'A 25–30-minute scenic tour flight over Vang Vieng',
+            'An experienced, licensed pilot with your safety in mind',
+            'Comprehensive safety briefings & all necessary flight and safety equipment',
+            'Pick-up & drop-off transfer to and from all hotels and lodging around the adventure area',
+            'Traditional post-flight celebration photo'
+          ],
+          fr: [
+            'Vol touristique panoramique de 25 à 30 minutes au-dessus de Vang Vieng',
+            'Pilote expérimenté veillant en permanence à votre sécurité',
+            'Briefing sécurité complet et tout l’équipement de vol et de sécurité requis',
+            'Transfert aller-retour depuis tous les hôtels et hébergements autour de la zone d’activité',
+            'Photo souvenir traditionnelle après l’atterrissage'
+          ],
+          de: [
+            '25–30-minütiger Panoramarundflug über Vang Vieng',
+            'Erfahrener Pilot mit höchstem Fokus auf Ihre Sicherheit',
+            'Umfassende Sicherheitseinweisung sowie sämtliche Flug- und Sicherheitsausrüstung',
+            'Abholung & Rücktransfer von/zu allen Hotels und Unterkünften rund um das Fluggebiet',
+            'Traditionelles Erinnerungsfoto nach der Landung'
+          ],
+          hi: [
+            'वांग विएंग क्षेत्र की 25–30 मिनट की दर्शनीय उड़ान',
+            'आपकी सुरक्षा का ध्यान रखने वाले अनुभवी पायलट',
+            'संपूर्ण सुरक्षा ब्रीफिंग और सभी आवश्यक उड़ान व सुरक्षा उपकरण',
+            'गतिविधि क्षेत्र के आसपास के सभी होटलों और लॉज से पिक-अप व ड्रॉप-ऑफ ट्रांसफर',
+            'उड़ान के बाद पारंपरिक यादगार फोटो'
+          ],
+          ru: [
+            'Обзорный полёт над Ванг Вьенгом продолжительностью 25–30 минут',
+            'Опытный пилот, для которого ваша безопасность на первом месте',
+            'Подробный инструктаж и всё необходимое лётное и защитное оборудование',
+            'Трансфер от и до всех отелей и гостевых домов в районе проведения полётов',
+            'Традиционное памятное фото после полёта'
+          ],
+          zh: [
+            '25–30 分钟万荣全景空中观光飞行',
+            '将您的安全放在首位的资深经验飞行员',
+            '全面的安全讲解与全套必要飞行及安全设备',
+            '活动周边所有酒店及民宿的往返接送服务',
+            '飞行落地后的传统留念合影'
+          ]
         },
         note: {
-          en: ['Passenger weight (kg) is required for safe flight balance', 'Flight times depend on wind & weather — free reschedule or refund if grounded'],
-          fr: ['Le poids de chaque passager (kg) est requis pour l’équilibre du vol', 'Vol soumis à la météo : report ou remboursement gratuit en cas d’annulation'],
-          de: ['Körpergewicht (kg) jedes Passagiers ist für die Flugsicherheit erforderlich', 'Wetterabhängig — kostenlose Umbuchung oder Rückerstattung bei Absage'],
-          hi: ['सुरक्षित उड़ान संतुलन के लिए प्रत्येक यात्री का वजन (kg) आवश्यक है', 'मौसम के कारण उड़ान रद्द होने पर मुफ्त रीशेड्यूल या रिफंड'],
-          ru: ['Вес каждого пассажира (кг) необходим для безопасной балансировки', 'Зависит от погоды — бесплатный перенос или возврат при отмене'],
-          zh: ['需填写每位乘客体重（kg）用于飞行配载安全', '如遇天气原因禁飞可免费改期或退改，起飞前一日确认接车时间']
+          en: [
+            'Dress in comfortable layers suitable for cooler morning air; closed-toe shoes or shoes with secure straps are a must',
+            'Bring your phone & camera for aerial shots (please take care of your personal belongings)',
+            'Bring sunscreen, sunglasses, and an adventurous spirit!',
+            'Accurate passenger weight (kg) is required for safe flight balance'
+          ],
+          fr: [
+            'Portez des vêtements confortables en couches pour l’air frais du matin ; chaussures fermées ou à brides obligatoires',
+            'Apportez téléphone et appareil photo pour vos vues aériennes (veillez à vos effets personnels)',
+            'Pensez à la crème solaire, aux lunettes de soleil et à votre esprit d’aventure !',
+            'Le poids exact de chaque passager (kg) est requis pour l’équilibre du vol'
+          ],
+          de: [
+            'Tragen Sie bequeme Kleidung im Zwiebellook für kühle Morgenluft; geschlossene Schuhe oder Schuhe mit festen Riemen sind Pflicht',
+            'Bringen Sie Smartphone & Kamera für Luftaufnahmen mit (bitte achten Sie auf Ihre persönlichen Gegenstände)',
+            'Sonnencreme, Sonnenbrille und Abenteuerlust nicht vergessen!',
+            'Genaues Körpergewicht (kg) jedes Passagiers für sichere Flugbalance erforderlich'
+          ],
+          hi: [
+            'सुबह की ठंडी हवा के लिए आरामदायक लेयर वाले कपड़े पहनें; बंद पंजे वाले जूते या स्ट्रैप वाले मजबूत जूते अनिवार्य हैं',
+            'शानदार हवाई तस्वीरों के लिए अपना फोन और कैमरा लाएँ (कृपया अपने सामान का ध्यान रखें)',
+            'सनस्क्रीन, धूप का चश्मा और रोमांच का जज़्बा साथ लाएँ!',
+            'सुरक्षित उड़ान संतुलन के लिए प्रत्येक यात्री का सही वजन (kg) आवश्यक है'
+          ],
+          ru: [
+            'Одевайтесь удобно и многослойно для прохладного утреннего воздуха; обязательна закрытая обувь или обувь с ремешками',
+            'Возьмите телефон и камеру для потрясающих кадров с воздуха (берегите личные вещи)',
+            'Не забудьте солнцезащитный крем, очки и дух приключений!',
+            'Для безопасной балансировки требуется точный вес каждого пассажира (кг)'
+          ],
+          zh: [
+            '请穿着适合清晨凉爽空气的舒适分层衣物，务必穿包头鞋或带绑带的稳固鞋子',
+            '带上手机与相机捕捉震撼航拍大片（请妥善照看好个人随身物品）',
+            '建议携带防晒霜、墨镜，以及一颗爱冒险的心！',
+            '需如实提供每位乘客体重（kg）用于安全飞行配载'
+          ]
         }
       }
     },
     {
       id: 'paramotor',
       requiresWeight: true,
-      img: 'assets/real_paramotor_hd.jpg',
-      pos: 'center 35%',
+      img: 'assets/paramotor_trike_sunrise.jpg',
+      pos: 'center 42%',
+      media: [
+        {
+          type: 'img',
+          src: 'assets/paramotor_trike_sunrise.jpg',
+          pos: 'center 42%',
+          label: { en: 'Flight Photo', fr: 'Photo du vol', de: 'Flugfoto', hi: 'उड़ान फोटो', ru: 'Фото полёта', zh: '飞行实拍图' }
+        },
+        {
+          type: 'video',
+          src: 'assets/paramotor_viewpoint.mp4',
+          poster: 'assets/balloon_golden_mist.jpg',
+          label: { en: '🎬 Viewpoint Flyby (14s)', fr: '🎬 Survol belvédère (14s)', de: '🎬 Aussichtspunkt-Flug (14s)', hi: '🎬 व्यूपॉइंट उड़ान (14s)', ru: '🎬 Пролёт над вершиной (14с)', zh: '🎬 掠过观景台视频 (14秒)' }
+        },
+        {
+          type: 'video',
+          src: 'assets/paramotor_takeoff.mp4',
+          poster: 'assets/paramotor_trike_sunrise.jpg',
+          label: { en: '🎬 Sunrise Takeoff (33s)', fr: '🎬 Décollage lever du soleil (33s)', de: '🎬 Sonnenaufgang-Start (33s)', hi: '🎬 सूर्योदय टेकऑफ़ (33s)', ru: '🎬 Взлёт на рассвете (33с)', zh: '🎬 日出起飞视频 (33秒)' }
+        }
+      ],
       flatPrice: 119,
       badge: {
-        en: '15 Mins Tandem Flight',
-        fr: 'Vol tandem 15 min',
-        de: '15 Min. Tandemflug',
-        hi: '15 मिनट टैंडम उड़ान',
-        ru: 'Тандем-полёт 15 мин',
-        zh: '双人带飞 15 分钟'
+        en: '15 Mins Tandem · 🎬 2 Videos',
+        fr: 'Vol 15 min · 🎬 2 Vidéos',
+        de: '15 Min. Flug · 🎬 2 Videos',
+        hi: '15 मिनट उड़ान · 🎬 2 वीडियो',
+        ru: 'Полёт 15 мин · 🎬 2 Видео',
+        zh: '15 分钟带飞 · 🎬 含2段实拍视频'
       },
       name: {
         en: 'Tandem Paramotor Flight',
@@ -1015,20 +1196,20 @@ const SITE_CONFIG = {
         zh: '万荣高空全景动力伞'
       },
       desc: {
-        en: 'Fly with a certified pilot past dramatic limestone cliffs & Nam Song River. Thrilling yet smooth takeoff, hotel transfer included.',
-        fr: 'Volez avec un pilote certifié près des falaises calcaires et de la rivière Nam Song. Décollage en douceur, transfert inclus.',
-        de: 'Fliegen Sie mit einem zertifizierten Piloten vorbei an Kalksteinfelsen & dem Nam Song. Sanfter Start, Hoteltransfer inklusive.',
-        hi: 'प्रमाणित पायलट के साथ चूना पत्थर की चट्टानों और नाम सोंग नदी के ऊपर उड़ें। सहज टेकऑफ़ और होटल ट्रांसफर शामिल।',
-        ru: 'Полёт с сертифицированным пилотом вдоль известняковых скал и реки Нам Сонг. Плавный взлёт, трансфер включён.',
-        zh: '专业飞行员一对一双人带飞，贴近万荣喀斯特悬崖与南松河低空翱翔（含酒店接送）。'
+        en: 'Soar above the ordinary on a 900cc trike paramotor with unobstructed front-seat views over Vang Vieng. No experience needed — 3,000+ happy guests.',
+        fr: 'Volez au-dessus de l’ordinaire sur un chariot paramoteur 900cc avec vue dégagée à l’avant. Aucune expérience requise — plus de 3 000 clients ravis.',
+        de: 'Schweben Sie auf einem 900cc-Trike-Paramotor mit freier Sicht vom Vordersitz über Vang Vieng. Keine Erfahrung nötig — über 3.000 zufriedene Gäste.',
+        hi: '900cc ट्राइक पैरामोटर की फ्रंट सीट से वांग विएंग के अद्भुत नज़ारों के ऊपर उड़ें। किसी अनुभव की आवश्यकता नहीं — 3,000+ खुश यात्री।',
+        ru: 'Взмойте над обыденностью на 900cc трайк-парамоторе с панорамным передним сиденьем. Опыт не нужен — более 3 000 довольных гостей.',
+        zh: '稳坐 900cc 动力三轮飞行器前排，零经验也能像飞鸟一样翱翔万荣高空（3,000+ 游客高分好评，含酒店接送）。'
       },
       tierLabels: {
-        en: ['15 Mins Flight', 'Certified Pilot', 'Hotel Transfer'],
-        fr: ['Vol 15 min', 'Pilote certifié', 'Transfert inclus'],
-        de: ['15 Min. Flug', 'Zert. Pilot', 'Hoteltransfer'],
-        hi: ['15 मिनट उड़ान', 'प्रमाणित पायलट', 'होटल ट्रांसफर'],
-        ru: ['Полёт 15 мин', 'Опытный пилот', 'Трансфер из отеля'],
-        zh: ['约15分钟航程', '持证飞行员', '含酒店接送']
+        en: ['15 Mins Flight', '900cc Trike', 'Hotel Transfer'],
+        fr: ['Vol 15 min', 'Chariot 900cc', 'Transfert inclus'],
+        de: ['15 Min. Flug', '900cc Trike', 'Hoteltransfer'],
+        hi: ['15 मिनट उड़ान', '900cc ट्राइक', 'होटल ट्रांसफर'],
+        ru: ['Полёт 15 мин', 'Трайк 900cc', 'Трансфер из отеля'],
+        zh: ['约15分钟航程', '900cc动力三轮', '含酒店接送']
       },
       fromTxt: {
         en: '$119 / pax',
@@ -1056,36 +1237,127 @@ const SITE_CONFIG = {
       },
       details: {
         duration: {
-          en: '15 Minutes Powered Flight',
-          fr: '15 minutes de vol motorisé',
-          de: '15 Minuten Motorflug',
-          hi: '15 मिनट की पैरामोटर उड़ान',
-          ru: '15 минут полёта на парамоторе',
-          zh: '高空动力伞飞 15 分钟'
+          en: '15 Minutes Powered Trike Flight · 3,000+ Happy Guests',
+          fr: '15 minutes de vol en chariot motorisé · 3 000+ clients ravis',
+          de: '15 Minuten Motor-Trike-Flug · 3.000+ zufriedene Gäste',
+          hi: '15 मिनट की पैरामोटर ट्राइक उड़ान · 3,000+ खुश यात्री',
+          ru: '15 минут полёта на трайке · Более 3 000 довольных гостей',
+          zh: '15 分钟动力三轮飞行 · 3,000+ 游客高分好评'
+        },
+        intro: {
+          en: 'Soar above the ordinary with amazing Paramotor Vang Vieng! Glide like a bird and enjoy a perfect mix of excitement and serenity, whether you choose a peaceful sunrise flight or a daytime adventure. No experience? No problem — anyone can join in! Backed by top-rated reviews from over 3,000 happy customers.',
+          fr: 'Volez au-dessus de l’ordinaire avec notre paramoteur à Vang Vieng ! Planez comme un oiseau entre frissons et sérénité, au lever du soleil ou en journée. Aucune expérience ? Aucun problème — tout le monde peut voler ! Plébiscité par plus de 3 000 clients satisfaits.',
+          de: 'Erheben Sie sich über das Gewöhnliche mit Paramotor Vang Vieng! Gleiten Sie wie ein Vogel in perfekter Mischung aus Nervenkitzel und Ruhe — ob beim friedlichen Sonnenaufgangsflug oder Tagesabenteuer. Keine Erfahrung nötig! Bewertet von über 3.000 begeisterten Gästen.',
+          hi: 'वांग विएंग पैरामोटर के साथ असाधारण रोमांच का अनुभव करें! पक्षी की तरह आसमान में उड़ें — चाहे शांत सूर्योदय की उड़ान हो या दिन का रोमांच। कोई अनुभव नहीं? कोई बात नहीं — कोई भी शामिल हो सकता है! 3,000 से अधिक खुश ग्राहकों की शीर्ष रेटिंग के साथ।',
+          ru: 'Поднимитесь над обыденностью с потрясающим парамотором в Ванг Вьенге! Парите как птица, наслаждаясь идеальным сочетанием драйва и спокойствия на рассвете или днём. Нет опыта? Не проблема — лететь может каждый! Более 3 000 восторженных отзывов гостей.',
+          zh: '乘着震撼的万荣动力伞，翱翔于非凡之上！像飞鸟一样滑翔天际，无论宁静日出还是白日探险，都能收获刺激与宁静的完美融合。零经验？完全没关系，人人都能轻松参与！凭借 3,000+ 满意游客的高分口碑，为您带来终生难忘的老挝高空视角。'
+        },
+        secTitles: {
+          h1: { en: 'What Is Paramotor Vang Vieng?', fr: 'Qu’est-ce que le Paramoteur à Vang Vieng ?', de: 'Was ist Paramotor Vang Vieng?', hi: 'वांग विएंग पैरामोटर क्या है?', ru: 'Что такое парамотор в Ванг Вьенге?', zh: '什么是万荣动力伞？（What Is Paramotor）' },
+          h2: { en: 'What Is Included', fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What Is Included）' },
+          h3: { en: 'Good to Know', fr: 'Bon à savoir', de: 'Gut zu wissen', hi: 'जानने योग्य बातें', ru: 'Полезно знать', zh: '行前须知（Good to Know）' }
         },
         hi: {
-          en: ['15 minutes thrilling tandem paramotor flight gliding close to limestone cliffs & rice paddies', 'No running or jumping needed — smooth wheeled trike takeoff & landing', 'Available in fresh morning mist (06:00 AM) or golden sunset glow (16:15 PM)'],
-          fr: ['15 minutes de vol tandem sensationnel au plus près des falaises et rizières', 'Décollage et atterrissage en douceur sur chariot à roues, sans courir', 'Disponible dans la brume matinale (06h00) ou au coucher du soleil (16h15)'],
-          de: ['15 Minuten aufregender Tandemflug nahe an Kalksteinfelsen und Reisfeldern', 'Kein Rennen oder Springen nötig — sanfter Start und Landung auf Rädern', 'Verfügbar im Morgennebel (06:00 Uhr) oder im goldenen Abendlicht (16:15 Uhr)'],
-          hi: ['चूना पत्थर की चट्टानों और धान के खेतों के करीब 15 मिनट की रोमांचक उड़ान', 'दौड़ने या कूदने की ज़रूरत नहीं — पहिएदार ट्राइक से आसान टेकऑफ़ और लैंडिंग', 'सुबह की ताज़ी धुंध (06:00) या सुनहरे सूर्यास्त (16:15) में उपलब्ध'],
-          ru: ['15 минут захватывающего тандем-полёта вдоль скал и рисовых полей', 'Бежать или прыгать не нужно — плавный взлёт и посадка на колёсной тележке', 'Доступны утренние (06:00) и закатные (16:15) вылеты'],
-          zh: ['15 分钟高空双人动力伞航程，低空贴近喀斯特悬崖、稻田与南松河盘旋', '轮式座架起降，无需跑步起跳、平稳安全好上手', '可选清晨云雾（06:00）或金色晚霞（16:15）时段']
+          en: [
+            'Combines the peaceful thrill of paragliding with the smooth power and control of a motorized flight.',
+            'Fly comfortably on a wheeled trike equipped with a powerful 900cc engine — no running or jumping required.',
+            'Seated right in the front seat for an unparalleled, completely unobstructed aerial view of Vang Vieng’s karst peaks, Nam Song River & viewpoints.',
+            'The paraglider wing lets you glide gracefully while the engine provides effortless thrust for a smooth, exciting, and unforgettable journey.'
+          ],
+          fr: [
+            'Combine la sensation paisible du parapente avec la puissance et la maîtrise d’un vol motorisé.',
+            'Volez confortablement à bord d’un chariot à roues doté d’un puissant moteur 900cc — sans courir ni sauter.',
+            'Installé à l’avant, vous profitez d’une vue panoramique totalement dégagée sur les pics karstiques et la rivière Nam Song.',
+            'L’aile vous fait planer avec grâce tandis que le moteur assure une poussée fluide pour une aventure excitante et inoubliable.'
+          ],
+          de: [
+            'Vereint das friedliche Gleiten des Gleitschirmfliegens mit der Kraft und Kontrolle eines Motorflugs.',
+            'Fliegen Sie bequem in einem Trike mit starkem 900cc-Motor — ganz ohne Rennen oder Springen.',
+            'Auf dem Vordersitz genießen Sie eine völlig freie, unvergleichliche Aussicht auf die Karstberge und Täler von Vang Vieng.',
+            'Der Gleitschirm lässt Sie sanft schweben, während der Motor für mühelosen Schub und ein ruhiges, aufregendes Erlebnis sorgt.'
+          ],
+          hi: [
+            'पैराग्लाइडिंग के शांत रोमांच और मोटराइज्ड उड़ान की शक्ति व नियंत्रण का बेहतरीन संगम।',
+            'शक्तिशाली 900cc इंजन वाले पहिएदार ट्राइक पर आरामदायक उड़ान — दौड़ने या कूदने की कोई ज़रूरत नहीं।',
+            'फ्रंट सीट पर बैठकर वांग विएंग की चट्टानों, नदियों और घाटियों का बिल्कुल साफ और अद्वितीय हवाई दृश्य देखें।',
+            'पैराग्लाइडर विंग सहज ग्लाइडिंग देता है और इंजन स्थिर गति प्रदान करता है, जिससे उड़ान बेहद सुगम और यादगार बनती है।'
+          ],
+          ru: [
+            'Сочетает спокойствие парапланеризма с мощностью и управляемостью моторного полёта.',
+            'Комфортный полёт на колёсном трайке с мощным двигателем 900cc — бежать или прыгать при взлёте не нужно.',
+            'Вы сидите прямо в переднем кресле, получая ничем не закрытый панорамный вид на карстовые скалы и смотровые площадки Ванг Вьенга.',
+            'Крыло позволяет грациозно парить, а двигатель обеспечивает плавную тягу для захватывающего и безопасного путешествия.'
+          ],
+          zh: [
+            '融合了滑翔伞的静谧飘浮感与机动飞行的强劲动力与稳健掌控，让您尽享两全其美的云端体验。',
+            '乘坐配备强劲 900cc 引擎的轮式动力三轮飞行器（Trike）平稳起降，无需跑步或起跳。',
+            '稳坐正前排舒适座椅，视野 100% 毫无遮挡，尽览万荣喀斯特绝壁、南松河与山顶观景台。',
+            '滑翔伞翼带您在空中优雅滑翔，引擎提供源源不断的平稳推力，全程顺滑、刺激、终生难忘。'
+          ]
         },
         inc: {
-          en: ['15-minute tandem flight with certified experienced pilot', 'Safety helmet, harness & protective flight gear', 'Free round-trip pickup from your hotel in Vang Vieng'],
-          fr: ['Vol tandem de 15 minutes avec pilote certifié expérimenté', 'Casque de sécurité, harnais et équipement de vol complet', 'Transfert aller-retour gratuit depuis votre hôtel à Vang Vieng'],
-          de: ['15-minütiger Tandemflug mit erfahrenem, zertifiziertem Piloten', 'Schutzhelm, Gurtzeug und komplette Sicherheitsausrüstung', 'Kostenloser Hin- und Rücktransfer ab Ihrem Hotel in Vang Vieng'],
-          hi: ['प्रमाणित अनुभवी पायलट के साथ 15 मिनट की टैंडम उड़ान', 'सेफ्टी हेलमेट, हार्नेस और सुरक्षा उड़ान गियर', 'वांग विएंग में आपके होटल से मुफ्त राउंड-ट्रिप पिकअप'],
-          ru: ['15-минутный тандем-полёт с сертифицированным опытным пилотом', 'Защитный шлем, подвесная система и снаряжение', 'Бесплатный трансфер туда и обратно от вашего отеля в Ванг Вьенге'],
-          zh: ['15 分钟持证资深飞行员一对一双人带飞', '专业航空头盔、安全背带及防护装备', '万荣市区酒店免费往返专车接送']
+          en: [
+            '15-minute tandem flight with a certified experienced pilot on a 900cc trike',
+            'Full safety briefing, helmet, harness & protective flight gear',
+            'Free round-trip hotel pickup & drop-off in Vang Vieng'
+          ],
+          fr: [
+            'Vol tandem de 15 minutes avec pilote certifié expérimenté sur chariot 900cc',
+            'Briefing sécurité complet, casque, harnais et équipement de vol',
+            'Transfert aller-retour gratuit depuis votre hôtel à Vang Vieng'
+          ],
+          de: [
+            '15-minütiger Tandemflug mit erfahrenem, zertifiziertem Piloten im 900cc-Trike',
+            'Sicherheitsbriefing, Helm, Gurtzeug und komplette Schutzausrüstung',
+            'Kostenloser Hin- und Rücktransfer ab Ihrem Hotel in Vang Vieng'
+          ],
+          hi: [
+            '900cc ट्राइक पर प्रमाणित अनुभवी पायलट के साथ 15 मिनट की टैंडम उड़ान',
+            'संपूर्ण सुरक्षा ब्रीफिंग, हेलमेट, हार्नेस और सुरक्षा उड़ान गियर',
+            'वांग विएंग में आपके होटल से मुफ्त राउंड-ट्रिप पिकअप और ड्रॉप-ऑफ'
+          ],
+          ru: [
+            '15-минутный тандем-полёт с сертифицированным пилотом на трайке 900cc',
+            'Подробный инструктаж, шлем, подвесная система и защитное снаряжение',
+            'Бесплатный трансфер туда и обратно от вашего отеля в Ванг Вьенге'
+          ],
+          zh: [
+            '15 分钟持证资深飞行员 900cc 动力三轮双人带飞',
+            '全面安全讲解、航空头盔、安全背带及全套防护装备',
+            '万荣市区酒店免费往返专车接送'
+          ]
         },
         note: {
-          en: ['Passenger weight (kg) is required for safe pilot & wing matching', 'Action camera (GoPro / 360°) photo & video add-on available on site'],
-          fr: ['Le poids de chaque passager (kg) est requis pour le choix de l’aile et du pilote', 'Option photo/vidéo GoPro ou 360° disponible sur place'],
-          de: ['Passagiergewicht (kg) ist für die sichere Zuteilung von Pilot & Schirm erforderlich', 'GoPro / 360°-Foto- & Video-Paket vor Ort optional buchbar'],
-          hi: ['पायलट और विंग के सुरक्षित चयन के लिए यात्री का वजन (kg) आवश्यक है', 'साइट पर GoPro / 360° फोटो और वीडियो विकल्प उपलब्ध है'],
-          ru: ['Вес пассажира (кг) необходим для подбора пилота и крыла', 'На месте доступна опция фото/видеосъёмки на GoPro / 360°'],
-          zh: ['需填写每位乘客体重（kg）用于安全匹配飞行员与伞翼', '现场可选配运动相机 / 360° 全景拍摄服务']
+          en: [
+            'No prior flying experience needed — bring comfortable closed-toe shoes & your sense of adventure!',
+            'Accurate passenger weight (kg) is required for safe pilot & wing matching',
+            'Action camera (GoPro / 360°) photo & video add-on available on site'
+          ],
+          fr: [
+            'Aucune expérience requise — portez des chaussures fermées confortables et apportez votre esprit d’aventure !',
+            'Le poids exact de chaque passager (kg) est requis pour le choix du pilote et de l’aile',
+            'Option photo/vidéo GoPro ou 360° disponible sur place'
+          ],
+          de: [
+            'Keine Flugerfahrung nötig — tragen Sie geschlossene, bequeme Schuhe und bringen Sie Abenteuerlust mit!',
+            'Passagiergewicht (kg) ist für die sichere Zuteilung von Pilot & Schirm erforderlich',
+            'GoPro / 360°-Foto- & Video-Paket vor Ort optional buchbar'
+          ],
+          hi: [
+            'किसी पूर्व अनुभव की आवश्यकता नहीं — आरामदायक बंद जूते पहनें और रोमांच का जज़्बा साथ लाएँ!',
+            'पायलट और विंग के सुरक्षित चयन के लिए यात्री का सही वजन (kg) आवश्यक है',
+            'साइट पर GoPro / 360° फोटो और वीडियो विकल्प उपलब्ध है'
+          ],
+          ru: [
+            'Опыт полётов не требуется — наденьте удобную закрытую обувь и возьмите с собой жажду приключений!',
+            'Точный вес пассажира (кг) необходим для подбора пилота и крыла',
+            'На месте доступна опция фото/видеосъёмки на GoPro / 360°'
+          ],
+          zh: [
+            '无需任何飞行经验——穿舒适包头鞋、带上一颗爱冒险的心即可起飞！',
+            '需如实填写每位乘客体重（kg）用于安全匹配飞行员与伞翼',
+            '现场可选配运动相机 / 360° 全景拍摄服务'
+          ]
         }
       }
     }
@@ -2353,18 +2625,69 @@ function openEmailSummary() {
   window.location.href = `mailto:${SITE_CONFIG.notifyEmail}?subject=${subj}&body=${encodeURIComponent(lastBookingText)}`;
 }
 
+let modalMediaList = [];
+let modalMediaIdx = 0;
+
+function stopModalVideo() {
+  const vid = document.querySelector('#md-media-stage video');
+  if (vid) { try { vid.pause(); } catch (e) {} }
+}
+
+function renderModalMedia(mIdx) {
+  stopModalVideo();
+  if (!modalMediaList.length) return;
+  modalMediaIdx = (mIdx + modalMediaList.length) % modalMediaList.length;
+  const item = modalMediaList[modalMediaIdx];
+  const hero = document.getElementById('md-hero');
+  const stage = document.getElementById('md-media-stage');
+  if (item.type === 'video') {
+    hero.classList.add('is-video');
+    stage.innerHTML = `<video controls playsinline preload="metadata" poster="${esc(item.poster || '')}"><source src="${esc(item.src)}" type="video/mp4"></video>`;
+  } else {
+    hero.classList.remove('is-video');
+    stage.innerHTML = `<img id="md-img" src="${esc(item.src)}" alt="" style="object-position:${esc(item.pos || 'center center')}">`;
+  }
+  const hasMulti = modalMediaList.length > 1;
+  document.getElementById('md-counter').style.display = hasMulti ? 'inline-block' : 'none';
+  document.getElementById('md-prev').style.display = hasMulti ? 'flex' : 'none';
+  document.getElementById('md-next').style.display = hasMulti ? 'flex' : 'none';
+  if (hasMulti) {
+    document.getElementById('md-counter').textContent = `${modalMediaIdx + 1} / ${modalMediaList.length}`;
+  }
+  const thumbs = document.getElementById('md-thumbs');
+  if (hasMulti) {
+    thumbs.classList.remove('hidden');
+    thumbs.innerHTML = modalMediaList.map((m, i) => {
+      const lbl = (m.label && (m.label[curLang] || m.label.en)) || `${i + 1}`;
+      const act = i === modalMediaIdx ? ' active' : '';
+      if (m.type === 'video') {
+        return `<button type="button" class="mg-tab vid-tab${act}" onclick="renderModalMedia(${i})">${esc(lbl)}</button>`;
+      }
+      return `<button type="button" class="mg-tab${act}" onclick="renderModalMedia(${i})"><img src="${esc(m.src)}" alt=""><span>${esc(lbl)}</span></button>`;
+    }).join('');
+  } else {
+    thumbs.classList.add('hidden');
+    thumbs.innerHTML = '';
+  }
+}
+
+function stepModalMedia(delta) {
+  renderModalMedia(modalMediaIdx + delta);
+}
+
 function openDetails(idx) {
   modalTourIdx = idx;
   const t = SITE_CONFIG.tours[idx];
   const u = UI[curLang];
-  document.getElementById('md-img').src = t.img;
-  document.getElementById('md-img').style.objectPosition = t.pos || 'center center';
+  modalMediaList = (t.media && t.media.length) ? t.media : [{ type: 'img', src: t.img, pos: t.pos || 'center center' }];
+  renderModalMedia(0);
   document.getElementById('md-badge').textContent = `⏱ ${t.details.duration[curLang]}`;
   document.getElementById('md-title').textContent = t.name[curLang];
-  document.getElementById('md-intro').textContent = t.desc[curLang];
-  document.getElementById('md-h-hi').textContent = u.detHighlights;
-  document.getElementById('md-h-inc').textContent = u.detIncluded;
-  document.getElementById('md-h-note').textContent = u.detNotes;
+  document.getElementById('md-intro').textContent = (t.details.intro && t.details.intro[curLang]) ? t.details.intro[curLang] : t.desc[curLang];
+  const st = t.details.secTitles;
+  document.getElementById('md-h-hi').textContent = (st && st.h1 && st.h1[curLang]) ? st.h1[curLang] : u.detHighlights;
+  document.getElementById('md-h-inc').textContent = (st && st.h2 && st.h2[curLang]) ? st.h2[curLang] : u.detIncluded;
+  document.getElementById('md-h-note').textContent = (st && st.h3 && st.h3[curLang]) ? st.h3[curLang] : u.detNotes;
   document.getElementById('md-ul-hi').innerHTML = t.details.hi[curLang].map(x => `<li>${esc(x)}</li>`).join('');
   document.getElementById('md-ul-inc').innerHTML = t.details.inc[curLang].map(x => `<li>${esc(x)}</li>`).join('');
   document.getElementById('md-ul-note').innerHTML = t.details.note[curLang].map(x => `<li>${esc(x)}</li>`).join('');
@@ -2374,6 +2697,7 @@ function openDetails(idx) {
 }
 
 function closeDetails() {
+  stopModalVideo();
   document.getElementById('tour-modal').classList.remove('open');
   document.body.classList.remove('modal-open');
 }
