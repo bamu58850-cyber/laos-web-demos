@@ -289,6 +289,18 @@
   .loc-btn:hover { background: var(--olive); color: var(--cream); }
   .loc-btn:disabled { opacity: 0.6; cursor: wait; }
   .loc-hint { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .pay-info-box {
+    background: var(--cream); border: 1px dashed var(--gold); border-radius: 10px;
+    padding: 9px 11px; margin-bottom: 12px; font-size: 11.5px; color: var(--ink);
+  }
+  .pay-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; align-items: center; }
+  .pay-pill {
+    background: #fff; border: 1px solid #D5CFC0; border-radius: 999px;
+    padding: 2.5px 9px; font-size: 11px; font-weight: 800; color: var(--olive);
+    text-decoration: none;
+  }
+  a.pay-pill:hover { background: var(--sand); border-color: var(--gold); }
+  .pay-fee-note { font-size: 11px; color: #9A3412; font-weight: 700; }
   .weight-box {
     display: none; background: var(--sand); border: 1.5px solid #D4C5AE;
     border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
@@ -493,6 +505,18 @@
             </div>
             <div class="loc-hint" id="lbl-map-hint">Leave blank to auto-create a Google Maps link from your hotel name.</div>
           </div>
+          <div class="fg fg-full">
+            <label id="lbl-pay">Preferred Payment Method</label>
+            <select id="sel-pay"></select>
+          </div>
+        </div>
+        <div class="pay-info-box">
+          <div class="pay-pills">
+            <span class="pay-pill" id="pp-cash">💵 Cash</span>
+            <span class="pay-pill" id="pp-card">💳 Card</span>
+            <a class="pay-pill" id="pp-loca" href="https://loca.la/locapay/" target="_blank" rel="noopener">🔗 Loca Pay Link ↗</a>
+          </div>
+          <div class="pay-fee-note" id="lbl-card-fee">⚠️ Note: Bank fee applies for card payments.</div>
         </div>
         <div class="weight-box" id="weight-box">
           <div class="weight-head">
@@ -766,6 +790,12 @@ const UI = {
     btnGpsDone: '✓ GPS Added',
     mapHint: 'Leave blank to auto-create a Google Maps link from your hotel name.',
     gpsErr: 'Could not access GPS. Please paste your Google Maps link or enter your hotel name above.',
+    lblPay: 'Preferred Payment Method',
+    payOpts: ['💵 Cash (Pay on Pickup / Office)', '💳 Card (Bank fee applies)', '🔗 Online Payment Link via Loca Pay'],
+    ppCash: '💵 Cash',
+    ppCard: '💳 Card',
+    ppLoca: '🔗 Loca Pay Link ↗',
+    cardFeeNote: '⚠️ Note: Bank fee applies for card payments.',
     weightH: '⚖️ Weight for Each Passenger (kg)',
     weightSub: 'Required for Hot Air Balloon & Paramotor safety',
     paxWeightLbl: 'Passenger',
@@ -821,6 +851,12 @@ const UI = {
     btnGpsDone: '✓ 已填入定位',
     mapHint: '不填也会根据上方酒店名自动生成 Google 地图导航链接。',
     gpsErr: '未能获取手机定位，请手动粘贴 Google 地图链接或填写上方酒店名。',
+    lblPay: '偏好付款方式',
+    payOpts: ['💵 现金支付（接送或门店支付）', '💳 刷卡支付（需收取银行手续费）', '🔗 Loca Pay 在线支付链接'],
+    ppCash: '💵 现金',
+    ppCard: '💳 刷卡',
+    ppLoca: '🔗 Loca Pay 在线链接 ↗',
+    cardFeeNote: '⚠️ 温馨提示：选择刷卡付款将收取银行手续费。',
     weightH: '⚖️ 每位乘客体重（kg）',
     weightSub: '热气球与动力伞飞行安全配载必填',
     paxWeightLbl: '乘客',
@@ -876,6 +912,12 @@ const UI = {
     btnGpsDone: '✓ เพิ่มพิกัดแล้ว',
     mapHint: 'หากเว้นว่าง ระบบจะสร้างลิงก์ Google Maps จากชื่อโรงแรมให้อัตโนมัติ',
     gpsErr: 'ไม่สามารถเข้าถึง GPS ได้ กรุณาวางลิงก์แผนที่หรือกรอกชื่อโรงแรมด้านบน',
+    lblPay: 'วิธีชำระเงินที่สะดวก',
+    payOpts: ['💵 เงินสด (ชำระตอนรับ-ส่ง / ที่ร้าน)', '💳 บัตรเครดิต/เดบิต (มีค่าธรรมเนียมธนาคาร)', '🔗 ลิงก์ชำระเงินออนไลน์ Loca Pay'],
+    ppCash: '💵 เงินสด',
+    ppCard: '💳 บัตรเครดิต/เดบิต',
+    ppLoca: '🔗 ลิงก์ Loca Pay ↗',
+    cardFeeNote: '⚠️ หมายเหตุ: การชำระด้วยบัตรมีค่าธรรมเนียมธนาคารเพิ่มเติม',
     weightH: '⚖️ น้ำหนักผู้โดยสารแต่ละท่าน (กก.)',
     weightSub: 'จำเป็นสำหรับความปลอดภัยของบอลลูนและพารามอเตอร์',
     paxWeightLbl: 'ผู้โดยสารท่านที่',
@@ -931,6 +973,12 @@ const UI = {
     btnGpsDone: '✓ 위치 입력됨',
     mapHint: '비워두면 입력한 호텔명으로 Google 지도 링크가 자동 생성됩니다.',
     gpsErr: 'GPS를 가져올 수 없습니다. 지도 링크를 붙여넣거나 위 호텔명을 입력해 주세요.',
+    lblPay: '결제 방법 선택',
+    payOpts: ['💵 현금 결제 (픽업 시 / 현장)', '💳 카드 결제 (은행 수수료 발생)', '🔗 Loca Pay 온라인 결제 링크'],
+    ppCash: '💵 현금',
+    ppCard: '💳 카드',
+    ppLoca: '🔗 Loca Pay 링크 ↗',
+    cardFeeNote: '⚠️ 안내: 카드 결제 시 은행 수수료가 부과됩니다.',
     weightH: '⚖️ 탑승객별 체중 (kg)',
     weightSub: '열기구·패러모터 안전 비행 배정을 위해 필수 입력',
     paxWeightLbl: '탑승객',
@@ -986,6 +1034,12 @@ const UI = {
     btnGpsDone: '✓ ເພີ່ມພິກັດແລ້ວ',
     mapHint: 'ຖ້າປະວ່າງ ລະບົບຈະສ້າງລິ້ງ Google Maps ຈາກຊື່ໂຮງແຮມໃຫ້ອັດຕະໂນມັດ.',
     gpsErr: 'ບໍ່ສາມາດດຶງ GPS ໄດ້ ກະລຸນາວາງລິ້ງແຜນທີ່ ຫຼື ໃສ່ຊື່ໂຮງແຮມດ້ານເທິງ.',
+    lblPay: 'ວິທີການຊຳລະເງິນ',
+    payOpts: ['💵 ເງິນສົດ (ຈ່າຍເວລາຮັບ-ສົ່ງ / ທີ່ຮ້ານ)', '💳 ບັດເຄຣດິດ/ເດບິດ (ມີຄ່າທຳນຽມທະນາຄານ)', '🔗 ລິ້ງຊຳລະເງິນອອນລາຍ Loca Pay'],
+    ppCash: '💵 ເງິນສົດ',
+    ppCard: '💳 ຈ່າຍຜ່ານບັດ',
+    ppLoca: '🔗 ລິ້ງ Loca Pay ↗',
+    cardFeeNote: '⚠️ ໝາຍເຫດ: ການຊຳລະຜ່ານບັດຈະມີຄ່າທຳນຽມທະນາຄານ.',
     weightH: '⚖️ ນ້ຳໜັກຜູ້ໂດຍສານແຕ່ລະຄົນ (kg)',
     weightSub: 'ຈຳເປັນສຳລັບຄວາມປອດໄພໃນການບິນບານລູນ ແລະ ພາຣາມໍເຕີ',
     paxWeightLbl: 'ຜູ້ໂດຍສານ',
@@ -1002,7 +1056,7 @@ const UI = {
 };
 
 const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function buildDynamicMonths(startYear, startMonth0, count) {
+function buildDynamicMonths(startYear, startMonth0, startDay, count) {
   const list = [];
   for (let i = 0; i < count; i++) {
     const dt = new Date(startYear, startMonth0 + i, 1);
@@ -1016,19 +1070,20 @@ function buildDynamicMonths(startYear, startMonth0, count) {
       mShort: SHORT_MONTHS[m0],
       startOffset,
       days,
-      minDay: (i === 0) ? 15 : 1
+      minDay: (i === 0) ? startDay : 1
     });
   }
   return list;
 }
-const CAL_MONTHS = buildDynamicMonths(2026, 11, 25); // Dec 2026 through Dec 2028
+const NOW_DATE = new Date();
+const CAL_MONTHS = buildDynamicMonths(NOW_DATE.getFullYear(), NOW_DATE.getMonth(), NOW_DATE.getDate(), 25);
 
 let curLang = 'en';
 let curTourIdx = 0;
 let modalTourIdx = 0;
 let curPax = 2;
 let curMonthIdx = 0;
-let curDay = 15;
+let curDay = NOW_DATE.getDate();
 let curSlot = 'am';
 let lastBookingText = '';
 let passengerWeights = [];
@@ -1216,6 +1271,12 @@ function setLang(code, btn) {
   document.getElementById('in-pickup-map').placeholder = u.mapPh;
   document.getElementById('btn-gps').textContent = u.btnGps;
   document.getElementById('lbl-map-hint').textContent = u.mapHint;
+  document.getElementById('lbl-pay').textContent = u.lblPay;
+  document.getElementById('pp-cash').textContent = u.ppCash;
+  document.getElementById('pp-card').textContent = u.ppCard;
+  document.getElementById('pp-loca').textContent = u.ppLoca;
+  document.getElementById('lbl-card-fee').textContent = u.cardFeeNote;
+  renderPaymentOptions();
   document.getElementById('btn-generate').textContent = u.btnGen;
   document.getElementById('rc-badge').textContent = u.rcBadge;
   document.getElementById('rc-wa-link').textContent = u.rcWa;
@@ -1268,6 +1329,19 @@ function resolvePickupMapUrl(rawMap, rawHotel) {
   return 'https://maps.app.goo.gl/g7V8pXY57Fjdqbk89?g_st=ac';
 }
 
+const PAY_METHODS_EN = [
+  'Cash (Pay on Pickup / Office)',
+  'Card (Bank fee applies)',
+  'Online Payment Link via Loca Pay (https://loca.la/locapay/)'
+];
+
+function renderPaymentOptions() {
+  const sel = document.getElementById('sel-pay');
+  const prev = Math.max(0, sel.selectedIndex);
+  sel.innerHTML = UI[curLang].payOpts.map((txt, i) => `<option value="${i}">${esc(txt)}</option>`).join('');
+  sel.selectedIndex = prev < UI[curLang].payOpts.length ? prev : 0;
+}
+
 function generateReceipt() {
   const t = SITE_CONFIG.tours[curTourIdx];
   const cm = CAL_MONTHS[curMonthIdx];
@@ -1280,6 +1354,9 @@ function generateReceipt() {
   const gEmail = document.getElementById('in-email').value.trim() || 'Not provided';
   const rawMap = document.getElementById('in-pickup-map').value.trim();
   const pickupMapUrl = resolvePickupMapUrl(rawMap, rawHotel);
+  const payIdx = Math.max(0, document.getElementById('sel-pay').selectedIndex);
+  const payLabelLocal = UI[curLang].payOpts[payIdx] || UI[curLang].payOpts[0];
+  const payLabelEn = PAY_METHODS_EN[payIdx] || PAY_METHODS_EN[0];
   const ref = `AT-${cm.year}${String(curDay).padStart(2,'0')}-${Math.floor(100 + Math.random()*899)}`;
   const dateStr = `${cm.mShort} ${curDay}, ${cm.year}`;
 
@@ -1300,6 +1377,7 @@ function generateReceipt() {
     <div><strong>Date &amp; Slot:</strong> ${esc(dateStr)} · ${esc(slotTxt)}</div>
     <div><strong>Guests &amp; Total:</strong> ${curPax} Pax ($${pr.unit}/pp) = <strong style="color:#784E36;">$${pr.total} USD</strong></div>
     ${t.requiresWeight ? `<div><strong>Passenger Weights:</strong> ${esc(weightSummary)}</div>` : ''}
+    <div><strong>Payment Method:</strong> ${esc(payLabelLocal)}</div>
     <div><strong>Guest Name:</strong> ${esc(gName)} · <strong>Contact:</strong> ${esc(phone)}</div>
     <div><strong>Guest Email:</strong> ${esc(gEmail)}</div>
     <div><strong>Pickup Point:</strong> ${esc(hotel)} · <a href="${esc(pickupMapUrl)}" target="_blank" rel="noopener" style="color:#2E6F40;font-weight:800;">📍 Open Map ↗</a></div>
@@ -1311,6 +1389,7 @@ function generateReceipt() {
     `- Date: ${dateStr} (${slotTxt})`,
     `- Guests: ${curPax} Pax ($${pr.unit}/pax) => Total: $${pr.total} USD`,
     t.requiresWeight ? `- Passenger Weights: ${weightSummary}` : null,
+    `- Payment Method: ${payLabelEn}`,
     `- Name: ${gName}`,
     `- Guest Email: ${gEmail}`,
     `- Pickup Hotel: ${hotel}`,
@@ -1365,6 +1444,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDetails();
 });
 
+renderPaymentOptions();
 renderTours();
 renderCalendar();
 </script>
