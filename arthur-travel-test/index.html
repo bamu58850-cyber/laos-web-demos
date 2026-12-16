@@ -518,7 +518,7 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a class="brand-wrap" href="#top">
-      <img class="logo-img" src="assets/arthur_travel_logo.jpg" alt="Arthur Travel Logo">
+      <img class="logo-img" src="assets/arthur_travel_logo.jpg?v=2" alt="Arthur Travel Logo">
       <div class="brand-meta">
         <strong>Arthur Travel · Vang Vieng</strong>
         <span id="brand-sub">Official Tours &amp; Flights · Vang Vieng</span>
@@ -733,7 +733,7 @@
 
   <section class="host-card">
     <div class="host-left">
-      <img class="host-logo" src="assets/arthur_travel_logo.jpg" alt="Arthur Travel Logo">
+      <img class="host-logo" src="assets/arthur_travel_logo.jpg?v=2" alt="Arthur Travel Logo">
       <div class="host-info">
         <h3 class="serif" id="host-h">Arthur Travel · Vang Vieng Office</h3>
         <p id="host-p">Vang Vieng, Laos · Direct WhatsApp: +856 20 29 290 245</p>
@@ -791,6 +791,7 @@
   </div>
 </div>
 
+<script src="./terms-i18n.js?v=1"></script>
 <script>
 const SITE_CONFIG = {
   previewMode: new URLSearchParams(window.location.search).get('preview') !== '0',
@@ -1170,6 +1171,9 @@ const UI = {
     tmTitle: 'Terms & Conditions · Arthur Travel',
     tmSub: 'Please read carefully before completing your booking',
     tmAgreeBtn: '✓ I Have Read & Agree to These Terms',
+    namePh: 'e.g. Alex Chen',
+    hotelPh: 'e.g. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Vang Vieng, Laos · Domain reserved: arthur-travel-vangvieng.la',
     tmSections: [
       { h: 'Book with Confidence (Weather & Safety)', items: [
         'If cancelled before start due to unsafe weather, safety, or operational issues, we offer a free reschedule — or a full refund if rescheduling is not suitable.',
@@ -1261,6 +1265,9 @@ const UI = {
     tmTitle: 'Conditions Générales · Arthur Travel',
     tmSub: 'Veuillez lire attentivement avant de finaliser votre réservation',
     tmAgreeBtn: '✓ J’ai lu et j’accepte ces conditions',
+    namePh: 'ex. Jean Dupont',
+    hotelPh: 'ex. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Vang Vieng, Laos · Domaine réservé : arthur-travel-vangvieng.la',
     tmSections: [
       { h: 'Réservez en confiance (Météo & Sécurité)', items: [
         'En cas d’annulation avant le départ (météo, sécurité ou opérationnel) : report gratuit, ou remboursement intégral si impossible.',
@@ -1352,6 +1359,9 @@ const UI = {
     tmTitle: 'AGB & Buchungsbedingungen · Arthur Travel',
     tmSub: 'Bitte vor Abschluss der Buchung sorgfältig lesen',
     tmAgreeBtn: '✓ Gelesen & einverstanden',
+    namePh: 'z. B. Max Müller',
+    hotelPh: 'z. B. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Vang Vieng, Laos · Reservierte Domain: arthur-travel-vangvieng.la',
     tmSections: [
       { h: 'Sicher buchen (Wetter & Sicherheit)', items: [
         'Bei Absage vor Beginn wegen Wetter, Sicherheit oder Betrieb: kostenlose Umbuchung oder volle Rückerstattung.',
@@ -1443,6 +1453,9 @@ const UI = {
     tmTitle: 'नियम एवं शर्तें · Arthur Travel',
     tmSub: 'बुकिंग पूरी करने से पहले कृपया ध्यान से पढ़ें',
     tmAgreeBtn: '✓ मैंने पढ़ लिया है और मैं सहमत हूँ',
+    namePh: 'जैसे राहुल शर्मा',
+    hotelPh: 'जैसे Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · वांग विएंग, लाओस · आरक्षित डोमेन: arthur-travel-vangvieng.la',
     tmSections: [
       { h: 'विश्वास के साथ बुक करें (मौसम व सुरक्षा)', items: [
         'शुरू होने से पहले मौसम/सुरक्षा कारणों से रद्द होने पर मुफ्त रीशेड्यूल या पूरा रिफंड।',
@@ -1534,6 +1547,9 @@ const UI = {
     tmTitle: 'Условия бронирования · Arthur Travel',
     tmSub: 'Пожалуйста, ознакомьтесь перед подтверждением заказа',
     tmAgreeBtn: '✓ Ознакомлен(а) и согласен(на)',
+    namePh: 'напр. Иван Петров',
+    hotelPh: 'напр. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Ванг-Вьенг, Лаос · Зарезервированный домен: arthur-travel-vangvieng.la',
     tmSections: [
       { h: 'Бронируйте уверенно (Погода и безопасность)', items: [
         'При отмене до начала из-за погоды/безопасности: бесплатный перенос или полный возврат.',
@@ -1625,6 +1641,9 @@ const UI = {
     tmTitle: '预订条款与细则 · Arthur Travel',
     tmSub: '完成预订前请仔细阅读以下条款',
     tmAgreeBtn: '✓ 我已阅读并同意上述条款',
+    namePh: '例如：张伟 / Alex Chen',
+    hotelPh: '例如：Riverside Boutique 酒店',
+    footTxt: '© 2026 Arthur Travel · 老挝万荣 · 预留域名：arthur-travel-vangvieng.la',
     tmSections: [
       { h: '安心预订保障（天气与安全）', items: [
         '开团前因天气、安全或运营原因取消：优先免费改期，无法改期则全额退款。',
@@ -1913,9 +1932,13 @@ function setLang(code) {
   document.getElementById('btn-open-terms').textContent = u.termsLink;
   document.getElementById('lbl-terms-sum').textContent = u.termsSum;
   document.getElementById('lbl-terms-err').textContent = u.termsErr;
+  if (u.namePh) document.getElementById('in-name').placeholder = u.namePh;
+  if (u.hotelPh) document.getElementById('in-hotel').placeholder = u.hotelPh;
+  if (u.footTxt) document.getElementById('foot-txt').textContent = u.footTxt;
   renderArrivalOptions();
   renderTours();
   renderCalendar();
+  updateLiveSummary();
 }
 
 function fillCurrentLocation() {
@@ -2212,6 +2235,8 @@ function openTermsModal() {
   const bodyEl = document.getElementById('tm-body');
   if (curLang === 'en') {
     bodyEl.innerHTML = FULL_TERMS_EN_HTML;
+  } else if (window.FULL_TERMS_I18N && window.FULL_TERMS_I18N[curLang]) {
+    bodyEl.innerHTML = window.FULL_TERMS_I18N[curLang];
   } else {
     const summaryHtml = u.tmSections.map(sec => `
       <div class="modal-sec">
