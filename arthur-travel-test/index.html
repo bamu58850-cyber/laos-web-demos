@@ -133,8 +133,10 @@
   .tour-card {
     background: var(--cream); border: 1.5px solid var(--border); border-radius: 14px;
     overflow: hidden; box-shadow: 0 8px 20px rgba(51, 54, 35, 0.07);
-    display: flex; flex-direction: column; transition: transform .15s, border-color .15s;
+    display: flex; flex-direction: column; transition: transform .15s, border-color .15s, box-shadow .15s;
+    cursor: pointer;
   }
+  .tour-card:hover { transform: translateY(-2px); border-color: var(--gold); }
   .tour-card.active-tour { border: 2.5px solid var(--bronze); box-shadow: 0 12px 26px rgba(120, 78, 54, 0.16); }
   .tc-media { position: relative; height: 215px; background: #E4DFD1; overflow: hidden; }
   .tc-media img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
@@ -218,10 +220,17 @@
   }
   .book-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
   .book-top h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--olive); }
+  .sel-tour-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .selected-tour-badge {
     background: #EFE9DD; color: var(--bronze); border: 1.5px solid var(--gold);
     font-size: 12.5px; font-weight: 800; padding: 4px 13px; border-radius: 999px;
   }
+  .switch-tour-btn {
+    background: #fff; color: var(--olive); border: 1px solid #D5CFC0;
+    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    cursor: pointer; text-decoration: none;
+  }
+  .switch-tour-btn:hover { background: var(--sand); border-color: var(--gold); }
 
   .book-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; align-items: start; }
   @media (max-width: 860px) { .book-layout { grid-template-columns: 1fr; } }
@@ -389,7 +398,7 @@
 </section>
 
 <main class="container">
-  <div class="sec-row">
+  <div class="sec-row" id="activities-sec">
     <h2 class="sec-h serif" id="sec-h">Curated Vang Vieng Experiences</h2>
     <p class="sec-sub" id="sec-sub">Real local photos · Instant group tier calculator · No hidden fees</p>
   </div>
@@ -403,7 +412,10 @@
   <section class="book-shell" id="book-now">
     <div class="book-top">
       <h2 class="serif" id="book-h">Reserve &amp; Instant Guest Confirmation</h2>
-      <span class="selected-tour-badge" id="sel-tour-badge">Nam Song River Kayaking</span>
+      <div class="sel-tour-wrap">
+        <span class="selected-tour-badge" id="sel-tour-badge">Nam Song River Kayaking</span>
+        <a class="switch-tour-btn" href="#activities-sec" id="btn-switch-tour">↑ Change</a>
+      </div>
     </div>
 
     <div class="book-layout">
@@ -449,12 +461,12 @@
         <div class="panel-h" id="lbl-step2">2. Passenger Details &amp; Confirmation Slip</div>
         <div class="fg-grid">
           <div class="fg">
-            <label id="lbl-tour-sel">Selected Activity</label>
-            <select id="sel-tour" onchange="selectTour(this.selectedIndex)"></select>
-          </div>
-          <div class="fg">
             <label id="lbl-name">Full Name</label>
             <input type="text" id="in-name" placeholder="e.g. Alex Chen">
+          </div>
+          <div class="fg">
+            <label id="lbl-email">Guest Email</label>
+            <input type="email" id="in-email" placeholder="e.g. guest@example.com">
           </div>
           <div class="fg">
             <label id="lbl-hotel">Hotel / Guesthouse Pickup</label>
@@ -463,10 +475,6 @@
           <div class="fg">
             <label id="lbl-phone">Your WhatsApp / Phone</label>
             <input type="text" id="in-phone" placeholder="+856 20 ...">
-          </div>
-          <div class="fg fg-full">
-            <label id="lbl-email">Guest Email</label>
-            <input type="email" id="in-email" placeholder="e.g. guest@example.com">
           </div>
         </div>
         <div class="weight-box" id="weight-box">
@@ -728,6 +736,7 @@ const UI = {
     lblAm: '☀️ Morning Slot',
     lblPm: '🌅 Sunset / Afternoon',
     lblTourSel: 'Selected Activity',
+    btnSwitch: '↑ Change',
     lblName: 'Full Name',
     lblHotel: 'Hotel / Guesthouse Pickup',
     lblPhone: 'Your WhatsApp / Phone',
@@ -775,6 +784,7 @@ const UI = {
     lblAm: '☀️ 早场 / 上午出发',
     lblPm: '🌅 夕阳 / 下午出发',
     lblTourSel: '已选活动项目',
+    btnSwitch: '↑ 换项目',
     lblName: '乘客姓名',
     lblHotel: '万荣入住酒店（接送用）',
     lblPhone: '您的 WhatsApp / 微信号或电话',
@@ -822,6 +832,7 @@ const UI = {
     lblAm: '☀️ รอบเช้า',
     lblPm: '🌅 รอบบ่าย / เย็น',
     lblTourSel: 'กิจกรรมที่เลือก',
+    btnSwitch: '↑ เปลี่ยนกิจกรรม',
     lblName: 'ชื่อ-นามสกุล',
     lblHotel: 'โรงแรมสำหรับรับ-ส่ง',
     lblPhone: 'เบอร์ WhatsApp / โทรศัพท์',
@@ -869,6 +880,7 @@ const UI = {
     lblAm: '☀️ 오전 타임',
     lblPm: '🌅 오후 / 일몰 타임',
     lblTourSel: '선택한 투어',
+    btnSwitch: '↑ 투어 변경',
     lblName: '예약자 성함',
     lblHotel: '방비엥 픽업 호텔명',
     lblPhone: 'WhatsApp / 연락처',
@@ -916,6 +928,7 @@ const UI = {
     lblAm: '☀️ ຮອບເຊົ້າ',
     lblPm: '🌅 ຮອບບ່າຍ / ແລງ',
     lblTourSel: 'ກິດຈະກຳທີ່ເລືອກ',
+    btnSwitch: '↑ ປ່ຽນກິດຈະກຳ',
     lblName: 'ຊື່ ແລະ ນາມສະກຸນ',
     lblHotel: 'ຊື່ໂຮງແຮມສຳລັບຮັບ-ສົ່ງ',
     lblPhone: 'ເບີ WhatsApp / ໂທລະສັບ',
@@ -987,13 +1000,13 @@ function calcTourPricing(tour, pax) {
 function renderTours() {
   const u = UI[curLang];
   document.getElementById('tours-grid').innerHTML = SITE_CONFIG.tours.map((t, idx) => `
-    <div class="tour-card ${idx === curTourIdx ? 'active-tour' : ''}">
-      <div class="tc-media tc-clickable" onclick="openDetails(${idx})">
+    <div class="tour-card ${idx === curTourIdx ? 'active-tour' : ''}" onclick="pickTourScroll(${idx})">
+      <div class="tc-media">
         <img src="${t.img}" alt="${t.name[curLang]}" style="object-position:${t.pos||'center center'}">
         <span class="tc-badge">${t.badge[curLang]}</span>
       </div>
       <div class="tc-body">
-        <h3 class="tc-clickable" onclick="openDetails(${idx})">${t.name[curLang]}</h3>
+        <h3>${t.name[curLang]}</h3>
         <p>${t.desc[curLang]}</p>
         <div class="tier-pills">
           ${t.tierLabels[curLang].map(lb => `<span class="tier-pill">${lb}</span>`).join('')}
@@ -1001,17 +1014,14 @@ function renderTours() {
         <div class="tc-foot">
           <div class="tc-price">${t.fromTxt[curLang]}</div>
           <div class="tc-actions">
-            <button class="tc-det-btn" type="button" onclick="openDetails(${idx})">${u.btnDetails}</button>
-            <button class="tc-btn" type="button" onclick="pickTourScroll(${idx})">${u.btnSelect}</button>
+            <button class="tc-det-btn" type="button" onclick="event.stopPropagation(); openDetails(${idx})">${u.btnDetails}</button>
+            <button class="tc-btn" type="button" onclick="event.stopPropagation(); pickTourScroll(${idx})">${u.btnSelect}</button>
           </div>
         </div>
       </div>
     </div>
   `).join('');
 
-  const sel = document.getElementById('sel-tour');
-  sel.innerHTML = SITE_CONFIG.tours.map(t => `<option>${t.name[curLang]}</option>`).join('');
-  sel.selectedIndex = curTourIdx;
   updateLiveSummary();
 }
 
@@ -1144,7 +1154,7 @@ function setLang(code, btn) {
   document.getElementById('lbl-pax').textContent = u.lblPax;
   document.getElementById('lbl-am').textContent = u.lblAm;
   document.getElementById('lbl-pm').textContent = u.lblPm;
-  document.getElementById('lbl-tour-sel').textContent = u.lblTourSel;
+  document.getElementById('btn-switch-tour').textContent = u.btnSwitch;
   document.getElementById('lbl-name').textContent = u.lblName;
   document.getElementById('lbl-hotel').textContent = u.lblHotel;
   document.getElementById('lbl-phone').textContent = u.lblPhone;
