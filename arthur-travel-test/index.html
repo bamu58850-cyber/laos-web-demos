@@ -280,6 +280,15 @@
     font-size: 12.5px; background: var(--cream); color: var(--ink);
   }
   .fg-full { grid-column: 1 / -1; }
+  .loc-row { display: flex; gap: 6px; align-items: stretch; }
+  .loc-row input { flex: 1; min-width: 0; }
+  .loc-btn {
+    flex-shrink: 0; border: 1.5px solid var(--olive); background: var(--sand); color: var(--olive);
+    border-radius: 8px; padding: 0 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .loc-btn:hover { background: var(--olive); color: var(--cream); }
+  .loc-btn:disabled { opacity: 0.6; cursor: wait; }
+  .loc-hint { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
   .weight-box {
     display: none; background: var(--sand); border: 1.5px solid #D4C5AE;
     border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
@@ -475,6 +484,14 @@
           <div class="fg">
             <label id="lbl-phone">Your WhatsApp / Phone</label>
             <input type="text" id="in-phone" placeholder="+856 20 ...">
+          </div>
+          <div class="fg fg-full">
+            <label id="lbl-pickup-map">Pickup Google Maps Location (Optional)</label>
+            <div class="loc-row">
+              <input type="text" id="in-pickup-map" placeholder="Paste Google Maps link or tap GPS button">
+              <button type="button" class="loc-btn" id="btn-gps" onclick="fillCurrentLocation()">📍 Use GPS</button>
+            </div>
+            <div class="loc-hint" id="lbl-map-hint">Leave blank to auto-create a Google Maps link from your hotel name.</div>
           </div>
         </div>
         <div class="weight-box" id="weight-box">
@@ -742,6 +759,13 @@ const UI = {
     lblPhone: 'Your WhatsApp / Phone',
     lblEmail: 'Guest Email',
     emailPh: 'e.g. guest@example.com',
+    lblPickupMap: 'Pickup Google Maps Location (Optional)',
+    mapPh: 'Paste Google Maps link or tap GPS button',
+    btnGps: '📍 Use GPS',
+    btnGpsLoading: 'Locating...',
+    btnGpsDone: '✓ GPS Added',
+    mapHint: 'Leave blank to auto-create a Google Maps link from your hotel name.',
+    gpsErr: 'Could not access GPS. Please paste your Google Maps link or enter your hotel name above.',
     weightH: '⚖️ Weight for Each Passenger (kg)',
     weightSub: 'Required for Hot Air Balloon & Paramotor safety',
     paxWeightLbl: 'Passenger',
@@ -790,6 +814,13 @@ const UI = {
     lblPhone: '您的 WhatsApp / 微信号或电话',
     lblEmail: '客人电子邮箱（Email）',
     emailPh: '例如：guest@example.com',
+    lblPickupMap: '接送点 Google 地图定位（选填）',
+    mapPh: '粘贴 Google Maps 链接，或点右侧一键定位',
+    btnGps: '📍 当前定位',
+    btnGpsLoading: '定位中...',
+    btnGpsDone: '✓ 已填入定位',
+    mapHint: '不填也会根据上方酒店名自动生成 Google 地图导航链接。',
+    gpsErr: '未能获取手机定位，请手动粘贴 Google 地图链接或填写上方酒店名。',
     weightH: '⚖️ 每位乘客体重（kg）',
     weightSub: '热气球与动力伞飞行安全配载必填',
     paxWeightLbl: '乘客',
@@ -838,6 +869,13 @@ const UI = {
     lblPhone: 'เบอร์ WhatsApp / โทรศัพท์',
     lblEmail: 'อีเมลผู้เดินทาง (Email)',
     emailPh: 'เช่น guest@example.com',
+    lblPickupMap: 'ลิงก์ Google Maps จุดรับ-ส่ง (ไม่บังคับ)',
+    mapPh: 'วางลิงก์ Google Maps หรือกดปุ่มระบุตำแหน่ง',
+    btnGps: '📍 ใช้ GPS',
+    btnGpsLoading: 'กำลังหาตำแหน่ง...',
+    btnGpsDone: '✓ เพิ่มพิกัดแล้ว',
+    mapHint: 'หากเว้นว่าง ระบบจะสร้างลิงก์ Google Maps จากชื่อโรงแรมให้อัตโนมัติ',
+    gpsErr: 'ไม่สามารถเข้าถึง GPS ได้ กรุณาวางลิงก์แผนที่หรือกรอกชื่อโรงแรมด้านบน',
     weightH: '⚖️ น้ำหนักผู้โดยสารแต่ละท่าน (กก.)',
     weightSub: 'จำเป็นสำหรับความปลอดภัยของบอลลูนและพารามอเตอร์',
     paxWeightLbl: 'ผู้โดยสารท่านที่',
@@ -886,6 +924,13 @@ const UI = {
     lblPhone: 'WhatsApp / 연락처',
     lblEmail: '고객 이메일 (Email)',
     emailPh: '예: guest@example.com',
+    lblPickupMap: '픽업 위치 Google 지도 링크 (선택)',
+    mapPh: 'Google 지도 링크 붙여넣기 또는 GPS 버튼 탭',
+    btnGps: '📍 현재 위치',
+    btnGpsLoading: '위치 확인 중...',
+    btnGpsDone: '✓ 위치 입력됨',
+    mapHint: '비워두면 입력한 호텔명으로 Google 지도 링크가 자동 생성됩니다.',
+    gpsErr: 'GPS를 가져올 수 없습니다. 지도 링크를 붙여넣거나 위 호텔명을 입력해 주세요.',
     weightH: '⚖️ 탑승객별 체중 (kg)',
     weightSub: '열기구·패러모터 안전 비행 배정을 위해 필수 입력',
     paxWeightLbl: '탑승객',
@@ -934,6 +979,13 @@ const UI = {
     lblPhone: 'ເບີ WhatsApp / ໂທລະສັບ',
     lblEmail: 'ອີເມວລູກຄ້າ (Email)',
     emailPh: 'ຕົວຢ່າງ: guest@example.com',
+    lblPickupMap: 'ລິ້ງ Google Maps ຈຸດຮັບ-ສົ່ງ (ຖ້າມີ)',
+    mapPh: 'ວາງລິ້ງ Google Maps ຫຼື ກົດປຸ່ມ GPS',
+    btnGps: '📍 ໃຊ້ GPS',
+    btnGpsLoading: 'ກຳລັງຄົ້ນຫາ...',
+    btnGpsDone: '✓ ເພີ່ມພິກັດແລ້ວ',
+    mapHint: 'ຖ້າປະວ່າງ ລະບົບຈະສ້າງລິ້ງ Google Maps ຈາກຊື່ໂຮງແຮມໃຫ້ອັດຕະໂນມັດ.',
+    gpsErr: 'ບໍ່ສາມາດດຶງ GPS ໄດ້ ກະລຸນາວາງລິ້ງແຜນທີ່ ຫຼື ໃສ່ຊື່ໂຮງແຮມດ້ານເທິງ.',
     weightH: '⚖️ ນ້ຳໜັກຜູ້ໂດຍສານແຕ່ລະຄົນ (kg)',
     weightSub: 'ຈຳເປັນສຳລັບຄວາມປອດໄພໃນການບິນບານລູນ ແລະ ພາຣາມໍເຕີ',
     paxWeightLbl: 'ຜູ້ໂດຍສານ',
@@ -1160,6 +1212,10 @@ function setLang(code, btn) {
   document.getElementById('lbl-phone').textContent = u.lblPhone;
   document.getElementById('lbl-email').textContent = u.lblEmail;
   document.getElementById('in-email').placeholder = u.emailPh;
+  document.getElementById('lbl-pickup-map').textContent = u.lblPickupMap;
+  document.getElementById('in-pickup-map').placeholder = u.mapPh;
+  document.getElementById('btn-gps').textContent = u.btnGps;
+  document.getElementById('lbl-map-hint').textContent = u.mapHint;
   document.getElementById('btn-generate').textContent = u.btnGen;
   document.getElementById('rc-badge').textContent = u.rcBadge;
   document.getElementById('rc-wa-link').textContent = u.rcWa;
@@ -1172,15 +1228,58 @@ function setLang(code, btn) {
   renderCalendar();
 }
 
+function fillCurrentLocation() {
+  const u = UI[curLang];
+  const btn = document.getElementById('btn-gps');
+  if (!navigator.geolocation) {
+    alert(u.gpsErr);
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = u.btnGpsLoading;
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      document.getElementById('in-pickup-map').value = `https://maps.google.com/?q=${lat},${lng}`;
+      btn.disabled = false;
+      btn.textContent = u.btnGpsDone;
+      setTimeout(() => { btn.textContent = UI[curLang].btnGps; }, 2200);
+    },
+    () => {
+      btn.disabled = false;
+      btn.textContent = UI[curLang].btnGps;
+      alert(u.gpsErr);
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+function resolvePickupMapUrl(rawMap, rawHotel) {
+  const m = rawMap.trim();
+  if (m) {
+    if (/^https?:\/\//i.test(m)) return m;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m)}`;
+  }
+  const h = rawHotel.trim();
+  if (h) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h + ' Vang Vieng Laos')}`;
+  }
+  return 'https://maps.app.goo.gl/g7V8pXY57Fjdqbk89?g_st=ac';
+}
+
 function generateReceipt() {
   const t = SITE_CONFIG.tours[curTourIdx];
   const cm = CAL_MONTHS[curMonthIdx];
   const pr = calcTourPricing(t, curPax);
   const slotTxt = curSlot === 'am' ? t.amSub.en : t.pmSub.en;
   const gName = document.getElementById('in-name').value.trim() || 'Valued Guest';
-  const hotel = document.getElementById('in-hotel').value.trim() || 'Arthur Travel Office (Vang Vieng Center)';
+  const rawHotel = document.getElementById('in-hotel').value.trim();
+  const hotel = rawHotel || 'Arthur Travel Office (Vang Vieng Center)';
   const phone = document.getElementById('in-phone').value.trim() || 'Provided via WhatsApp';
   const gEmail = document.getElementById('in-email').value.trim() || 'Not provided';
+  const rawMap = document.getElementById('in-pickup-map').value.trim();
+  const pickupMapUrl = resolvePickupMapUrl(rawMap, rawHotel);
   const ref = `AT-${cm.year}${String(curDay).padStart(2,'0')}-${Math.floor(100 + Math.random()*899)}`;
   const dateStr = `${cm.mShort} ${curDay}, ${cm.year}`;
 
@@ -1203,7 +1302,7 @@ function generateReceipt() {
     ${t.requiresWeight ? `<div><strong>Passenger Weights:</strong> ${esc(weightSummary)}</div>` : ''}
     <div><strong>Guest Name:</strong> ${esc(gName)} · <strong>Contact:</strong> ${esc(phone)}</div>
     <div><strong>Guest Email:</strong> ${esc(gEmail)}</div>
-    <div><strong>Pickup Point:</strong> ${esc(hotel)}</div>
+    <div><strong>Pickup Point:</strong> ${esc(hotel)} · <a href="${esc(pickupMapUrl)}" target="_blank" rel="noopener" style="color:#2E6F40;font-weight:800;">📍 Open Map ↗</a></div>
   `;
 
   lastBookingText = [
@@ -1215,6 +1314,7 @@ function generateReceipt() {
     `- Name: ${gName}`,
     `- Guest Email: ${gEmail}`,
     `- Pickup Hotel: ${hotel}`,
+    `- Pickup Map: ${pickupMapUrl}`,
     `- Contact: ${phone}`
   ].filter(Boolean).join('\n');
 
