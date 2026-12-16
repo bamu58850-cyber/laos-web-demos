@@ -270,6 +270,30 @@
     width: 100%; padding: 8px 10px; border: 1.5px solid #D5CFC0; border-radius: 8px;
     font-size: 12.5px; background: var(--cream); color: var(--ink);
   }
+  .fg-full { grid-column: 1 / -1; }
+  .weight-box {
+    display: none; background: var(--sand); border: 1.5px solid #D4C5AE;
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+  }
+  .weight-box.open { display: block; }
+  .weight-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .weight-head strong { font-size: 12px; color: var(--olive); font-weight: 800; }
+  .weight-head span { font-size: 10.5px; color: var(--bronze); font-weight: 700; }
+  .weight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 460px) { .weight-grid { grid-template-columns: 1fr; } }
+  .weight-item label { display: block; font-size: 10.5px; font-weight: 800; color: var(--olive); margin-bottom: 3px; }
+  .weight-input-wrap {
+    display: flex; align-items: center; background: #fff; border: 1.5px solid #D5CFC0;
+    border-radius: 8px; overflow: hidden;
+  }
+  .weight-input-wrap:focus-within { border-color: var(--olive); }
+  .weight-input-wrap input {
+    border: none; width: 100%; padding: 7px 9px; font-size: 12.5px; background: transparent; color: var(--ink); outline: none;
+  }
+  .weight-unit {
+    padding: 0 9px; font-size: 11px; font-weight: 800; color: var(--bronze);
+    background: var(--cream); border-left: 1px solid #E2DAC9; align-self: stretch; display: flex; align-items: center;
+  }
   .submit-btn {
     width: 100%; background: var(--olive); color: var(--cream); border: 1.5px solid var(--gold);
     border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
@@ -440,6 +464,17 @@
             <label id="lbl-phone">Your WhatsApp / Phone</label>
             <input type="text" id="in-phone" placeholder="+856 20 ...">
           </div>
+          <div class="fg fg-full">
+            <label id="lbl-email">Guest Email</label>
+            <input type="email" id="in-email" placeholder="e.g. guest@example.com">
+          </div>
+        </div>
+        <div class="weight-box" id="weight-box">
+          <div class="weight-head">
+            <strong id="lbl-weight-h">⚖️ Weight for Each Passenger (kg)</strong>
+            <span id="lbl-weight-sub">Required for Hot Air Balloon &amp; Paramotor safety</span>
+          </div>
+          <div class="weight-grid" id="weight-grid"></div>
         </div>
         <button class="submit-btn" type="button" id="btn-generate" onclick="generateReceipt()">🎟️ Generate Booking Confirmation &amp; Send</button>
 
@@ -562,6 +597,7 @@ const SITE_CONFIG = {
     },
     {
       id: 'balloon',
+      requiresWeight: true,
       img: 'assets/real_balloon.jpg',
       pos: 'center 35%',
       flatPrice: 119,
@@ -611,6 +647,7 @@ const SITE_CONFIG = {
     },
     {
       id: 'paramotor',
+      requiresWeight: true,
       img: 'assets/real_paramotor_hd.jpg',
       pos: 'center 35%',
       flatPrice: 119,
@@ -694,6 +731,12 @@ const UI = {
     lblName: 'Full Name',
     lblHotel: 'Hotel / Guesthouse Pickup',
     lblPhone: 'Your WhatsApp / Phone',
+    lblEmail: 'Guest Email',
+    emailPh: 'e.g. guest@example.com',
+    weightH: '⚖️ Weight for Each Passenger (kg)',
+    weightSub: 'Required for Hot Air Balloon & Paramotor safety',
+    paxWeightLbl: 'Passenger',
+    weightPh: 'e.g. 65',
     btnGen: '🎟️ Generate Booking Confirmation & Send',
     rcBadge: '✓ GUEST BOOKING SLIP READY',
     rcWa: '💬 Send Booking via WhatsApp',
@@ -735,6 +778,12 @@ const UI = {
     lblName: '乘客姓名',
     lblHotel: '万荣入住酒店（接送用）',
     lblPhone: '您的 WhatsApp / 微信号或电话',
+    lblEmail: '客人电子邮箱（Email）',
+    emailPh: '例如：guest@example.com',
+    weightH: '⚖️ 每位乘客体重（kg）',
+    weightSub: '热气球与动力伞飞行安全配载必填',
+    paxWeightLbl: '乘客',
+    weightPh: '例如 65',
     btnGen: '🎟️ 一键生成客人确认单并发送',
     rcBadge: '✓ 预约电子回执已生成',
     rcWa: '💬 立即发给商家 WhatsApp',
@@ -776,6 +825,12 @@ const UI = {
     lblName: 'ชื่อ-นามสกุล',
     lblHotel: 'โรงแรมสำหรับรับ-ส่ง',
     lblPhone: 'เบอร์ WhatsApp / โทรศัพท์',
+    lblEmail: 'อีเมลผู้เดินทาง (Email)',
+    emailPh: 'เช่น guest@example.com',
+    weightH: '⚖️ น้ำหนักผู้โดยสารแต่ละท่าน (กก.)',
+    weightSub: 'จำเป็นสำหรับความปลอดภัยของบอลลูนและพารามอเตอร์',
+    paxWeightLbl: 'ผู้โดยสารท่านที่',
+    weightPh: 'เช่น 65',
     btnGen: '🎟️ สร้างใบยืนยันและส่งจองทันที',
     rcBadge: '✓ ใบยืนยันการจองพร้อมส่ง',
     rcWa: '💬 ส่งข้อมูลจองผ่าน WhatsApp',
@@ -817,6 +872,12 @@ const UI = {
     lblName: '예약자 성함',
     lblHotel: '방비엥 픽업 호텔명',
     lblPhone: 'WhatsApp / 연락처',
+    lblEmail: '고객 이메일 (Email)',
+    emailPh: '예: guest@example.com',
+    weightH: '⚖️ 탑승객별 체중 (kg)',
+    weightSub: '열기구·패러모터 안전 비행 배정을 위해 필수 입력',
+    paxWeightLbl: '탑승객',
+    weightPh: '예: 65',
     btnGen: '🎟️ 예약 확인증 생성 및 전송',
     rcBadge: '✓ 예약 요청 확인증 발급 완료',
     rcWa: '💬 WhatsApp으로 즉시 전송',
@@ -858,6 +919,12 @@ const UI = {
     lblName: 'ຊື່ ແລະ ນາມສະກຸນ',
     lblHotel: 'ຊື່ໂຮງແຮມສຳລັບຮັບ-ສົ່ງ',
     lblPhone: 'ເບີ WhatsApp / ໂທລະສັບ',
+    lblEmail: 'ອີເມວລູກຄ້າ (Email)',
+    emailPh: 'ຕົວຢ່າງ: guest@example.com',
+    weightH: '⚖️ ນ້ຳໜັກຜູ້ໂດຍສານແຕ່ລະຄົນ (kg)',
+    weightSub: 'ຈຳເປັນສຳລັບຄວາມປອດໄພໃນການບິນບານລູນ ແລະ ພາຣາມໍເຕີ',
+    paxWeightLbl: 'ຜູ້ໂດຍສານ',
+    weightPh: 'ຕົວຢ່າງ 65',
     btnGen: '🎟️ ສ້າງໃບຢືນຢັນ & ສົ່ງການຈອງ',
     rcBadge: '✓ ໃບຢືນຢັນການຈອງພ້ອມສົ່ງແລ້ວ',
     rcWa: '💬 ສົ່ງຜ່ານ WhatsApp ດຽວນີ້',
@@ -899,6 +966,7 @@ let curMonthIdx = 0;
 let curDay = 15;
 let curSlot = 'am';
 let lastBookingText = '';
+let passengerWeights = [];
 
 if (!SITE_CONFIG.previewMode) {
   document.getElementById('preview-bar').classList.add('hidden');
@@ -958,6 +1026,39 @@ function updateLiveSummary() {
   document.getElementById('live-unit').textContent = `$${pr.unit} / ${u.perPerson}`;
   document.getElementById('sub-am').textContent = t.amSub[curLang];
   document.getElementById('sub-pm').textContent = t.pmSub[curLang];
+  renderWeightFields();
+}
+
+function renderWeightFields() {
+  const u = UI[curLang];
+  const t = SITE_CONFIG.tours[curTourIdx];
+  const box = document.getElementById('weight-box');
+  if (!t.requiresWeight) {
+    box.classList.remove('open');
+    return;
+  }
+  box.classList.add('open');
+  document.getElementById('lbl-weight-h').textContent = u.weightH;
+  document.getElementById('lbl-weight-sub').textContent = u.weightSub;
+  const grid = document.getElementById('weight-grid');
+  const html = [];
+  for (let i = 0; i < curPax; i++) {
+    const val = passengerWeights[i] !== undefined ? passengerWeights[i] : '';
+    html.push(`
+      <div class="weight-item">
+        <label for="in-w-${i}">${esc(u.paxWeightLbl)} ${i + 1}</label>
+        <div class="weight-input-wrap">
+          <input type="number" id="in-w-${i}" min="15" max="200" inputmode="decimal" placeholder="${esc(u.weightPh)}" value="${esc(val)}" oninput="onWeightInput(${i}, this.value)">
+          <span class="weight-unit">kg</span>
+        </div>
+      </div>
+    `);
+  }
+  grid.innerHTML = html.join('');
+}
+
+function onWeightInput(idx, val) {
+  passengerWeights[idx] = val;
 }
 
 function pickTourScroll(idx) {
@@ -1047,6 +1148,8 @@ function setLang(code, btn) {
   document.getElementById('lbl-name').textContent = u.lblName;
   document.getElementById('lbl-hotel').textContent = u.lblHotel;
   document.getElementById('lbl-phone').textContent = u.lblPhone;
+  document.getElementById('lbl-email').textContent = u.lblEmail;
+  document.getElementById('in-email').placeholder = u.emailPh;
   document.getElementById('btn-generate').textContent = u.btnGen;
   document.getElementById('rc-badge').textContent = u.rcBadge;
   document.getElementById('rc-wa-link').textContent = u.rcWa;
@@ -1067,15 +1170,29 @@ function generateReceipt() {
   const gName = document.getElementById('in-name').value.trim() || 'Valued Guest';
   const hotel = document.getElementById('in-hotel').value.trim() || 'Arthur Travel Office (Vang Vieng Center)';
   const phone = document.getElementById('in-phone').value.trim() || 'Provided via WhatsApp';
+  const gEmail = document.getElementById('in-email').value.trim() || 'Not provided';
   const ref = `AT-${cm.year}${String(curDay).padStart(2,'0')}-${Math.floor(100 + Math.random()*899)}`;
   const dateStr = `${cm.mShort} ${curDay}, ${cm.year}`;
+
+  let weightSummary = '';
+  if (t.requiresWeight) {
+    const parts = [];
+    for (let i = 0; i < curPax; i++) {
+      const el = document.getElementById(`in-w-${i}`);
+      const w = (el ? el.value.trim() : (passengerWeights[i] || '').trim());
+      parts.push(`P${i + 1}: ${w ? w + ' kg' : 'TBD'}`);
+    }
+    weightSummary = parts.join(', ');
+  }
 
   document.getElementById('rc-id').textContent = `REF: ${ref}`;
   document.getElementById('rc-rows').innerHTML = `
     <div><strong>Activity:</strong> ${esc(t.name[curLang])}</div>
     <div><strong>Date &amp; Slot:</strong> ${esc(dateStr)} · ${esc(slotTxt)}</div>
     <div><strong>Guests &amp; Total:</strong> ${curPax} Pax ($${pr.unit}/pp) = <strong style="color:#784E36;">$${pr.total} USD</strong></div>
+    ${t.requiresWeight ? `<div><strong>Passenger Weights:</strong> ${esc(weightSummary)}</div>` : ''}
     <div><strong>Guest Name:</strong> ${esc(gName)} · <strong>Contact:</strong> ${esc(phone)}</div>
+    <div><strong>Guest Email:</strong> ${esc(gEmail)}</div>
     <div><strong>Pickup Point:</strong> ${esc(hotel)}</div>
   `;
 
@@ -1084,10 +1201,12 @@ function generateReceipt() {
     `- Activity: ${t.name.en}`,
     `- Date: ${dateStr} (${slotTxt})`,
     `- Guests: ${curPax} Pax ($${pr.unit}/pax) => Total: $${pr.total} USD`,
+    t.requiresWeight ? `- Passenger Weights: ${weightSummary}` : null,
     `- Name: ${gName}`,
+    `- Guest Email: ${gEmail}`,
     `- Pickup Hotel: ${hotel}`,
     `- Contact: ${phone}`
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 
   document.getElementById('rc-wa-link').href = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(lastBookingText)}`;
   const card = document.getElementById('receipt-card');
