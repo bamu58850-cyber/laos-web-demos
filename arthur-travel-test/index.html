@@ -240,14 +240,23 @@
 
   .pax-bar {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    background: var(--sand); border: 1px solid #D4C5AE; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+    background: linear-gradient(135deg, #FBF6E8, #F3E9D2);
+    border: 2px solid var(--gold); border-radius: 12px; padding: 11px 13px; margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(176, 141, 87, 0.22);
   }
-  .pax-ctrl { display: flex; align-items: center; gap: 8px; }
+  .pax-ctrl { display: flex; align-items: center; gap: 7px; }
   .pax-btn {
-    width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--olive);
-    background: #fff; color: var(--olive); font-size: 16px; font-weight: 900; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--olive);
+    background: var(--olive); color: var(--cream); font-size: 18px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(51, 54, 35, 0.2);
   }
-  .pax-val { min-width: 26px; text-align: center; font-size: 16px; font-weight: 900; color: var(--ink); }
+  .pax-btn:hover { background: var(--olive-dark); }
+  .pax-val {
+    min-width: 44px; height: 34px; line-height: 30px; text-align: center;
+    font-size: 18px; font-weight: 900; color: var(--olive);
+    background: #fff; border: 2px solid var(--gold); border-radius: 9px;
+    box-shadow: inset 0 1px 3px rgba(51, 54, 35, 0.08);
+  }
   .price-live { text-align: right; }
   .price-live strong { display: block; font-size: 20px; font-weight: 900; color: var(--bronze); line-height: 1.1; }
   .price-live span { font-size: 11px; color: var(--muted); font-weight: 700; }
@@ -449,12 +458,12 @@
           </div>
           <div class="pax-ctrl">
             <button class="pax-btn" type="button" onclick="changePax(-1)">−</button>
-            <span class="pax-val" id="pax-val">2</span>
+            <span class="pax-val" id="pax-val">1</span>
             <button class="pax-btn" type="button" onclick="changePax(1)">+</button>
           </div>
           <div class="price-live">
-            <strong id="live-total">$60</strong>
-            <span id="live-unit">$30 / person</span>
+            <strong id="live-total">$55</strong>
+            <span id="live-unit">$55 / person</span>
           </div>
         </div>
 
@@ -1081,7 +1090,7 @@ const CAL_MONTHS = buildDynamicMonths(NOW_DATE.getFullYear(), NOW_DATE.getMonth(
 let curLang = 'en';
 let curTourIdx = 0;
 let modalTourIdx = 0;
-let curPax = 2;
+let curPax = 1;
 let curMonthIdx = 0;
 let curDay = NOW_DATE.getDate();
 let curSlot = 'am';
