@@ -516,7 +516,7 @@
             <span class="pay-pill" id="pp-card">💳 Card</span>
             <a class="pay-pill" id="pp-loca" href="https://loca.la/locapay/" target="_blank" rel="noopener">🔗 Loca Pay Link ↗</a>
           </div>
-          <div class="pay-fee-note" id="lbl-card-fee">⚠️ Note: Bank fee applies for card payments.</div>
+          <div class="pay-fee-note" id="lbl-card-fee">⚠️ Pay Cash/Card at office 1 day prior to activity (bank fee applies for card), or pay online via Loca Pay.</div>
         </div>
         <div class="weight-box" id="weight-box">
           <div class="weight-head">
@@ -791,11 +791,11 @@ const UI = {
     mapHint: 'Leave blank to auto-create a Google Maps link from your hotel name.',
     gpsErr: 'Could not access GPS. Please paste your Google Maps link or enter your hotel name above.',
     lblPay: 'Preferred Payment Method',
-    payOpts: ['💵 Cash (Pay on Pickup / Office)', '💳 Card (Bank fee applies)', '🔗 Online Payment Link via Loca Pay'],
-    ppCash: '💵 Cash',
-    ppCard: '💳 Card',
+    payOpts: ['💵 Cash (Pay at Office 1 Day Prior)', '💳 Card at Office 1 Day Prior (Bank fee applies)', '🔗 Online Payment Link via Loca Pay'],
+    ppCash: '💵 Cash (1 Day Prior)',
+    ppCard: '💳 Card (Bank Fee)',
     ppLoca: '🔗 Loca Pay Link ↗',
-    cardFeeNote: '⚠️ Note: Bank fee applies for card payments.',
+    cardFeeNote: '⚠️ Pay Cash/Card at office 1 day prior to activity (bank fee applies for card), or pay online via Loca Pay.',
     weightH: '⚖️ Weight for Each Passenger (kg)',
     weightSub: 'Required for Hot Air Balloon & Paramotor safety',
     paxWeightLbl: 'Passenger',
@@ -852,11 +852,11 @@ const UI = {
     mapHint: '不填也会根据上方酒店名自动生成 Google 地图导航链接。',
     gpsErr: '未能获取手机定位，请手动粘贴 Google 地图链接或填写上方酒店名。',
     lblPay: '偏好付款方式',
-    payOpts: ['💵 现金支付（接送或门店支付）', '💳 刷卡支付（需收取银行手续费）', '🔗 Loca Pay 在线支付链接'],
-    ppCash: '💵 现金',
-    ppCard: '💳 刷卡',
+    payOpts: ['💵 现金支付（活动前 1 天到门店付款）', '💳 刷卡支付（活动前 1 天到店，需收银行手续费）', '🔗 Loca Pay 在线支付链接'],
+    ppCash: '💵 现金（提前1天到店）',
+    ppCard: '💳 刷卡（含手续费）',
     ppLoca: '🔗 Loca Pay 在线链接 ↗',
-    cardFeeNote: '⚠️ 温馨提示：选择刷卡付款将收取银行手续费。',
+    cardFeeNote: '⚠️ 温馨提示：现金或刷卡请于活动前 1 天到门店支付（刷卡需收取银行手续费），或通过 Loca Pay 提前线上支付。',
     weightH: '⚖️ 每位乘客体重（kg）',
     weightSub: '热气球与动力伞飞行安全配载必填',
     paxWeightLbl: '乘客',
@@ -913,11 +913,11 @@ const UI = {
     mapHint: 'หากเว้นว่าง ระบบจะสร้างลิงก์ Google Maps จากชื่อโรงแรมให้อัตโนมัติ',
     gpsErr: 'ไม่สามารถเข้าถึง GPS ได้ กรุณาวางลิงก์แผนที่หรือกรอกชื่อโรงแรมด้านบน',
     lblPay: 'วิธีชำระเงินที่สะดวก',
-    payOpts: ['💵 เงินสด (ชำระตอนรับ-ส่ง / ที่ร้าน)', '💳 บัตรเครดิต/เดบิต (มีค่าธรรมเนียมธนาคาร)', '🔗 ลิงก์ชำระเงินออนไลน์ Loca Pay'],
-    ppCash: '💵 เงินสด',
-    ppCard: '💳 บัตรเครดิต/เดบิต',
+    payOpts: ['💵 เงินสด (ชำระที่สำนักงานล่วงหน้า 1 วัน)', '💳 บัตรเครดิต/เดบิตที่สำนักงานล่วงหน้า 1 วัน (มีค่าธรรมเนียมธนาคาร)', '🔗 ลิงก์ชำระเงินออนไลน์ Loca Pay'],
+    ppCash: '💵 เงินสด (ล่วงหน้า 1 วัน)',
+    ppCard: '💳 บัตร (มีค่าธรรมเนียม)',
     ppLoca: '🔗 ลิงก์ Loca Pay ↗',
-    cardFeeNote: '⚠️ หมายเหตุ: การชำระด้วยบัตรมีค่าธรรมเนียมธนาคารเพิ่มเติม',
+    cardFeeNote: '⚠️ หมายเหตุ: ชำระเงินสด/บัตรที่สำนักงานล่วงหน้า 1 วันก่อนกิจกรรม (บัตรมีค่าธรรมเนียมธนาคาร) หรือชำระออนไลน์ผ่าน Loca Pay',
     weightH: '⚖️ น้ำหนักผู้โดยสารแต่ละท่าน (กก.)',
     weightSub: 'จำเป็นสำหรับความปลอดภัยของบอลลูนและพารามอเตอร์',
     paxWeightLbl: 'ผู้โดยสารท่านที่',
@@ -974,11 +974,11 @@ const UI = {
     mapHint: '비워두면 입력한 호텔명으로 Google 지도 링크가 자동 생성됩니다.',
     gpsErr: 'GPS를 가져올 수 없습니다. 지도 링크를 붙여넣거나 위 호텔명을 입력해 주세요.',
     lblPay: '결제 방법 선택',
-    payOpts: ['💵 현금 결제 (픽업 시 / 현장)', '💳 카드 결제 (은행 수수료 발생)', '🔗 Loca Pay 온라인 결제 링크'],
-    ppCash: '💵 현금',
-    ppCard: '💳 카드',
+    payOpts: ['💵 현금 결제 (투어 1일 전 오피스 방문 결제)', '💳 카드 결제 (투어 1일 전 오피스, 은행 수수료 발생)', '🔗 Loca Pay 온라인 결제 링크'],
+    ppCash: '💵 현금 (1일 전 오피스)',
+    ppCard: '💳 카드 (수수료 발생)',
     ppLoca: '🔗 Loca Pay 링크 ↗',
-    cardFeeNote: '⚠️ 안내: 카드 결제 시 은행 수수료가 부과됩니다.',
+    cardFeeNote: '⚠️ 안내: 현금/카드는 투어 1일 전 오피스에서 결제(카드 시 은행 수수료 부과) 또는 Loca Pay로 사전 온라인 결제 가능합니다.',
     weightH: '⚖️ 탑승객별 체중 (kg)',
     weightSub: '열기구·패러모터 안전 비행 배정을 위해 필수 입력',
     paxWeightLbl: '탑승객',
@@ -1035,11 +1035,11 @@ const UI = {
     mapHint: 'ຖ້າປະວ່າງ ລະບົບຈະສ້າງລິ້ງ Google Maps ຈາກຊື່ໂຮງແຮມໃຫ້ອັດຕະໂນມັດ.',
     gpsErr: 'ບໍ່ສາມາດດຶງ GPS ໄດ້ ກະລຸນາວາງລິ້ງແຜນທີ່ ຫຼື ໃສ່ຊື່ໂຮງແຮມດ້ານເທິງ.',
     lblPay: 'ວິທີການຊຳລະເງິນ',
-    payOpts: ['💵 ເງິນສົດ (ຈ່າຍເວລາຮັບ-ສົ່ງ / ທີ່ຮ້ານ)', '💳 ບັດເຄຣດິດ/ເດບິດ (ມີຄ່າທຳນຽມທະນາຄານ)', '🔗 ລິ້ງຊຳລະເງິນອອນລາຍ Loca Pay'],
-    ppCash: '💵 ເງິນສົດ',
-    ppCard: '💳 ຈ່າຍຜ່ານບັດ',
+    payOpts: ['💵 ເງິນສົດ (ຈ່າຍທີ່ຫ້ອງການລ່ວງໜ້າ 1 ມື້)', '💳 ຈ່າຍຜ່ານບັດທີ່ຫ້ອງການລ່ວງໜ້າ 1 ມື້ (ມີຄ່າທຳນຽມທະນາຄານ)', '🔗 ລິ້ງຊຳລະເງິນອອນລາຍ Loca Pay'],
+    ppCash: '💵 ເງິນສົດ (ລ່ວງໜ້າ 1 ມື້)',
+    ppCard: '💳 ບັດ (ມີຄ່າທຳນຽມ)',
     ppLoca: '🔗 ລິ້ງ Loca Pay ↗',
-    cardFeeNote: '⚠️ ໝາຍເຫດ: ການຊຳລະຜ່ານບັດຈະມີຄ່າທຳນຽມທະນາຄານ.',
+    cardFeeNote: '⚠️ ໝາຍເຫດ: ຈ່າຍເງິນສົດ/ບັດທີ່ຫ້ອງການລ່ວງໜ້າ 1 ມື້ກ່ອນມື້ກິດຈະກຳ (ຈ່າຍຜ່ານບັດມີຄ່າທຳນຽມທະນາຄານ) ຫຼື ຈ່າຍອອນລາຍຜ່ານ Loca Pay.',
     weightH: '⚖️ ນ້ຳໜັກຜູ້ໂດຍສານແຕ່ລະຄົນ (kg)',
     weightSub: 'ຈຳເປັນສຳລັບຄວາມປອດໄພໃນການບິນບານລູນ ແລະ ພາຣາມໍເຕີ',
     paxWeightLbl: 'ຜູ້ໂດຍສານ',
@@ -1330,8 +1330,8 @@ function resolvePickupMapUrl(rawMap, rawHotel) {
 }
 
 const PAY_METHODS_EN = [
-  'Cash (Pay on Pickup / Office)',
-  'Card (Bank fee applies)',
+  'Cash (Pay at Office 1 Day Prior to Activity)',
+  'Card at Office 1 Day Prior (Bank fee applies)',
   'Online Payment Link via Loca Pay (https://loca.la/locapay/)'
 ];
 
