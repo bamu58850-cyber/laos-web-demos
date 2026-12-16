@@ -354,6 +354,33 @@
   }
   a.pay-pill:hover { background: var(--sand); border-color: var(--gold); }
   .pay-fee-note { font-size: 11px; color: #9A3412; font-weight: 700; }
+  .terms-consent {
+    background: #FBF7EC; border: 1.5px solid #D4C5AE; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px; transition: border-color .16s, box-shadow .16s;
+  }
+  .terms-consent.warn {
+    border-color: #DC2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  }
+  .terms-row {
+    display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 12px; color: var(--ink); font-weight: 700;
+  }
+  .terms-row input[type="checkbox"] {
+    width: 17px; height: 17px; margin-top: 2px; accent-color: var(--olive); cursor: pointer; flex-shrink: 0;
+  }
+  .terms-link {
+    color: var(--bronze); font-weight: 900; text-decoration: underline; text-underline-offset: 2px;
+    background: none; border: none; padding: 0; font: inherit; cursor: pointer;
+  }
+  .terms-link:hover { color: var(--olive); }
+  .terms-summary { font-size: 11px; color: var(--muted); margin: 5px 0 0 26px; line-height: 1.45; }
+  .terms-err { display: none; font-size: 11.5px; color: #B91C1C; font-weight: 800; margin: 6px 0 0 26px; }
+  .terms-consent.warn .terms-err { display: block; }
+  .terms-modal-head {
+    background: var(--olive); color: var(--cream); padding: 16px 46px 14px 18px;
+    border-bottom: 2px solid var(--gold); position: relative;
+  }
+  .terms-modal-head h3 { margin: 0; font-size: 18px; color: #FAF8F3; }
+  .terms-modal-head p { margin: 3px 0 0; font-size: 11.5px; color: #E8D5A8; }
   .weight-box {
     display: none; background: var(--sand); border: 1.5px solid #D4C5AE;
     border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
@@ -635,6 +662,17 @@
           </div>
           <div class="weight-grid" id="weight-grid"></div>
         </div>
+        <div class="terms-consent" id="terms-consent">
+          <label class="terms-row">
+            <input type="checkbox" id="chk-terms" onchange="clearTermsWarn()">
+            <span>
+              <span id="lbl-terms-pre">I have read and agree to the</span>
+              <button type="button" class="terms-link" id="btn-open-terms" onclick="event.preventDefault(); openTermsModal()">Terms &amp; Conditions</button>
+            </span>
+          </label>
+          <div class="terms-summary" id="lbl-terms-sum">Book with Confidence: free reschedule or full refund if cancelled due to weather/safety before start (transport already provided is non-refundable).</div>
+          <div class="terms-err" id="lbl-terms-err">⚠️ Please review and tick the Terms &amp; Conditions box before generating your booking.</div>
+        </div>
         <button class="submit-btn" type="button" id="btn-generate" onclick="generateReceipt()">🎟️ Generate Booking Confirmation &amp; Send</button>
 
         <div class="receipt-card" id="receipt-card">
@@ -710,6 +748,17 @@
       </div>
       <button class="modal-book-btn" type="button" id="md-book-btn" onclick="bookFromModal()">Select This Tour &amp; Calculate →</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="terms-modal" onclick="if(event.target===this) closeTermsModal()">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="terms-modal-head">
+      <h3 class="serif" id="tm-title">Terms &amp; Conditions · Arthur Travel</h3>
+      <p id="tm-sub">Please read carefully before completing your booking</p>
+      <button class="modal-close" type="button" onclick="closeTermsModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="tm-body"></div>
   </div>
 </div>
 
@@ -1084,7 +1133,27 @@ const UI = {
     lblTrainNo: 'Train Number',
     trainNoPh: 'e.g. C82 / K12',
     lblTrainTime: 'Train Arrival Date & Time',
-    trainTimePh: 'e.g. Dec 17, 10:30 AM'
+    trainTimePh: 'e.g. Dec 17, 10:30 AM',
+    termsPre: 'I have read and agree to the',
+    termsLink: 'Terms & Conditions',
+    termsSum: 'Book with Confidence: free reschedule or full refund if cancelled due to weather/safety before start (transport already provided is non-refundable).',
+    termsErr: '⚠️ Please review and tick the Terms & Conditions box before generating your booking.',
+    tmTitle: 'Terms & Conditions · Arthur Travel',
+    tmSub: 'Please read carefully before completing your booking',
+    tmAgreeBtn: '✓ I Have Read & Agree to These Terms',
+    tmSections: [
+      { h: 'Book with Confidence (Weather & Safety Guarantee)', items: [
+        'If your activity cannot operate before it begins because of unsafe weather, safety concerns, or operational problems, we will normally offer another available date or time.',
+        'If rescheduling is not possible or reasonably suitable, you will receive a full refund.',
+        'Transportation services already provided are non-refundable.',
+        'By completing payment or participating in an activity booked through Arthur Travel, you confirm that you have read, understood, and agreed to these terms.'
+      ]},
+      { h: '1. Booking, Payment & Confirmation', items: [
+        '1.1 Book Early During Your Stay: Paramotor and hot air balloon activities depend on weather, wind, visibility, safety, and operational conditions. We strongly recommend booking early in your stay so we have flexibility to reschedule if weather changes.',
+        '1.2 Advance Payment Policy: Cash or card payments are required at the Arthur Travel office 1 day prior to your activity date (bank fee applies for card payments), or pay online in advance via Loca Pay.',
+        '1.3 Flight Safety & Passenger Weight: Accurate passenger weight (kg) is required for hot air balloon and paramotor flights for safe pilot and equipment allocation.'
+      ]}
+    ]
   },
   fr: {
     brandSub: 'Excursions & Vols Officiels · Vang Vieng',
@@ -1156,7 +1225,27 @@ const UI = {
     lblTrainNo: 'Numéro de train',
     trainNoPh: 'ex. C82 / K12',
     lblTrainTime: 'Date & heure d’arrivée du train',
-    trainTimePh: 'ex. 17 déc., 10h30'
+    trainTimePh: 'ex. 17 déc., 10h30',
+    termsPre: 'J’ai lu et j’accepte les',
+    termsLink: 'Conditions Générales',
+    termsSum: 'Réservez en toute confiance : report gratuit ou remboursement intégral en cas d’annulation météo/sécurité avant le départ (transport déjà assuré non remboursable).',
+    termsErr: '⚠️ Veuillez lire et cocher les Conditions Générales avant de générer votre réservation.',
+    tmTitle: 'Conditions Générales · Arthur Travel',
+    tmSub: 'Veuillez lire attentivement avant de finaliser votre réservation',
+    tmAgreeBtn: '✓ J’ai lu et j’accepte ces conditions',
+    tmSections: [
+      { h: 'Réservez en toute confiance (Garantie météo & sécurité)', items: [
+        'Si votre activité ne peut pas avoir lieu avant le départ en raison de la météo, de la sécurité ou de contraintes opérationnelles, nous proposerons une autre date ou horaire.',
+        'Si le report n’est pas possible ou ne convient pas, vous bénéficierez d’un remboursement intégral.',
+        'Les services de transport déjà effectués ne sont pas remboursables.',
+        'En effectuant le paiement ou en participant à une activité réservée auprès d’Arthur Travel, vous confirmez accepter ces conditions.'
+      ]},
+      { h: '1. Réservation, paiement et confirmation', items: [
+        '1.1 Réservez tôt durant votre séjour : le paramoteur et la montgolfière dépendent du vent, de la météo et de la visibilité. Nous recommandons vivement de réserver dès le début de votre séjour pour garder une marge de report.',
+        '1.2 Paiement préalable : règlement en espèces ou par carte au bureau Arthur Travel 1 jour avant l’activité (frais bancaires par carte), ou paiement en ligne via Loca Pay.',
+        '1.3 Poids et sécurité aérienne : le poids exact de chaque passager (kg) est obligatoire pour l’équilibre et la sécurité des vols.'
+      ]}
+    ]
   },
   de: {
     brandSub: 'Offizielle Touren & Flüge · Vang Vieng',
@@ -1228,7 +1317,27 @@ const UI = {
     lblTrainNo: 'Zugnummer',
     trainNoPh: 'z. B. C82 / K12',
     lblTrainTime: 'Ankunftszeit des Zuges',
-    trainTimePh: 'z. B. 17. Dez., 10:30 Uhr'
+    trainTimePh: 'z. B. 17. Dez., 10:30 Uhr',
+    termsPre: 'Ich habe die',
+    termsLink: 'AGB & Buchungsbedingungen',
+    termsSum: 'Sicher buchen: kostenlose Umbuchung oder volle Rückerstattung bei Wetter-/Sicherheitsabsage vor Beginn (bereits erbrachte Transfers sind nicht erstattungsfähig).',
+    termsErr: '⚠️ Bitte lesen und akzeptieren Sie die AGB, bevor Sie die Buchung erstellen.',
+    tmTitle: 'AGB & Buchungsbedingungen · Arthur Travel',
+    tmSub: 'Bitte vor Abschluss der Buchung sorgfältig lesen',
+    tmAgreeBtn: '✓ Gelesen & einverstanden',
+    tmSections: [
+      { h: 'Sicher buchen (Wetter- & Sicherheitsgarantie)', items: [
+        'Kann Ihre Aktivität vor Beginn aufgrund unsicherer Wetterbedingungen, Sicherheitsbedenken oder betrieblicher Gründe nicht stattfinden, bieten wir in der Regel einen Ersatztermin an.',
+        'Ist eine Umbuchung nicht möglich oder nicht passend, erhalten Sie eine volle Rückerstattung.',
+        'Bereits erbrachte Transportleistungen sind nicht erstattungsfähig.',
+        'Mit der Zahlung oder Teilnahme an einer über Arthur Travel gebuchten Aktivität stimmen Sie diesen Bedingungen zu.'
+      ]},
+      { h: '1. Buchung, Zahlung & Bestätigung', items: [
+        '1.1 Frühzeitig buchen: Paramotor und Heißluftballon hängen stark von Wind, Wetter und Sicht ab. Wir empfehlen dringend, früh während Ihres Aufenthalts zu buchen, um Ausweichtermine zu haben.',
+        '1.2 Zahlungsregelung: Bar- oder Kartenzahlung erfolgt 1 Tag vor Aktivitätsbeginn im Arthur Travel Büro (bei Karte fällt eine Bankgebühr an) oder vorab online über Loca Pay.',
+        '1.3 Flugsicherheit & Gewicht: Für Heißluftballon und Paramotor ist die genaue Angabe des Körpergewichts (kg) pro Passagier erforderlich.'
+      ]}
+    ]
   },
   hi: {
     brandSub: 'आधिकारिक टूर और उड़ानें · वांग विएंग',
@@ -1300,7 +1409,27 @@ const UI = {
     lblTrainNo: 'ट्रेन नंबर',
     trainNoPh: 'जैसे: C82 / K12',
     lblTrainTime: 'ट्रेन आगमन तारीख और समय',
-    trainTimePh: 'जैसे: 17 Dec, 10:30 AM'
+    trainTimePh: 'जैसे: 17 Dec, 10:30 AM',
+    termsPre: 'मैंने पढ़ लिया है और सहमत हूँ:',
+    termsLink: 'नियम एवं शर्तें (Terms & Conditions)',
+    termsSum: 'विश्वास के साथ बुक करें: मौसम/सुरक्षा के कारण शुरू होने से पहले रद्द होने पर मुफ्त रीशेड्यूल या पूरा रिफंड (दी जा चुकी ट्रांसपोर्ट सेवा रिफंडेबल नहीं है)।',
+    termsErr: '⚠️ बुकिंग बनाने से पहले कृपया नियम एवं शर्तें पढ़कर टिक करें।',
+    tmTitle: 'नियम एवं शर्तें · Arthur Travel',
+    tmSub: 'बुकिंग पूरी करने से पहले कृपया ध्यान से पढ़ें',
+    tmAgreeBtn: '✓ मैंने पढ़ लिया है और मैं सहमत हूँ',
+    tmSections: [
+      { h: 'विश्वास के साथ बुक करें (मौसम और सुरक्षा गारंटी)', items: [
+        'यदि खराब मौसम, सुरक्षा कारणों या संचालन समस्या के कारण गतिविधि शुरू होने से पहले रद्द होती है, तो हम दूसरी उपलब्ध तारीख या समय प्रदान करेंगे।',
+        'यदि रीशेड्यूल संभव न हो, तो आपको पूरा रिफंड मिलेगा।',
+        'जो ट्रांसपोर्ट सेवा पहले ही दी जा चुकी है, वह नॉन-रिफंडेबल है।',
+        'Arthur Travel के माध्यम से भुगतान करने या भाग लेने पर आप इन शर्तों से सहमत माने जाते हैं।'
+      ]},
+      { h: '1. बुकिंग, भुगतान और कन्फर्मेशन', items: [
+        '1.1 यात्रा के शुरुआती दिनों में बुक करें: पैरामोटर और हॉट एयर बलून मौसम, हवा और विजिबिलिटी पर निर्भर हैं, इसलिए पहले दिन बुक करना बेहतर रहता है ताकि रीशेड्यूल का विकल्प रहे।',
+        '1.2 अग्रिम भुगतान: गतिविधि से 1 दिन पहले Arthur Travel ऑफिस में नकद/कार्ड (कार्ड पर बैंक शुल्क लागू) या Loca Pay ऑनलाइन लिंक से भुगतान करें।',
+        '1.3 सुरक्षा और वजन: हॉट एयर बलून व पैरामोटर के लिए प्रत्येक यात्री का सही वजन (kg) देना अनिवार्य है।'
+      ]}
+    ]
   },
   ru: {
     brandSub: 'Официальные туры и полёты · Ванг Вьенг',
@@ -1372,7 +1501,27 @@ const UI = {
     lblTrainNo: 'Номер поезда',
     trainNoPh: 'напр. C82 / K12',
     lblTrainTime: 'Дата и время прибытия поезда',
-    trainTimePh: 'напр. 17 дек., 10:30'
+    trainTimePh: 'напр. 17 дек., 10:30',
+    termsPre: 'Я прочитал(а) и согласен(на) с',
+    termsLink: 'Условиями бронирования',
+    termsSum: 'Бронируйте уверенно: бесплатный перенос или полный возврат при отмене по погоде/безопасности до старта (уже оказанный трансфер не возвращается).',
+    termsErr: '⚠️ Пожалуйста, ознакомьтесь и отметьте согласие с Условиями бронирования.',
+    tmTitle: 'Условия бронирования · Arthur Travel',
+    tmSub: 'Пожалуйста, ознакомьтесь перед подтверждением заказа',
+    tmAgreeBtn: '✓ Ознакомлен(а) и согласен(на)',
+    tmSections: [
+      { h: 'Бронируйте уверенно (Гарантия по погоде и безопасности)', items: [
+        'Если активность не может состояться до начала из-за погоды, безопасности или операционных причин, мы предложим другую доступную дату или время.',
+        'Если перенос невозможен или неудобен для вас, оформляется полный возврат оплаты.',
+        'Уже оказанные транспортные услуги возврату не подлежат.',
+        'Оплачивая или участвуя в туре через Arthur Travel, вы подтверждаете согласие с данными условиями.'
+      ]},
+      { h: '1. Бронирование, оплата и подтверждение', items: [
+        '1.1 Бронируйте заранее: полёты на парамоторе и воздушном шаре зависят от ветра, погоды и видимости. Рекомендуем бронировать в первые дни пребывания, чтобы при необходимости легко перенести дату.',
+        '1.2 Порядок оплаты: наличными или картой в офисе Arthur Travel за 1 день до тура (при оплате картой взимается комиссия банка) либо заранее онлайн через Loca Pay.',
+        '1.3 Безопасность и вес: для воздушного шара и парамотора необходимо указывать точный вес каждого пассажира (кг).'
+      ]}
+    ]
   },
   zh: {
     brandSub: '万荣当地直营体验 · Arthur Travel',
@@ -1444,7 +1593,27 @@ const UI = {
     lblTrainNo: '火车车次',
     trainNoPh: '例如：C82 / K12',
     lblTrainTime: '火车到达日期与时间',
-    trainTimePh: '例如：12月17日 10:30'
+    trainTimePh: '例如：12月17日 10:30',
+    termsPre: '我已阅读并同意',
+    termsLink: '《Arthur Travel 预订条款与细则》',
+    termsSum: '安心预订保障：开团前因天气或安全原因取消可免费改期或全额退款（已实际提供的接送交通费不退）。',
+    termsErr: '⚠️ 请先阅读并勾选同意《预订条款与细则》，再生成预约单。',
+    tmTitle: '预订条款与细则 · Arthur Travel',
+    tmSub: '完成预订前请仔细阅读以下条款',
+    tmAgreeBtn: '✓ 我已阅读并同意上述条款',
+    tmSections: [
+      { h: '安心预订保障（天气与安全政策）', items: [
+        '如活动开始前因恶劣天气、安全顾虑或运营原因无法进行，我们将优先为您协调改期至其他可用日期或场次。',
+        '若无法改期或改期时间不合适，您将获得全额退款。',
+        '已经实际提供过的接送交通服务不予退款。',
+        '完成付款或参加通过 Arthur Travel 预订的活动，即表示您已阅读、理解并同意本条款。'
+      ]},
+      { h: '1. 预订、付款与确认说明', items: [
+        '1.1 建议在行程早期尽早预订：动力伞与热气球受风力、天气、能见度及安全条件影响较大，强烈建议您在抵达万荣早期尽早预订，以便遇天气变化时灵活改期。',
+        '1.2 提前付款规则：现金或刷卡须于活动前 1 天在 Arthur Travel 门店支付（刷卡将收取银行手续费），或通过 Loca Pay 提前线上支付。',
+        '1.3 飞行安全与体重申报：热气球与动力伞须如实提供每位乘客体重（kg），用于安全配载及飞行员分配。'
+      ]}
+    ]
   }
 };
 
@@ -1717,6 +1886,10 @@ function setLang(code) {
   document.getElementById('in-train-no').placeholder = u.trainNoPh;
   document.getElementById('lbl-train-time').textContent = u.lblTrainTime;
   document.getElementById('in-train-time').placeholder = u.trainTimePh;
+  document.getElementById('lbl-terms-pre').textContent = u.termsPre;
+  document.getElementById('btn-open-terms').textContent = u.termsLink;
+  document.getElementById('lbl-terms-sum').textContent = u.termsSum;
+  document.getElementById('lbl-terms-err').textContent = u.termsErr;
   renderArrivalOptions();
   renderTours();
   renderCalendar();
@@ -1795,7 +1968,41 @@ function renderPaymentOptions() {
   sel.selectedIndex = prev < UI[curLang].payOpts.length ? prev : 0;
 }
 
+function clearTermsWarn() {
+  document.getElementById('terms-consent').classList.remove('warn');
+}
+
+function openTermsModal() {
+  const u = UI[curLang];
+  document.getElementById('tm-title').textContent = u.tmTitle;
+  document.getElementById('tm-sub').textContent = u.tmSub;
+  const bodyHtml = u.tmSections.map(sec => `
+    <div class="modal-sec">
+      <h4>${esc(sec.h)}</h4>
+      <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
+    </div>
+  `).join('') + `<button class="modal-book-btn" type="button" onclick="acceptTermsFromModal()">${esc(u.tmAgreeBtn)}</button>`;
+  document.getElementById('tm-body').innerHTML = bodyHtml;
+  document.getElementById('terms-modal').classList.add('open');
+}
+
+function closeTermsModal() {
+  document.getElementById('terms-modal').classList.remove('open');
+}
+
+function acceptTermsFromModal() {
+  document.getElementById('chk-terms').checked = true;
+  clearTermsWarn();
+  closeTermsModal();
+}
+
 function generateReceipt() {
+  if (!document.getElementById('chk-terms').checked) {
+    const box = document.getElementById('terms-consent');
+    box.classList.add('warn');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
   const t = SITE_CONFIG.tours[curTourIdx];
   const cm = CAL_MONTHS[curMonthIdx];
   const pr = calcTourPricing(t, curPax);
@@ -1845,6 +2052,7 @@ function generateReceipt() {
     <div><strong>Pickup Point:</strong> ${esc(hotel)} · <a href="${esc(pickupMapUrl)}" target="_blank" rel="noopener" style="color:#2E6F40;font-weight:800;">📍 Open Map ↗</a></div>
     ${arrLocal ? `<div><strong>Arrival:</strong> ${esc(arrLocal)}${trainNote ? ' (' + esc(trainNote) + ')' : ''}</div>` : ''}
     ${depInfo ? `<div><strong>Departure:</strong> ${esc(depInfo)}</div>` : ''}
+    <div style="color:#166534;font-weight:700;">✓ Terms &amp; Conditions: Accepted</div>
   `;
 
   lastBookingText = [
@@ -1860,7 +2068,8 @@ function generateReceipt() {
     `- Pickup Map: ${pickupMapUrl}`,
     arrEn ? `- Arrival: ${arrEn}${trainNote ? ' (' + trainNote + ')' : ''}` : null,
     depInfo ? `- Departure: ${depInfo}` : null,
-    `- Contact: ${phone}`
+    `- Contact: ${phone}`,
+    `- Terms & Conditions: Accepted`
   ].filter(Boolean).join('\n');
 
   document.getElementById('rc-wa-link').href = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(lastBookingText)}`;
@@ -1907,7 +2116,7 @@ function bookFromModal() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeDetails();
+  if (e.key === 'Escape') { closeDetails(); closeTermsModal(); }
 });
 
 renderLangMenu();
