@@ -214,40 +214,81 @@
     background: var(--cream); border: 2px solid var(--gold); border-radius: 18px;
     box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35); position: relative;
   }
-  .modal-hero { position: relative; height: 225px; background: #191B14; flex-shrink: 0; transition: height 0.2s ease; }
-  .modal-hero.is-video { height: 310px; background: #10120D; }
+  .modal-hero { position: relative; height: 210px; background: #191B14; flex-shrink: 0; }
   .modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .modal-hero video { width: 100%; height: 100%; object-fit: contain; display: block; background: #10120D; }
-  .mg-counter {
-    position: absolute; top: 10px; left: 12px; z-index: 5;
-    background: rgba(24, 27, 19, 0.78); color: #F7F4EB; border: 1px solid rgba(203, 181, 130, 0.55);
-    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.3px;
+  .md-gallery-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px;
   }
-  .mg-arrow {
-    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 1.5px solid rgba(203, 181, 130, 0.8); background: rgba(24, 27, 19, 0.75); color: #fff;
-    font-size: 18px; line-height: 1; font-weight: 800; cursor: pointer;
+  .md-gallery-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 520px) {
+    .md-gallery-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .md-photo-tile {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+    cursor: pointer; border: 1.5px solid var(--border); background: #191B14;
+    padding: 0; display: block; width: 100%;
+  }
+  .md-photo-tile img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.35s ease;
+  }
+  .md-photo-tile:hover img { transform: scale(1.06); }
+  .md-photo-cap {
+    position: absolute; inset: auto 0 0 0; padding: 20px 8px 8px;
+    background: linear-gradient(to top, rgba(20, 22, 15, 0.82), rgba(20, 22, 15, 0));
+    color: #fff; font-size: 12px; font-weight: 700; text-align: center;
+    letter-spacing: 0.2px; pointer-events: none;
+  }
+  .md-photo-zoom {
+    position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(20, 22, 15, 0.65); color: #F7F4EB; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(203, 181, 130, 0.6); pointer-events: none;
+  }
+  .md-video-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+  }
+  @media (max-width: 540px) {
+    .md-video-grid { grid-template-columns: 1fr; }
+  }
+  .md-vid-card {
+    border-radius: 11px; overflow: hidden; border: 1.5px solid var(--border); background: #10120D;
+  }
+  .md-vid-card video {
+    width: 100%; height: 260px; object-fit: contain; display: block; background: #10120D;
+  }
+  .md-vid-lbl {
+    padding: 7px 10px; background: var(--olive); color: #F7F4EB;
+    font-size: 12px; font-weight: 700; text-align: center;
+  }
+  .lb-backdrop {
+    position: fixed; inset: 0; z-index: 120; background: rgba(14, 16, 11, 0.94);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+    flex-direction: column; gap: 10px;
+  }
+  .lb-backdrop.open { display: flex; }
+  .lb-stage {
+    position: relative; max-width: min(92vw, 960px); max-height: 80vh;
     display: flex; align-items: center; justify-content: center;
   }
-  .mg-arrow:hover { background: rgba(51, 54, 35, 0.95); }
-  .mg-prev { left: 10px; }
-  .mg-next { right: 10px; }
-  .modal-thumbs {
-    display: flex; align-items: center; gap: 7px; padding: 8px 14px;
-    background: #F4EFE4; border-bottom: 1px solid var(--border);
-    overflow-x: auto; flex-shrink: 0; -webkit-overflow-scrolling: touch;
+  .lb-stage img {
+    max-width: 100%; max-height: 78vh; border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6); display: block; object-fit: contain;
   }
-  .modal-thumbs.hidden { display: none; }
-  .mg-tab {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px;
-    border-radius: 999px; border: 1.5px solid var(--border); background: #fff;
-    color: var(--olive); font-size: 11.5px; font-weight: 700; cursor: pointer;
-    white-space: nowrap; flex-shrink: 0; transition: all 0.15s;
+  .lb-cap { color: #F7F4EB; font-size: 14px; font-weight: 700; text-align: center; }
+  .lb-close {
+    position: fixed; top: 16px; right: 18px; width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid var(--gold); background: rgba(34, 37, 26, 0.9); color: #fff;
+    font-size: 18px; font-weight: 900; cursor: pointer; z-index: 125;
   }
-  .mg-tab img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; }
-  .mg-tab.active { border-color: var(--gold); background: var(--olive); color: #F7F4EB; box-shadow: 0 2px 8px rgba(51,54,35,0.18); }
-  .mg-tab.vid-tab { padding: 5px 11px; }
+  .lb-nav {
+    position: fixed; top: 50%; transform: translateY(-50%); width: 42px; height: 42px;
+    border-radius: 50%; border: 1.5px solid rgba(203, 181, 130, 0.85);
+    background: rgba(34, 37, 26, 0.85); color: #fff; font-size: 22px; font-weight: 800;
+    cursor: pointer; z-index: 125; display: flex; align-items: center; justify-content: center;
+  }
+  .lb-prev { left: 14px; }
+  .lb-next { right: 14px; }
   .modal-close {
     position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
     border: 1.5px solid var(--gold); background: rgba(34, 37, 26, 0.85); color: #fff;
@@ -785,19 +826,18 @@
 <div class="modal-backdrop" id="tour-modal" onclick="if(event.target===this) closeDetails()">
   <div class="modal-card" role="dialog" aria-modal="true">
     <div class="modal-hero" id="md-hero">
-      <div id="md-media-stage" style="width:100%;height:100%;">
-        <img id="md-img" src="" alt="">
-      </div>
-      <span class="mg-counter" id="md-counter" style="display:none;">1 / 2</span>
-      <button class="mg-arrow mg-prev" id="md-prev" type="button" onclick="stepModalMedia(-1)" aria-label="Previous" style="display:none;">‹</button>
-      <button class="mg-arrow mg-next" id="md-next" type="button" onclick="stepModalMedia(1)" aria-label="Next" style="display:none;">›</button>
+      <img id="md-img" src="" alt="">
       <button class="modal-close" type="button" onclick="closeDetails()" aria-label="Close">✕</button>
     </div>
-    <div class="modal-thumbs hidden" id="md-thumbs"></div>
     <div class="modal-body">
       <span class="modal-pill" id="md-badge"></span>
       <h3 class="serif" id="md-title"></h3>
       <p class="modal-intro" id="md-intro"></p>
+      <div class="modal-sec" id="md-gallery-sec" style="display:none;">
+        <h4 id="md-h-gallery">Photo &amp; Video Gallery</h4>
+        <div class="md-gallery-grid" id="md-photo-grid"></div>
+        <div class="md-video-grid" id="md-video-grid"></div>
+      </div>
       <div class="modal-sec">
         <h4 id="md-h-hi">Highlights &amp; Experience</h4>
         <ul id="md-ul-hi"></ul>
@@ -813,6 +853,14 @@
       <button class="modal-book-btn" type="button" id="md-book-btn" onclick="bookFromModal()">Select This Tour &amp; Calculate →</button>
     </div>
   </div>
+</div>
+
+<div class="lb-backdrop" id="img-lightbox" onclick="if(event.target===this) closeLightbox()">
+  <button class="lb-close" type="button" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lb-prev" type="button" onclick="stepLightbox(-1)" aria-label="Previous">‹</button>
+  <button class="lb-nav lb-next" id="lb-next" type="button" onclick="stepLightbox(1)" aria-label="Next">›</button>
+  <div class="lb-stage"><img id="lb-img" src="" alt=""></div>
+  <div class="lb-cap" id="lb-cap"></div>
 </div>
 
 <div class="modal-backdrop" id="terms-modal" onclick="if(event.target===this) closeTermsModal()">
@@ -841,30 +889,38 @@ const SITE_CONFIG = {
       id: 'kayaking',
       img: 'assets/real_kayaking_hd.jpg',
       pos: 'center 62%',
+      media: [
+        {
+          type: 'img',
+          src: 'assets/real_kayaking_hd.jpg',
+          pos: 'center 62%',
+          label: { en: 'Nam Song River Kayaking', fr: 'Kayak sur la rivière Nam Song', de: 'Kajakfahren auf dem Nam Song', hi: 'नाम सोंग नदी कयाकिंग', ru: 'Каякинг по реке Нам Сонг', zh: '南松河 10 公里皮划艇' }
+        }
+      ],
       tiers: [{ min: 4, price: 20 }, { min: 2, price: 30 }, { min: 1, price: 55 }],
       badge: {
-        en: 'River Adventure · Full Gear',
-        fr: 'Aventure Rivière · Équipé',
-        de: 'Flussabenteuer · Komplett',
-        hi: 'नदी एडवेंचर · पूरा गियर',
-        ru: 'Речной тур · Снаряжение',
-        zh: '南松河水上探险'
+        en: '10 KM · ~2 Hrs Kayaking',
+        fr: '10 KM · ~2h de Kayak',
+        de: '10 KM · ~2 Std. Kajak',
+        hi: '10 KM · ~2 घंटे कयाकिंग',
+        ru: '10 КМ · ~2 часа сплава',
+        zh: '10 公里 · 划行约 2 小时'
       },
       name: {
-        en: 'Nam Song River Kayaking',
-        fr: 'Kayak sur la rivière Nam Song',
-        de: 'Kajakfahren auf dem Nam Song',
-        hi: 'नाम सोंग नदी कयाकिंग',
-        ru: 'Каякинг по реке Нам Сонг',
-        zh: '南松河观景皮划艇'
+        en: '10 KM Kayaking Adventure',
+        fr: 'Aventure Kayak 10 KM',
+        de: '10 KM Kajak-Abenteuer',
+        hi: '10 KM कयाकिंग एडवेंचर',
+        ru: 'Каякинг-приключение 10 КМ',
+        zh: '南松河 10 公里皮划艇探险'
       },
       desc: {
-        en: 'Guided kayak trip along scenic Nam Song River surrounded by Vang Vieng karst peaks. Price drops automatically for groups!',
-        fr: 'Descente guidée en kayak sur la rivière Nam Song au cœur des pics karstiques de Vang Vieng. Tarif dégressif automatique en groupe !',
-        de: 'Geführte Kajaktour auf dem malerischen Nam Song Fluss zwischen den Karstbergen von Vang Vieng. Automatischer Gruppenrabatt!',
-        hi: 'वांग विएंग की सुंदर पहाड़ियों के बीच नाम सोंग नदी पर गाइडेड कयाक यात्रा। बड़े ग्रुप के लिए कम कीमत!',
-        ru: 'Сплав на каяках с гидом по живописной реке Нам Сонг среди карстовых скал Ванг Вьенга. Автоматическая скидка для групп!',
-        zh: '泛舟翡翠南松河畔，穿梭万荣喀斯特绝美峰林（人数越多单价越划算，含救生衣与向导）。'
+        en: 'Explore nature along the scenic Nam Song River (~2 hrs kayaking). Departures every hour from 9:00 AM, full gear & hotel pickup included!',
+        fr: 'Explorez la rivière Nam Song en kayak (~2h de descente). Départs toutes les heures dès 9h00, équipement complet et transfert inclus !',
+        de: 'Entdecken Sie den Nam Song Fluss bei einer ~2-stündigen Kajaktour. Abfahrt stündlich ab 9:00 Uhr, Ausrüstung & Hotelabholung inklusive!',
+        hi: 'नाम सोंग नदी पर लगभग 2 घंटे की प्राकृतिक कयाकिंग यात्रा। सुबह 9:00 से हर घंटे प्रस्थान, पूरा गियर और होटल पिकअप शामिल!',
+        ru: 'Сплав по живописной реке Нам Сонг (~2 часа). Выезды каждый час с 9:00 утра, всё снаряжение и трансфер из отеля включены!',
+        zh: '泛舟翡翠南松河 10 公里（划行约 2 小时），上午 9:00 起每小时发团，含酒店接送、全套装备及防水袋！'
       },
       tierLabels: {
         en: ['1 Pax: $55', '2–3 Pax: $30/pp', '4+ Pax: $20/pp'],
@@ -883,53 +939,156 @@ const SITE_CONFIG = {
         zh: '低至 $20 / 位起'
       },
       amSub: {
-        en: '09:00 AM River Departure',
-        fr: '09h00 Départ rivière',
-        de: '09:00 Uhr Abfahrt',
-        hi: 'सुबह 09:00 प्रस्थान',
-        ru: '09:00 Утренний сплав',
-        zh: '上午 09:00 出发'
+        en: 'Hourly from 09:00 AM',
+        fr: 'Toutes les heures dès 09h00',
+        de: 'Stündlich ab 09:00 Uhr',
+        hi: 'सुबह 09:00 से हर घंटे',
+        ru: 'Каждый час с 09:00',
+        zh: '09:00 起每小时发团'
       },
       pmSub: {
-        en: '13:30 PM Afternoon Trip',
-        fr: '13h30 Sortie après-midi',
-        de: '13:30 Uhr Nachmittagstour',
-        hi: 'दोपहर 13:30 यात्रा',
-        ru: '13:30 Дневной сплав',
-        zh: '下午 13:30 出发'
+        en: 'Afternoon Hourly Departures',
+        fr: 'Départs toutes les heures (après-midi)',
+        de: 'Stündliche Abfahrten am Nachmittag',
+        hi: 'दोपहर में हर घंटे प्रस्थान',
+        ru: 'Дневные выезды каждый час',
+        zh: '下午每小时均可发团'
       },
       details: {
         duration: {
-          en: 'Approx. 2.5 – 3 Hours',
-          fr: 'Environ 2h30 – 3h',
-          de: 'Ca. 2,5 – 3 Stunden',
-          hi: 'लगभग 2.5 – 3 घंटे',
-          ru: 'Около 2,5 – 3 часов',
-          zh: '时长约 2.5 – 3 小时'
+          en: '10 KM · ~2 Hrs Kayaking · Departures Every Hour from 9:00 AM',
+          fr: '10 KM · ~2h de Kayak · Départs toutes les heures dès 9h00',
+          de: '10 KM · ~2 Std. Kajak · Abfahrt stündlich ab 9:00 Uhr',
+          hi: '10 KM · ~2 घंटे कयाकिंग · सुबह 9:00 से हर घंटे प्रस्थान',
+          ru: '10 КМ · ~2 часа сплава · Выезды каждый час с 9:00',
+          zh: '10 公里 · 划行约 2 小时 · 上午 9:00 起每小时发团'
+        },
+        intro: {
+          en: 'Explore Nature – Enjoy the Journey! Discover the beauty of the Nam Song River with Arthur Travel in Vang Vieng, Laos. Departures run every hour starting at 9:00 AM, with approximately 2 hours of scenic downstream kayaking finishing right in Vang Vieng town.',
+          fr: 'Explorez la nature et profitez du voyage ! Découvrez la beauté de la rivière Nam Song avec Arthur Travel à Vang Vieng. Départs toutes les heures dès 9h00 pour environ 2 heures de descente panoramique jusqu’au centre de Vang Vieng.',
+          de: 'Natur erleben – die Fahrt genießen! Entdecken Sie die Schönheit des Nam Song Flusses mit Arthur Travel in Vang Vieng. Stündliche Abfahrten ab 9:00 Uhr mit rund 2 Stunden Paddelzeit bis direkt in die Stadt Vang Vieng.',
+          hi: 'प्रकृति को जानें – यात्रा का आनंद लें! Arthur Travel के साथ वांग विएंग में नाम सोंग नदी की सुंदरता देखें। सुबह 9:00 बजे से हर घंटे प्रस्थान और लगभग 2 घंटे की शानदार कयाकिंग सीधे वांग विएंग शहर तक।',
+          ru: 'Откройте природу и насладитесь путешествием! Исследуйте красоту реки Нам Сонг вместе с Arthur Travel в Ванг Вьенге. Выезды каждый час с 9:00 утра — около 2 часов живописного сплава прямо до города Ванг Вьенг.',
+          zh: '探索自然，享受旅程！与 Arthur Travel 一同领略老挝万荣南松河之美。每日上午 9:00 起每小时发团，约 2 小时顺流美景划行，直接抵达万荣镇中心结束。'
+        },
+        secTitles: {
+          h1: { en: 'Tour Program (4 Steps)', fr: 'Programme de l’Excursion (4 Étapes)', de: 'Tourprogramm (4 Schritte)', hi: 'टूर कार्यक्रम (4 चरण)', ru: 'Программа Тура (4 Этапа)', zh: '行程安排（Tour Program · 4 步）' },
+          h2: { en: "What's Included", fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What’s Included）' },
+          h3: { en: 'Good to Know & Group Rates', fr: 'Bon à savoir & Tarifs de groupe', de: 'Gut zu wissen & Gruppenpreise', hi: 'जानने योग्य बातें और ग्रुप कीमतें', ru: 'Полезно знать и тарифы', zh: '行前须知与阶梯价格' }
         },
         hi: {
-          en: ['Paddle along the scenic Nam Song River past dramatic karst cliffs', 'Stop at riverside viewpoints & bamboo rest areas along the route', 'Automatic group discount: 1 Pax $55 · 2–3 Pax $30/pp · 4+ Pax $20/pp'],
-          fr: ['Pagayez sur la rivière Nam Song face aux falaises karstiques spectaculaires', 'Arrêts aux points de vue et paillotes en bambou au bord de l’eau', 'Tarif dégressif automatique : 1 pers. 55$ · 2–3 pers. 30$ · 4+ pers. 20$'],
-          de: ['Paddeln Sie den malerischen Nam Song entlang imposanter Kalksteinfelsen', 'Stopps an Aussichtspunkten und Bambus-Rastplätzen am Flussufer', 'Automatischer Gruppenrabatt: 1 Pers. 55$ · 2–3 Pers. 30$ · 4+ Pers. 20$'],
-          hi: ['खूबसूरत कार्स्ट पहाड़ियों के बीच नाम सोंग नदी में कयाकिंग का आनंद लें', 'नदी किनारे व्यूपॉइंट और बांस के विश्राम स्थलों पर रुकें', 'ग्रुप छूट: 1 व्यक्ति $55 · 2–3 व्यक्ति $30/व्यक्ति · 4+ $20/व्यक्ति'],
-          ru: ['Сплав по живописной реке Нам Сонг мимо величественных карстовых скал', 'Остановки у смотровых площадок и бамбуковых беседок на берегу', 'Автоматическая скидка для групп: 1 чел. $55 · 2–3 чел. $30 · 4+ чел. $20'],
-          zh: ['乘皮划艇畅游风景如画的南松河，近距离欣赏万荣喀斯特峰林', '沿途经过河畔竹亭观景点，轻松拍照打卡', '人多更划算阶梯价：1人 $55 · 2–3人 $30/位 · 4人+ $20/位']
+          en: [
+            '1. Hotel Pickup: Direct pickup from your hotel or accommodation, followed by a ~45-minute vehicle transfer to the kayaking starting point.',
+            '2. Safety Briefing & Instructions: Professional guides explain the route, teach basic kayaking techniques, hand out complete gear (kayak, paddle, life jacket) & cover safety instructions.',
+            '3. 10 KM Kayaking Adventure: Paddle along the scenic Nam Song River enjoying stunning karst mountain views, fresh air, riverside landscapes, traditional village life, and locals fishing & catching crabs.',
+            '4. Arrival in Vang Vieng Town: Continue paddling downstream for approximately 2 hours, finishing directly in Vang Vieng town.'
+          ],
+          fr: [
+            '1. Prise en charge à l’hôtel : Transfert direct depuis votre hébergement (~45 minutes de trajet jusqu’au point de départ).',
+            '2. Briefing sécurité & initiation : Nos guides expliquent l’itinéraire, les techniques de base et fournissent l’équipement complet (kayak, pagaie, gilet de sauvetage).',
+            '3. Aventure Kayak 10 KM : Pagayez sur la Nam Song entre montagnes karstiques, paysages paisibles, vie traditionnelle des villages et pêcheurs locaux attrapant poissons et crabes.',
+            '4. Arrivée à Vang Vieng : Poursuivez la descente (~2 heures de kayak au total) jusqu’à votre arrivée directement dans la ville de Vang Vieng.'
+          ],
+          de: [
+            '1. Hotelabholung: Direkte Abholung von Ihrer Unterkunft und ca. 45-minütiger Transfer zum Kajak-Startpunkt.',
+            '2. Sicherheitsbriefing & Einweisung: Unsere Guides erklären Route und Grundtechniken, geben die komplette Ausrüstung aus (Kajak, Paddel, Schwimmweste) und geben wichtige Sicherheitshinweise.',
+            '3. 10 KM Kajak-Abenteuer: Paddeln Sie den Nam Song entlang mit herrlichem Bergblick, frischer Luft, ruhiger Flusslandschaft, traditionellem Dorfleben sowie einheimischen Fischern und Krabbenfängern.',
+            '4. Ankunft in Vang Vieng: Nach ca. 2 Stunden flussabwärts endet die Tour direkt in der Stadt Vang Vieng.'
+          ],
+          hi: [
+            '1. होटल पिकअप: आपके होटल से सीधी पिकअप और लगभग 45 मिनट की गाड़ी यात्रा से कयाकिंग स्टार्टिंग पॉइंट तक ट्रांसफर।',
+            '2. सुरक्षा ब्रीफिंग और प्रशिक्षण: हमारे पेशेवर गाइड रूट समझाते हैं, बेसिक कयाकिंग सिखाते हैं और पूरा सामान (कयाक, पैडल, लाइफ जैकेट) देते हैं।',
+            '3. 10 KM कयाकिंग एडवेंचर: नाम सोंग नदी पर सुंदर पहाड़ों, ताज़ी हवा, ग्रामीण जीवन और नदी किनारे मछली व केकड़े पकड़ते स्थानीय लोगों को देखते हुए आनंद लें।',
+            '4. वांग विएंग शहर में समाप्ति: लगभग 2 घंटे धारा के साथ कयाकिंग के बाद सीधे वांग विएंग शहर में टूर समाप्त होता है।'
+          ],
+          ru: [
+            '1. Трансфер из отеля: Забираем прямо из вашего отеля и везём на автомобиле около 45 минут до точки старта.',
+            '2. Инструктаж и обучение: Опытные гиды объяснят маршрут, покажут базовую технику гребли, выдадут полный комплект снаряжения (каяк, весло, спасжилет) и проведут инструктаж по безопасности.',
+            '3. 10 КМ сплава по Нам Сонг: Насладитесь горными пейзажами, свежим воздухом, традиционной жизнью деревень и местными жителями, ловящими рыбу и крабов вдоль реки.',
+            '4. Прибытие в Ванг Вьенг: Сплав длится около 2 часов и завершается прямо в центре города Ванг Вьенг.'
+          ],
+          zh: [
+            '1. 酒店接送：专车直接到您的酒店或民宿接人，乘车约 45 分钟抵达皮划艇下水起点。',
+            '2. 安全讲解与划船教学：专业向导讲解路线与基础划桨技巧，配齐皮划艇、船桨与救生衣，并进行出发前安全指导。',
+            '3. 开启 10 公里南松河探险：沿绝美南松河顺流欣赏喀斯特群山与田园风光，呼吸清新空气，近距离感受当地村落生活与河岸捕鱼捉蟹场景。',
+            '4. 抵达万荣镇结束：顺流划行约 2 小时后直接抵达万荣镇中心，轻松结束旅程。'
+          ]
         },
         inc: {
-          en: ['Experienced local English-speaking guide', 'Life vest, helmet, paddle & waterproof dry bag', 'Hotel pickup & return transfer in Vang Vieng town'],
-          fr: ['Guide local anglophone expérimenté', 'Gilet de sauvetage, casque, pagaie et sac étanche', 'Transfert aller-retour depuis votre hôtel à Vang Vieng'],
-          de: ['Erfahrener englischsprachiger lokaler Guide', 'Schwimmweste, Helm, Paddel und wasserdichter Drybag', 'Abholung und Rücktransfer zum Hotel in Vang Vieng'],
-          hi: ['अनुभवी स्थानीय इंग्लिश-स्पीकिंग गाइड', 'लाइफ जैकेट, हेलमेट, पैडल और वाटरप्रूफ ड्राई बैग', 'वांग विएंग शहर के होटल से मुफ्त पिकअप और ड्रॉप'],
-          ru: ['Опытный местный англоговорящий гид', 'Спасжилет, шлем, весло и водонепроницаемый гермомешок', 'Бесплатный трансфер от/до отеля в Ванг Вьенге'],
-          zh: ['经验丰富的本地英语向导全程陪同', '救生衣、头盔、船桨及防水收纳袋', '万荣市区酒店往返免费接送']
+          en: [
+            'Hotel pickup & vehicle transportation to the starting point (~45 mins)',
+            'Kayak, paddle & life jacket',
+            'Waterproof dry bag',
+            'Experienced local guide',
+            'Safety briefing & kayaking instructions'
+          ],
+          fr: [
+            'Prise en charge à l’hôtel et transport jusqu’au point de départ (~45 min)',
+            'Kayak, pagaie et gilet de sauvetage',
+            'Sac étanche (Waterproof bag)',
+            'Guide local expérimenté',
+            'Briefing de sécurité et instructions de kayak'
+          ],
+          de: [
+            'Hotelabholung & Transfer zum Startpunkt (ca. 45 Min.)',
+            'Kajak, Paddel & Schwimmweste',
+            'Wasserdichter Drybag (Waterproof bag)',
+            'Erfahrener lokaler Guide',
+            'Sicherheitsbriefing & Kajak-Einweisung'
+          ],
+          hi: [
+            'होटल पिकअप और स्टार्टिंग पॉइंट तक परिवहन (~45 मिनट)',
+            'कयाक, पैडल और लाइफ जैकेट',
+            'वाटरप्रूफ बैग (Waterproof bag)',
+            'अनुभवी स्थानीय गाइड',
+            'सुरक्षा ब्रीफिंग और कयाकिंग निर्देश'
+          ],
+          ru: [
+            'Трансфер из отеля и доставка к точке старта (~45 мин)',
+            'Каяк, весло и спасательный жилет',
+            'Водонепроницаемый мешок (Waterproof bag)',
+            'Опытный местный гид',
+            'Инструктаж по безопасности и обучение гребле'
+          ],
+          zh: [
+            '酒店上门接送及前往起点的专车交通（约 45 分钟）',
+            '皮划艇、船桨与救生衣',
+            '防水袋（Waterproof bag）',
+            '经验丰富的本地专业向导',
+            '出发前安全讲解与划船技巧教学'
+          ]
         },
         note: {
-          en: ['Bring swimwear or quick-dry clothes and sandals/water shoes', 'Full operator schedule & extra details can be customized anytime'],
-          fr: ['Prévoyez maillot de bain ou vêtements à séchage rapide et sandales', 'Le programme détaillé peut être adapté selon les conditions de la rivière'],
-          de: ['Bitte Badekleidung oder schnell trocknende Kleidung und Wasserschuhe mitbringen', 'Genaue Stopps können je nach Flussbedingungen flexibel angepasst werden'],
-          hi: ['स्विमवियर या जल्दी सूखने वाले कपड़े और सैंडल साथ लाएं', 'नदी की स्थिति के अनुसार विस्तृत कार्यक्रम समायोजित किया जा सकता है'],
-          ru: ['Возьмите купальник или быстросохнущую одежду и сандалии', 'Подробная программа может корректироваться по условиям на реке'],
-          zh: ['建议穿着速干衣物或泳装及凉鞋/涉水鞋', '可根据您的详细安排继续补充更多停靠点与细节']
+          en: [
+            'Departures run every hour starting at 9:00 AM — mention your preferred hour when booking',
+            'Automatic group pricing: 1 Pax $55 · 2–3 Pax $30/person · 4+ Pax $20/person',
+            'Bring swimwear or quick-dry clothes, sandals/water shoes, and sunscreen'
+          ],
+          fr: [
+            'Départs toutes les heures dès 9h00 — indiquez l’heure souhaitée lors de la réservation',
+            'Tarif dégressif automatique : 1 pers. 55$ · 2–3 pers. 30$/pers. · 4+ pers. 20$/pers.',
+            'Prévoyez maillot de bain ou vêtements à séchage rapide, sandales et crème solaire'
+          ],
+          de: [
+            'Abfahrten stündlich ab 9:00 Uhr — gewünschte Uhrzeit einfach bei der Buchung angeben',
+            'Automatische Gruppenpreise: 1 Pers. 55$ · 2–3 Pers. 30$/Pers. · 4+ Pers. 20$/Pers.',
+            'Bitte Badekleidung oder schnell trocknende Kleidung, Wasserschuhe und Sonnencreme mitbringen'
+          ],
+          hi: [
+            'सुबह 9:00 बजे से हर घंटे प्रस्थान — बुकिंग में अपना पसंदीदा समय बताएं',
+            'ग्रुप छूट कीमतें: 1 व्यक्ति $55 · 2–3 व्यक्ति $30/व्यक्ति · 4+ $20/व्यक्ति',
+            'स्विमवियर या जल्दी सूखने वाले कपड़े, सैंडल और सनस्क्रीन साथ लाएं'
+          ],
+          ru: [
+            'Выезды каждый час с 9:00 утра — укажите удобный час при бронировании',
+            'Групповой тариф: 1 чел. $55 · 2–3 чел. $30/чел. · 4+ чел. $20/чел.',
+            'Возьмите купальник или быстросохнущую одежду, сандалии и солнцезащитный крем'
+          ],
+          zh: [
+            '每日上午 9:00 起每小时均有发团，预订时可备注心仪出发整点',
+            '人数越多单价越优惠：1人 $55 · 2–3人 $30/位 · 4人及以上 $20/位',
+            '建议穿着速干衣物或泳装、凉鞋/涉水鞋并做好防晒'
+          ]
         }
       }
     },
@@ -2625,65 +2784,101 @@ function openEmailSummary() {
   window.location.href = `mailto:${SITE_CONFIG.notifyEmail}?subject=${subj}&body=${encodeURIComponent(lastBookingText)}`;
 }
 
-let modalMediaList = [];
-let modalMediaIdx = 0;
+const GALLERY_TITLES = {
+  photos: { en: '📷 Photo Gallery (Tap to Expand)', fr: '📷 Galerie Photos (Cliquer pour agrandir)', de: '📷 Fotogalerie (Zum Vergrößern tippen)', hi: '📷 फोटो गैलरी (बड़ा देखने के लिए टैप करें)', ru: '📷 Фотогалерея (Нажмите для увеличения)', zh: '📷 实拍照片墙（点击可全屏放大）' },
+  both: { en: '📷 Photos & Flight Videos', fr: '📷 Photos et Vidéos de Vol', de: '📷 Fotos & Flugvideos', hi: '📷 फोटो और उड़ान वीडियो', ru: '📷 Фото и Видео Полётов', zh: '📷 实拍照片与飞行视频墙' }
+};
 
-function stopModalVideo() {
-  const vid = document.querySelector('#md-media-stage video');
-  if (vid) { try { vid.pause(); } catch (e) {} }
+let lbPhotos = [];
+let lbIdx = 0;
+
+function stopModalVideos() {
+  document.querySelectorAll('#md-video-grid video').forEach(v => {
+    try { v.pause(); } catch (e) {}
+  });
 }
 
-function renderModalMedia(mIdx) {
-  stopModalVideo();
-  if (!modalMediaList.length) return;
-  modalMediaIdx = (mIdx + modalMediaList.length) % modalMediaList.length;
-  const item = modalMediaList[modalMediaIdx];
-  const hero = document.getElementById('md-hero');
-  const stage = document.getElementById('md-media-stage');
-  if (item.type === 'video') {
-    hero.classList.add('is-video');
-    stage.innerHTML = `<video controls playsinline preload="metadata" poster="${esc(item.poster || '')}"><source src="${esc(item.src)}" type="video/mp4"></video>`;
-  } else {
-    hero.classList.remove('is-video');
-    stage.innerHTML = `<img id="md-img" src="${esc(item.src)}" alt="" style="object-position:${esc(item.pos || 'center center')}">`;
-  }
-  const hasMulti = modalMediaList.length > 1;
-  document.getElementById('md-counter').style.display = hasMulti ? 'inline-block' : 'none';
-  document.getElementById('md-prev').style.display = hasMulti ? 'flex' : 'none';
-  document.getElementById('md-next').style.display = hasMulti ? 'flex' : 'none';
-  if (hasMulti) {
-    document.getElementById('md-counter').textContent = `${modalMediaIdx + 1} / ${modalMediaList.length}`;
-  }
-  const thumbs = document.getElementById('md-thumbs');
-  if (hasMulti) {
-    thumbs.classList.remove('hidden');
-    thumbs.innerHTML = modalMediaList.map((m, i) => {
-      const lbl = (m.label && (m.label[curLang] || m.label.en)) || `${i + 1}`;
-      const act = i === modalMediaIdx ? ' active' : '';
-      if (m.type === 'video') {
-        return `<button type="button" class="mg-tab vid-tab${act}" onclick="renderModalMedia(${i})">${esc(lbl)}</button>`;
-      }
-      return `<button type="button" class="mg-tab${act}" onclick="renderModalMedia(${i})"><img src="${esc(m.src)}" alt=""><span>${esc(lbl)}</span></button>`;
-    }).join('');
-  } else {
-    thumbs.classList.add('hidden');
-    thumbs.innerHTML = '';
-  }
+function openLightbox(idx) {
+  if (!lbPhotos.length) return;
+  lbIdx = (idx + lbPhotos.length) % lbPhotos.length;
+  const item = lbPhotos[lbIdx];
+  document.getElementById('lb-img').src = item.src;
+  const cap = (item.label && (item.label[curLang] || item.label.en)) || '';
+  document.getElementById('lb-cap').textContent = lbPhotos.length > 1 ? `${cap} (${lbIdx + 1} / ${lbPhotos.length})` : cap;
+  const showNav = lbPhotos.length > 1 ? 'flex' : 'none';
+  document.getElementById('lb-prev').style.display = showNav;
+  document.getElementById('lb-next').style.display = showNav;
+  document.getElementById('img-lightbox').classList.add('open');
 }
 
-function stepModalMedia(delta) {
-  renderModalMedia(modalMediaIdx + delta);
+function stepLightbox(delta) {
+  openLightbox(lbIdx + delta);
+}
+
+function closeLightbox() {
+  document.getElementById('img-lightbox').classList.remove('open');
 }
 
 function openDetails(idx) {
+  stopModalVideos();
   modalTourIdx = idx;
   const t = SITE_CONFIG.tours[idx];
   const u = UI[curLang];
-  modalMediaList = (t.media && t.media.length) ? t.media : [{ type: 'img', src: t.img, pos: t.pos || 'center center' }];
-  renderModalMedia(0);
+  const heroImg = document.getElementById('md-img');
+  heroImg.src = t.img;
+  heroImg.style.objectPosition = t.pos || 'center center';
   document.getElementById('md-badge').textContent = `⏱ ${t.details.duration[curLang]}`;
   document.getElementById('md-title').textContent = t.name[curLang];
   document.getElementById('md-intro').textContent = (t.details.intro && t.details.intro[curLang]) ? t.details.intro[curLang] : t.desc[curLang];
+
+  const allMedia = (t.media && t.media.length) ? t.media : [];
+  const photos = allMedia.filter(m => m.type === 'img');
+  const videos = allMedia.filter(m => m.type === 'video');
+  lbPhotos = photos;
+
+  const galSec = document.getElementById('md-gallery-sec');
+  const pGrid = document.getElementById('md-photo-grid');
+  const vGrid = document.getElementById('md-video-grid');
+
+  if (photos.length > 1 || videos.length > 0) {
+    galSec.style.display = 'block';
+    document.getElementById('md-h-gallery').textContent = videos.length > 0 ? GALLERY_TITLES.both[curLang] : GALLERY_TITLES.photos[curLang];
+    if (photos.length > 0) {
+      pGrid.style.display = 'grid';
+      pGrid.className = 'md-gallery-grid' + (photos.length >= 3 ? ' cols-3' : '');
+      pGrid.innerHTML = photos.map((p, i) => {
+        const cap = (p.label && (p.label[curLang] || p.label.en)) || '';
+        return `<button type="button" class="md-photo-tile" onclick="openLightbox(${i})">
+          <img src="${esc(p.src)}" alt="${esc(cap)}" style="object-position:${esc(p.pos || 'center center')}">
+          <span class="md-photo-zoom">⤢</span>
+          ${cap ? `<span class="md-photo-cap">${esc(cap)}</span>` : ''}
+        </button>`;
+      }).join('');
+    } else {
+      pGrid.style.display = 'none';
+      pGrid.innerHTML = '';
+    }
+    if (videos.length > 0) {
+      vGrid.style.display = 'grid';
+      vGrid.innerHTML = videos.map(v => {
+        const cap = (v.label && (v.label[curLang] || v.label.en)) || '';
+        return `<div class="md-vid-card">
+          <video controls playsinline preload="metadata" poster="${esc(v.poster || '')}">
+            <source src="${esc(v.src)}" type="video/mp4">
+          </video>
+          ${cap ? `<div class="md-vid-lbl">${esc(cap)}</div>` : ''}
+        </div>`;
+      }).join('');
+    } else {
+      vGrid.style.display = 'none';
+      vGrid.innerHTML = '';
+    }
+  } else {
+    galSec.style.display = 'none';
+    pGrid.innerHTML = '';
+    vGrid.innerHTML = '';
+  }
+
   const st = t.details.secTitles;
   document.getElementById('md-h-hi').textContent = (st && st.h1 && st.h1[curLang]) ? st.h1[curLang] : u.detHighlights;
   document.getElementById('md-h-inc').textContent = (st && st.h2 && st.h2[curLang]) ? st.h2[curLang] : u.detIncluded;
@@ -2692,12 +2887,14 @@ function openDetails(idx) {
   document.getElementById('md-ul-inc').innerHTML = t.details.inc[curLang].map(x => `<li>${esc(x)}</li>`).join('');
   document.getElementById('md-ul-note').innerHTML = t.details.note[curLang].map(x => `<li>${esc(x)}</li>`).join('');
   document.getElementById('md-book-btn').textContent = u.detBook;
+  document.querySelector('#tour-modal .modal-body').scrollTop = 0;
   document.body.classList.add('modal-open');
   document.getElementById('tour-modal').classList.add('open');
 }
 
 function closeDetails() {
-  stopModalVideo();
+  stopModalVideos();
+  closeLightbox();
   document.getElementById('tour-modal').classList.remove('open');
   document.body.classList.remove('modal-open');
 }
@@ -2708,7 +2905,14 @@ function bookFromModal() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDetails(); closeTermsModal(); }
+  if (e.key === 'Escape') {
+    if (document.getElementById('img-lightbox').classList.contains('open')) {
+      closeLightbox();
+    } else {
+      closeDetails();
+      closeTermsModal();
+    }
+  }
 });
 
 renderLangMenu();
