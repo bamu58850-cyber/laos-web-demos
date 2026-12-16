@@ -60,13 +60,35 @@
   .brand-meta span { display: block; font-size: 11px; color: var(--bronze); font-weight: 700; }
 
   .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .lang-pills { display: flex; gap: 5px; flex-wrap: wrap; }
-  .lp {
-    border: 1px solid #D5CFC0; background: #fff; color: var(--olive);
-    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    transition: all .16s;
+  .lang-wrap { position: relative; }
+  .lang-trigger {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1.5px solid #D5CFC0; background: #fff; color: var(--olive);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; transition: all .16s; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(51, 54, 35, 0.06);
   }
-  .lp.active, .lp:hover { background: var(--olive); color: #F5EFE4; border-color: var(--olive); }
+  .lang-trigger:hover, .lang-wrap.open .lang-trigger { border-color: var(--gold); background: var(--cream); }
+  .lang-caret { font-size: 10px; color: var(--bronze); transition: transform .16s; }
+  .lang-wrap.open .lang-caret { transform: rotate(180deg); }
+  .lang-menu {
+    display: none; position: absolute; right: 0; top: calc(100% + 7px); min-width: 172px;
+    background: #fff; border: 1.5px solid var(--gold); border-radius: 12px; padding: 6px;
+    box-shadow: 0 14px 32px rgba(34, 37, 26, 0.18); z-index: 95;
+  }
+  .lang-wrap.open .lang-menu { display: block; }
+  .lang-opt {
+    display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+    border: none; background: transparent; color: var(--ink);
+    padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: background .12s;
+  }
+  .lang-opt:hover { background: var(--cream); }
+  .lang-opt.active { background: var(--sand); color: var(--olive); font-weight: 800; }
+  .flag-svg {
+    width: 20px; height: 14px; border-radius: 2px; flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); display: inline-block; vertical-align: middle;
+  }
   .btn-primary {
     background: var(--olive); color: #F5EFE4; border: 1.5px solid var(--gold);
     padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
@@ -397,12 +419,13 @@
       </div>
     </a>
     <div class="nav-right">
-      <div class="lang-pills">
-        <button class="lp active" onclick="setLang('en',this)">EN</button>
-        <button class="lp" onclick="setLang('zh',this)">中文</button>
-        <button class="lp" onclick="setLang('th',this)">ไทย</button>
-        <button class="lp" onclick="setLang('ko',this)">한국어</button>
-        <button class="lp" onclick="setLang('lo',this)">ລາວ</button>
+      <div class="lang-wrap" id="lang-wrap">
+        <button type="button" class="lang-trigger" id="lang-trigger" onclick="toggleLangMenu()">
+          <span id="cur-flag"></span>
+          <span id="cur-lang-name">English</span>
+          <span class="lang-caret">▾</span>
+        </button>
+        <div class="lang-menu" id="lang-menu"></div>
       </div>
       <a class="btn-primary" id="nav-cta" href="#book-now">Book Now →</a>
     </div>
@@ -609,47 +632,94 @@ const SITE_CONFIG = {
       img: 'assets/real_kayaking_hd.jpg',
       pos: 'center 62%',
       tiers: [{ min: 4, price: 20 }, { min: 2, price: 30 }, { min: 1, price: 55 }],
-      badge: { en: 'River Adventure · Full Gear', zh: '南松河水上探险', th: 'ล่องเรือคายัคแม่น้ำซอง', ko: '남송강 카약킹', lo: 'ພາຍເຮືອຄາຍັກແມ່ນ້ຳຊອງ' },
-      name: { en: 'Nam Song River Kayaking', zh: '南松河观景皮划艇', th: 'พายเรือคายัคแม่น้ำซอง', ko: '남송강 카약 투어', lo: 'ລ່ອງເຮືອຄາຍັກແມ່ນ້ຳຊອງ' },
+      badge: {
+        en: 'River Adventure · Full Gear',
+        fr: 'Aventure Rivière · Équipé',
+        de: 'Flussabenteuer · Komplett',
+        hi: 'नदी एडवेंचर · पूरा गियर',
+        ru: 'Речной тур · Снаряжение',
+        zh: '南松河水上探险'
+      },
+      name: {
+        en: 'Nam Song River Kayaking',
+        fr: 'Kayak sur la rivière Nam Song',
+        de: 'Kajakfahren auf dem Nam Song',
+        hi: 'नाम सोंग नदी कयाकिंग',
+        ru: 'Каякинг по реке Нам Сонг',
+        zh: '南松河观景皮划艇'
+      },
       desc: {
         en: 'Guided kayak trip along scenic Nam Song River surrounded by Vang Vieng karst peaks. Price drops automatically for groups!',
-        zh: '泛舟翡翠南松河畔，穿梭万荣喀斯特绝美峰林（人数越多单价越划算，含救生衣与向导）。',
-        th: 'พายเรือคายัคชมวิวภูเขาหินปูนสองฝั่งแม่น้ำซอง พร้อมไกด์และชูชีพ (ยิ่งมาหลายคนยิ่งถูก)',
-        ko: '카르스트 봉우리를 따라 즐기는 남송강 가이드 카약 투어 (인원이 많을수록 할인 적용).',
-        lo: 'ພາຍເຮືອຄາຍັກຊົມວິວພູຫີນປູນຕາມລຳແມ່ນ້ຳຊອງ (ມາຫຼາຍຄົນລາຄາຍິ່ງຖືກລົງ).'
+        fr: 'Descente guidée en kayak sur la rivière Nam Song au cœur des pics karstiques de Vang Vieng. Tarif dégressif automatique en groupe !',
+        de: 'Geführte Kajaktour auf dem malerischen Nam Song Fluss zwischen den Karstbergen von Vang Vieng. Automatischer Gruppenrabatt!',
+        hi: 'वांग विएंग की सुंदर पहाड़ियों के बीच नाम सोंग नदी पर गाइडेड कयाक यात्रा। बड़े ग्रुप के लिए कम कीमत!',
+        ru: 'Сплав на каяках с гидом по живописной реке Нам Сонг среди карстовых скал Ванг Вьенга. Автоматическая скидка для групп!',
+        zh: '泛舟翡翠南松河畔，穿梭万荣喀斯特绝美峰林（人数越多单价越划算，含救生衣与向导）。'
       },
       tierLabels: {
         en: ['1 Pax: $55', '2–3 Pax: $30/pp', '4+ Pax: $20/pp'],
-        zh: ['1人: $55', '2–3人: $30/位', '4人+: $20/位'],
-        th: ['1 ท่าน: $55', '2–3 ท่าน: $30/คน', '4+ ท่าน: $20/คน'],
-        ko: ['1인: $55', '2–3인: $30/인', '4인+: $20/인'],
-        lo: ['1 ຄົນ: $55', '2–3 ຄົນ: $30/ຄົນ', '4+ ຄົນ: $20/ຄົນ']
+        fr: ['1 pers.: 55$', '2–3 pers.: 30$/p.', '4+ pers.: 20$/p.'],
+        de: ['1 Pers.: 55$', '2–3 Pers.: 30$/P.', '4+ Pers.: 20$/P.'],
+        hi: ['1 व्यक्ति: $55', '2–3: $30/व्यक्ति', '4+: $20/व्यक्ति'],
+        ru: ['1 чел.: $55', '2–3 чел.: $30/чел.', '4+ чел.: $20/чел.'],
+        zh: ['1人: $55', '2–3人: $30/位', '4人+: $20/位']
       },
-      fromTxt: { en: 'From $20 / pax', zh: '低至 $20 / 位起', th: 'เริ่มต้น $20 / ท่าน', ko: '최저 $20 / 1인', lo: 'ເລີ່ມຕົ້ນ $20 / ຄົນ' },
-      amSub: { en: '09:00 AM River Departure', zh: '上午 09:00 出发', th: 'รอบเช้า 09:00 น.', ko: '오전 09:00 출발', lo: 'ອອກເດີນທາງ 09:00' },
-      pmSub: { en: '13:30 PM Afternoon Trip', zh: '下午 13:30 出发', th: 'รอบบ่าย 13:30 น.', ko: '오후 13:30 출발', lo: 'ອອກເດີນທາງ 13:30' },
+      fromTxt: {
+        en: 'From $20 / pax',
+        fr: 'Dès 20$ / pers.',
+        de: 'Ab 20$ / Pers.',
+        hi: '$20 / व्यक्ति से',
+        ru: 'От $20 / чел.',
+        zh: '低至 $20 / 位起'
+      },
+      amSub: {
+        en: '09:00 AM River Departure',
+        fr: '09h00 Départ rivière',
+        de: '09:00 Uhr Abfahrt',
+        hi: 'सुबह 09:00 प्रस्थान',
+        ru: '09:00 Утренний сплав',
+        zh: '上午 09:00 出发'
+      },
+      pmSub: {
+        en: '13:30 PM Afternoon Trip',
+        fr: '13h30 Sortie après-midi',
+        de: '13:30 Uhr Nachmittagstour',
+        hi: 'दोपहर 13:30 यात्रा',
+        ru: '13:30 Дневной сплав',
+        zh: '下午 13:30 出发'
+      },
       details: {
-        duration: { en: 'Approx. 2.5 – 3 Hours', zh: '时长约 2.5 – 3 小时', th: 'ระยะเวลา 2.5 – 3 ชั่วโมง', ko: '소요 시간 약 2.5~3시간', lo: 'ໃຊ້ເວລາປະມານ 2.5 – 3 ຊົ່ວໂມງ' },
+        duration: {
+          en: 'Approx. 2.5 – 3 Hours',
+          fr: 'Environ 2h30 – 3h',
+          de: 'Ca. 2,5 – 3 Stunden',
+          hi: 'लगभग 2.5 – 3 घंटे',
+          ru: 'Около 2,5 – 3 часов',
+          zh: '时长约 2.5 – 3 小时'
+        },
         hi: {
           en: ['Paddle along the scenic Nam Song River past dramatic karst cliffs', 'Stop at riverside viewpoints & bamboo rest areas along the route', 'Automatic group discount: 1 Pax $55 · 2–3 Pax $30/pp · 4+ Pax $20/pp'],
-          zh: ['乘皮划艇畅游风景如画的南松河，近距离欣赏万荣喀斯特峰林', '沿途经过河畔竹亭观景点，轻松拍照打卡', '人多更划算阶梯价：1人 $55 · 2–3人 $30/位 · 4人+ $20/位'],
-          th: ['พายเรือคายัคชมวิวภูเขาหินปูนสองฝั่งแม่น้ำซอง', 'แวะจุดพักและชมวิวธรรมชาติริมแม่น้ำ', 'ยิ่งมาหลายคนยิ่งถูก: 1 ท่าน $55 · 2–3 ท่าน $30 · 4+ ท่าน $20/คน'],
-          ko: ['남송강을 따라 방비엥 카르스트 절경을 감상하며 카약킹', '강변 뷰포인트 및 대나무 쉼터에서 휴식과 사진 촬영', '인원별 자동 할인: 1인 $55 · 2–3인 $30/인 · 4인+ $20/인'],
-          lo: ['ພາຍເຮືອຄາຍັກຊົມວິວພູຫີນປູນທີ່ສວຍງາມຕາມລຳແມ່ນ້ຳຊອງ', 'ແວ່ພັກຜ່ອນ ແລະ ຖ່າຍຮູບຕາມຈຸດຊົມວິວແຄມນ້ຳ', 'ລາຄາຫຼຸດຕາມຈຳນວນ: 1 ຄົນ $55 · 2–3 ຄົນ $30/ຄົນ · 4+ ຄົນ $20/ຄົນ']
+          fr: ['Pagayez sur la rivière Nam Song face aux falaises karstiques spectaculaires', 'Arrêts aux points de vue et paillotes en bambou au bord de l’eau', 'Tarif dégressif automatique : 1 pers. 55$ · 2–3 pers. 30$ · 4+ pers. 20$'],
+          de: ['Paddeln Sie den malerischen Nam Song entlang imposanter Kalksteinfelsen', 'Stopps an Aussichtspunkten und Bambus-Rastplätzen am Flussufer', 'Automatischer Gruppenrabatt: 1 Pers. 55$ · 2–3 Pers. 30$ · 4+ Pers. 20$'],
+          hi: ['खूबसूरत कार्स्ट पहाड़ियों के बीच नाम सोंग नदी में कयाकिंग का आनंद लें', 'नदी किनारे व्यूपॉइंट और बांस के विश्राम स्थलों पर रुकें', 'ग्रुप छूट: 1 व्यक्ति $55 · 2–3 व्यक्ति $30/व्यक्ति · 4+ $20/व्यक्ति'],
+          ru: ['Сплав по живописной реке Нам Сонг мимо величественных карстовых скал', 'Остановки у смотровых площадок и бамбуковых беседок на берегу', 'Автоматическая скидка для групп: 1 чел. $55 · 2–3 чел. $30 · 4+ чел. $20'],
+          zh: ['乘皮划艇畅游风景如画的南松河，近距离欣赏万荣喀斯特峰林', '沿途经过河畔竹亭观景点，轻松拍照打卡', '人多更划算阶梯价：1人 $55 · 2–3人 $30/位 · 4人+ $20/位']
         },
         inc: {
           en: ['Experienced local English-speaking guide', 'Life vest, helmet, paddle & waterproof dry bag', 'Hotel pickup & return transfer in Vang Vieng town'],
-          zh: ['经验丰富的本地英语向导全程陪同', '救生衣、头盔、船桨及防水收纳袋', '万荣市区酒店往返免费接送'],
-          th: ['ไกด์ท้องถิ่นมากประสบการณ์คอยดูแลตลอดเส้นทาง', 'เสื้อชูชีพ หมวกกันน็อก ไม้พาย และกระเป๋ากันน้ำ', 'รถรับ-ส่งโรงแรมในตัวเมืองวังเวียงฟรี'],
-          ko: ['현지 베테랑 가이드 동행 및 안전 안내', '구명조끼, 헬멧, 패들 및 방수 드라이백 제공', '방비엥 시내 호텔 무료 픽업 및 샌딩'],
-          lo: ['ໄກ້ທ້ອງຖິ່ນຜູ້ຊຳນານດູແລຕະຫຼອດເສັ້ນທາງ', 'ເສື້ອຊູຊີບ, ໝວກກັນກະທົບ, ໄມ້ພາຍ ແລະ ຖົງກັນນ້ຳ', 'ລົດຮັບ-ສົ່ງໂຮງແຮມໃນເມືອງວັງວຽງຟຣີ']
+          fr: ['Guide local anglophone expérimenté', 'Gilet de sauvetage, casque, pagaie et sac étanche', 'Transfert aller-retour depuis votre hôtel à Vang Vieng'],
+          de: ['Erfahrener englischsprachiger lokaler Guide', 'Schwimmweste, Helm, Paddel und wasserdichter Drybag', 'Abholung und Rücktransfer zum Hotel in Vang Vieng'],
+          hi: ['अनुभवी स्थानीय इंग्लिश-स्पीकिंग गाइड', 'लाइफ जैकेट, हेलमेट, पैडल और वाटरप्रूफ ड्राई बैग', 'वांग विएंग शहर के होटल से मुफ्त पिकअप और ड्रॉप'],
+          ru: ['Опытный местный англоговорящий гид', 'Спасжилет, шлем, весло и водонепроницаемый гермомешок', 'Бесплатный трансфер от/до отеля в Ванг Вьенге'],
+          zh: ['经验丰富的本地英语向导全程陪同', '救生衣、头盔、船桨及防水收纳袋', '万荣市区酒店往返免费接送']
         },
         note: {
           en: ['Bring swimwear or quick-dry clothes and sandals/water shoes', 'Full operator schedule & extra details can be customized anytime'],
-          zh: ['建议穿着速干衣物或泳装及凉鞋/涉水鞋', '可根据您的详细安排继续补充更多停靠点与细节'],
-          th: ['แนะนำใส่ชุดแห้งเร็วหรือชุดว่ายน้ำ และรองเท้าแตะรัดส้น', 'รายละเอียดจุดแวะพักเพิ่มเติมสามารถปรับตามข้อมูลจากทางร้านได้'],
-          ko: ['래쉬가드 등 빠르게 마르는 복장과 아쿠아슈즈/샌들을 권장합니다', '상세 일정은 업체 안내에 따라 추가 업데이트됩니다'],
-          lo: ['ແນະນຳໃຫ້ໃສ່ຊຸດທີ່ແຫ້ງໄວ ແລະ ເກີບລຸຍນ້ຳ', 'ລາຍລະອຽດຈຸດແວ່ຕ່າງໆຈະເພີ່ມເຕີມຕາມຂໍ້ມູນລະອຽດຂອງຮ້ານ']
+          fr: ['Prévoyez maillot de bain ou vêtements à séchage rapide et sandales', 'Le programme détaillé peut être adapté selon les conditions de la rivière'],
+          de: ['Bitte Badekleidung oder schnell trocknende Kleidung und Wasserschuhe mitbringen', 'Genaue Stopps können je nach Flussbedingungen flexibel angepasst werden'],
+          hi: ['स्विमवियर या जल्दी सूखने वाले कपड़े और सैंडल साथ लाएं', 'नदी की स्थिति के अनुसार विस्तृत कार्यक्रम समायोजित किया जा सकता है'],
+          ru: ['Возьмите купальник или быстросохнущую одежду и сандалии', 'Подробная программа может корректироваться по условиям на реке'],
+          zh: ['建议穿着速干衣物或泳装及凉鞋/涉水鞋', '可根据您的详细安排继续补充更多停靠点与细节']
         }
       }
     },
@@ -659,47 +729,94 @@ const SITE_CONFIG = {
       img: 'assets/real_balloon.jpg',
       pos: 'center 35%',
       flatPrice: 119,
-      badge: { en: '30 Mins Scenic Flight', zh: '高空约 30 分钟', th: 'บินชมวิว 30 นาที', ko: '30분 열기구 비행', lo: 'ບິນຊົມວິວ 30 ນາທີ' },
-      name: { en: 'Hot Air Balloon Over Vang Vieng', zh: '万荣全景热气球体验', th: 'ขึ้นบอลลูนชมวิววังเวียง', ko: '방비엥 열기구 투어', lo: 'ຂຶ້ນບານລູນຊົມວິວວັງວຽງ' },
+      badge: {
+        en: '30 Mins Scenic Flight',
+        fr: 'Vol panoramique 30 min',
+        de: '30 Min. Panoramarundflug',
+        hi: '30 मिनट की दर्शनीय उड़ान',
+        ru: 'Полёт 30 минут',
+        zh: '高空约 30 分钟'
+      },
+      name: {
+        en: 'Hot Air Balloon Over Vang Vieng',
+        fr: 'Montgolfière au-dessus de Vang Vieng',
+        de: 'Heißluftballon über Vang Vieng',
+        hi: 'वांग विएंग हॉट एयर बलून',
+        ru: 'Полёт на воздушном шаре',
+        zh: '万荣全景热气球体验'
+      },
       desc: {
         en: 'Unforgettable sunrise or sunset hot air balloon ride soaring over Vang Vieng valley. Free round-trip hotel pickup included.',
-        zh: '晨雾日出或金色晚霞中随热气球缓缓升空，360°俯瞰万荣田园河谷（含酒店往返接送）。',
-        th: 'ลอยบอลลูนชมพระอาทิตย์ขึ้นหรือตกเหนือหุบเขาวังเวียง รวมรถรับ-ส่งโรงแรมฟรี',
-        ko: '일출 또는 일몰 시간에 방비엥 계곡 위를 떠다니는 열기구 투어 (호텔 무료 픽업 포함).',
-        lo: 'ລອຍບານລູນຊົມຕາເວັນຂຶ້ນ ຫຼື ຕາເວັນຕົກ ເໜືອເມືອງວັງວຽງ ພ້ອມຮັບ-ສົ່ງຟຣີ.'
+        fr: 'Vol inoubliable en montgolfière au lever ou coucher du soleil sur la vallée de Vang Vieng. Transfert hôtel A/R inclus.',
+        de: 'Unvergessliche Heißluftballonfahrt bei Sonnenauf- oder -untergang über das Tal von Vang Vieng. Hoteltransfer inklusive.',
+        hi: 'वांग विएंग घाटी के ऊपर सूर्योदय या सूर्यास्त की यादगार हॉट एयर बलून उड़ान। होटल पिकअप और ड्रॉप शामिल।',
+        ru: 'Незабываемый полёт на воздушном шаре на рассвете или закате над долиной Ванг Вьенга. Трансфер из отеля включён.',
+        zh: '晨雾日出或金色晚霞中随热气球缓缓升空，360°俯瞰万荣田园河谷（含酒店往返接送）。'
       },
       tierLabels: {
         en: ['30 Mins Flight', 'Sunrise / Sunset', 'Hotel Transfer'],
-        zh: ['约30分钟飞行', '日出/日落场', '含酒店接送'],
-        th: ['บิน 30 นาที', 'เช้า / เย็น', 'ฟรีรับ-ส่ง'],
-        ko: ['30분 비행', '일출 / 일몰', '호텔 픽업 포함'],
-        lo: ['ບິນ 30 ນາທີ', 'ເຊົ້າ / ແລງ', 'ຮັບ-ສົ່ງຟຣີ']
+        fr: ['Vol 30 min', 'Lever / Coucher', 'Transfert inclus'],
+        de: ['30 Min. Flug', 'Sonnenauf-/-untergang', 'Hoteltransfer'],
+        hi: ['30 मिनट उड़ान', 'सूर्योदय / सूर्यास्त', 'होटल ट्रांसफर'],
+        ru: ['Полёт 30 мин', 'Рассвет / Закат', 'Трансфер из отеля'],
+        zh: ['约30分钟飞行', '日出/日落场', '含酒店接送']
       },
-      fromTxt: { en: '$119 / pax', zh: '$119 / 位', th: '$119 / ท่าน', ko: '$119 / 1인', lo: '$119 / ຄົນ' },
-      amSub: { en: '05:30 AM Sunrise Pickup', zh: '05:30 日出早场接送', th: '05:30 รอบชมพระอาทิตย์ขึ้น', ko: '05:30 일출 픽업', lo: '05:30 ຮອບຕາເວັນຂຶ້ນ' },
-      pmSub: { en: '16:00 PM Sunset Pickup', zh: '16:00 日落夕阳接送', th: '16:00 รอบชมพระอาทิตย์ตก', ko: '16:00 일몰 픽업', lo: '16:00 ຮອບຕາເວັນຕົກ' },
+      fromTxt: {
+        en: '$119 / pax',
+        fr: '119$ / pers.',
+        de: '119$ / Pers.',
+        hi: '$119 / व्यक्ति',
+        ru: '$119 / чел.',
+        zh: '$119 / 位'
+      },
+      amSub: {
+        en: '05:30 AM Sunrise Pickup',
+        fr: '05h30 Lever du soleil',
+        de: '05:30 Uhr Sonnenaufgang',
+        hi: 'सुबह 05:30 सूर्योदय पिकअप',
+        ru: '05:30 Рассветный вылет',
+        zh: '05:30 日出早场接送'
+      },
+      pmSub: {
+        en: '16:00 PM Sunset Pickup',
+        fr: '16h00 Coucher du soleil',
+        de: '16:00 Uhr Sonnenuntergang',
+        hi: 'शाम 16:00 सूर्यास्त पिकअप',
+        ru: '16:00 Закатный вылет',
+        zh: '16:00 日落夕阳接送'
+      },
       details: {
-        duration: { en: '30 Minutes Air Flight (~1.5h total with transfer)', zh: '高空飞行 30 分钟（含接送约 1.5 小时）', th: 'บินจริง 30 นาที (รวมรับ-ส่งประมาณ 1.5 ชม.)', ko: '비행 시간 30분 (픽업 포함 약 1.5시간)', lo: 'ເວລາບິນ 30 ນາທີ (ລວມຮັບ-ສົ່ງປະມານ 1.5 ຊົ່ວໂມງ)' },
+        duration: {
+          en: '30 Minutes Air Flight (~1.5h total with transfer)',
+          fr: '30 min de vol (~1h30 au total avec transfert)',
+          de: '30 Minuten Flugzeit (ca. 1,5 Std. inkl. Transfer)',
+          hi: '30 मिनट की उड़ान (ट्रांसफर सहित लगभग 1.5 घंटे)',
+          ru: '30 минут в воздухе (~1,5 часа с трансфером)',
+          zh: '高空飞行 30 分钟（含接送约 1.5 小时）'
+        },
         hi: {
           en: ['30 minutes scenic flight soaring smoothly over Vang Vieng karst peaks & Nam Song River', 'Choose Morning Sunrise (05:30 AM pickup) or Sunset (16:00 PM pickup)', 'Panoramic photo views across mist-covered valleys and golden skies'],
-          zh: ['实飞 30 分钟高空观景，缓缓飞越万荣山谷、南松河与喀斯特群峰', '可选日出早场（05:30接送）或日落晚场（16:00接送）', '360° 全景捕捉晨雾云海与金色晚霞大片'],
-          th: ['บินชมวิวมุมสูง 30 นาทีเหนือแม่น้ำซองและภูเขาหินปูนวังเวียง', 'เลือกรอบเช้าชมพระอาทิตย์ขึ้น (05:30) หรือรอบเย็นชมพระอาทิตย์ตก (16:00)', 'วิวพาโนรามา 360 องศา เหมาะสำหรับการถ่ายภาพประทับใจ'],
-          ko: ['남송강과 방비엥 카르스트 봉우리 위를 30분간 유유히 비행', '오전 일출 타임(05:30 픽업) 또는 오후 일몰 타임(16:00 픽업) 선택', '안개 낀 계곡과 황금빛 하늘이 어우러진 360도 파노라마 뷰'],
-          lo: ['ບິນຊົມວິວສູງ 30 ນາທີ ເໜືອແມ່ນ້ຳຊອງ ແລະ ພູຫີນປູນວັງວຽງ', 'ເລືອກຮອບຕາເວັນຂຶ້ນ (05:30) ຫຼື ຮອບຕາເວັນຕົກ (16:00)', 'ຊົມວິວພາໂນຣາມາ 360 ອົງສາ ສຳລັບການຖ່າຍຮູບທີ່ສວຍງາມ']
+          fr: ['30 minutes de vol paisible au-dessus des pics karstiques et de la rivière Nam Song', 'Au choix : lever du soleil (05h30) ou coucher du soleil (16h00)', 'Vue panoramique à 360° sur les vallées brumeuses et le ciel doré'],
+          de: ['30 Minuten ruhiger Flug über die Karstgipfel und den Nam Song Fluss', 'Wählen Sie Sonnenaufgang (05:30 Uhr) oder Sonnenuntergang (16:00 Uhr)', '360°-Panoramablick über nebelverhangene Täler und goldene Berge'],
+          hi: ['नाम सोंग नदी और पहाड़ियों के ऊपर 30 मिनट की शांत और सुंदर उड़ान', 'सुबह सूर्योदय (05:30) या शाम सूर्यास्त (16:00) का समय चुनें', 'धुंध भरी घाटियों और सुनहरे आसमान के 360° फोटो दृश्य'],
+          ru: ['30 минут плавного полёта над карстовыми горами и рекой Нам Сонг', 'На выбор: рассвет (трансфер в 05:30) или закат (трансфер в 16:00)', 'Панорамные виды на 360° над туманной долиной и золотыми горами'],
+          zh: ['实飞 30 分钟高空观景，缓缓飞越万荣山谷、南松河与喀斯特群峰', '可选日出早场（05:30接送）或日落晚场（16:00接送）', '360° 全景捕捉晨雾云海与金色晚霞大片']
         },
         inc: {
           en: ['30-minute shared hot air balloon flight with licensed pilot', 'Free round-trip hotel pickup & drop-off in Vang Vieng', 'Pre-flight tea/coffee & flight safety briefing'],
-          zh: ['30 分钟共享热气球观光飞行（持证资深飞行员驾驶）', '万荣市区酒店往返免费接送', '起飞前热茶/咖啡简餐及安全须知讲解'],
-          th: ['ขึ้นบอลลูนชมวิว 30 นาทีพร้อมนักบินที่ได้รับใบอนุญาต', 'บริการรถรับ-ส่งโรงแรมฟรีไป-กลับในวังเวียง', 'ชา/กาแฟก่อนขึ้นบิน และคำแนะนำด้านความปลอดภัย'],
-          ko: ['공인 조종사와 함께하는 30분 열기구 비행', '방비엥 시내 호텔 왕복 무료 픽업/샌딩', '비행 전 차/커피 제공 및 안전 브리핑'],
-          lo: ['ບິນບານລູນ 30 ນາທີ ພ້ອມນັກບິນທີ່ມີໃບອະນຸຍາດ', 'ບໍລິການລົດຮັບ-ສົ່ງໂຮງແຮມຟຣີໄປ-ກັບໃນວັງວຽງ', 'ຊາ/ກາເຟກ່ອນຂຶ້ນບິນ ແລະ ການແນະນຳຄວາມປອດໄພ']
+          fr: ['Vol partagé de 30 min avec pilote certifié', 'Transfert aller-retour gratuit depuis votre hôtel à Vang Vieng', 'Thé/café avant le vol et briefing sécurité'],
+          de: ['30-minütige Ballonfahrt mit lizenziertem Piloten', 'Kostenloser Hin- und Rücktransfer ab Hotel in Vang Vieng', 'Tee/Kaffee vor dem Start & Sicherheitsbriefing'],
+          hi: ['लाइसेंस प्राप्त पायलट के साथ 30 मिनट की हॉट एयर बलून उड़ान', 'वांग विएंग में मुफ्त होटल पिकअप और ड्रॉप-ऑफ', 'उड़ान से पहले चाय/कॉफी और सुरक्षा ब्रीफिंग'],
+          ru: ['30-минутный полёт на воздушном шаре с лицензированным пилотом', 'Бесплатный трансфер от и до отеля в Ванг Вьенге', 'Чай/кофе перед полётом и инструктаж по безопасности'],
+          zh: ['30 分钟共享热气球观光飞行（持证资深飞行员驾驶）', '万荣市区酒店往返免费接送', '起飞前热茶/咖啡简餐及安全须知讲解']
         },
         note: {
-          en: ['Flight times depend on wind & weather for your safety — free reschedule or refund if grounded', 'Exact pickup window confirmed via WhatsApp the evening before'],
-          zh: ['具体起飞视当日风力与天气而定；如遇天气原因禁飞可免费改期或退改', '出发前一天傍晚通过 WhatsApp 确认具体酒店大堂接车时间'],
-          th: ['เวลาบินขึ้นอยู่กับสภาพอากาศและความปลอดภัย หากบินไม่ได้สามารถเลื่อนรอบหรือขอคืนเงินได้', 'แจ้งเวลารถรับที่แน่นอนทาง WhatsApp ล่วงหน้า 1 วัน'],
-          ko: ['안전을 위해 기상 상황에 따라 비행 시간이 조정되며, 결항 시 무료 일정 변경/환불 가능', '정확한 호텔 픽업 시간은 투어 전날 저녁 WhatsApp으로 안내됩니다'],
-          lo: ['ການບິນຂຶ້ນກັບສະພາບອາກາດເພື່ອຄວາມປອດໄພ — ຫາກບິນບໍ່ໄດ້ສາມາດປ່ຽນມື້ ຫຼື ຍົກເລີກໄດ້', 'ຢືນຢັນເວລາຮັບທີ່ໂຮງແຮມຜ່ານ WhatsApp ກ່ອນມື້ເດີນທາງ']
+          en: ['Passenger weight (kg) is required for safe flight balance', 'Flight times depend on wind & weather — free reschedule or refund if grounded'],
+          fr: ['Le poids de chaque passager (kg) est requis pour l’équilibre du vol', 'Vol soumis à la météo : report ou remboursement gratuit en cas d’annulation'],
+          de: ['Körpergewicht (kg) jedes Passagiers ist für die Flugsicherheit erforderlich', 'Wetterabhängig — kostenlose Umbuchung oder Rückerstattung bei Absage'],
+          hi: ['सुरक्षित उड़ान संतुलन के लिए प्रत्येक यात्री का वजन (kg) आवश्यक है', 'मौसम के कारण उड़ान रद्द होने पर मुफ्त रीशेड्यूल या रिफंड'],
+          ru: ['Вес каждого пассажира (кг) необходим для безопасной балансировки', 'Зависит от погоды — бесплатный перенос или возврат при отмене'],
+          zh: ['需填写每位乘客体重（kg）用于飞行配载安全', '如遇天气原因禁飞可免费改期或退改，起飞前一日确认接车时间']
         }
       }
     },
@@ -709,47 +826,94 @@ const SITE_CONFIG = {
       img: 'assets/real_paramotor_hd.jpg',
       pos: 'center 35%',
       flatPrice: 119,
-      badge: { en: '15 Mins Tandem Flight', zh: '双人带飞 15 分钟', th: 'พารามอเตอร์ 15 นาที', ko: '15분 패러모터 비행', lo: 'ພາຣາມໍເຕີ 15 ນາທີ' },
-      name: { en: 'Tandem Paramotor Flight', zh: '万荣高空全景动力伞', th: 'พารามอเตอร์ชมวิววังเวียง', ko: '방비엥 패러모터 체험', lo: 'ຂີ່ພາຣາມໍເຕີຊົມວິວວັງວຽງ' },
+      badge: {
+        en: '15 Mins Tandem Flight',
+        fr: 'Vol tandem 15 min',
+        de: '15 Min. Tandemflug',
+        hi: '15 मिनट टैंडम उड़ान',
+        ru: 'Тандем-полёт 15 мин',
+        zh: '双人带飞 15 分钟'
+      },
+      name: {
+        en: 'Tandem Paramotor Flight',
+        fr: 'Vol en Paramoteur Tandem',
+        de: 'Tandem-Paramotorflug',
+        hi: 'टैंडम पैरामोटर उड़ान',
+        ru: 'Полёт на парамоторе в тандеме',
+        zh: '万荣高空全景动力伞'
+      },
       desc: {
         en: 'Fly with a certified pilot past dramatic limestone cliffs & Nam Song River. Thrilling yet smooth takeoff, hotel transfer included.',
-        zh: '专业飞行员一对一双人带飞，贴近万荣喀斯特悬崖与南松河低空翱翔（含酒店接送）。',
-        th: 'บินคู่กับนักบินมืออาชีพผ่านผาหินปูนและแม่น้ำซอง สนุกปลอดภัย รวมรถรับ-ส่งโรงแรม',
-        ko: '전문 조종사와 함께 절벽과 남송강 위를 나는 2인승 패러모터 (호텔 픽업 포함).',
-        lo: 'ບິນຄູ່ກັບນັກບິນມືອາຊີບຜ່ານຜາຫີນປູນ ແລະ ແມ່ນ້ຳຊອງ ພ້ອມຮັບ-ສົ່ງຟຣີ.'
+        fr: 'Volez avec un pilote certifié près des falaises calcaires et de la rivière Nam Song. Décollage en douceur, transfert inclus.',
+        de: 'Fliegen Sie mit einem zertifizierten Piloten vorbei an Kalksteinfelsen & dem Nam Song. Sanfter Start, Hoteltransfer inklusive.',
+        hi: 'प्रमाणित पायलट के साथ चूना पत्थर की चट्टानों और नाम सोंग नदी के ऊपर उड़ें। सहज टेकऑफ़ और होटल ट्रांसफर शामिल।',
+        ru: 'Полёт с сертифицированным пилотом вдоль известняковых скал и реки Нам Сонг. Плавный взлёт, трансфер включён.',
+        zh: '专业飞行员一对一双人带飞，贴近万荣喀斯特悬崖与南松河低空翱翔（含酒店接送）。'
       },
       tierLabels: {
         en: ['15 Mins Flight', 'Certified Pilot', 'Hotel Transfer'],
-        zh: ['约15分钟航程', '持证飞行员', '含酒店接送'],
-        th: ['บิน 15 นาที', 'นักบินเชี่ยวชาญ', 'ฟรีรับ-ส่ง'],
-        ko: ['15분 비행', '전문 조종사', '호텔 픽업 포함'],
-        lo: ['ບິນ 15 ນາທີ', 'ນັກບິນຊຳນານ', 'ຮັບ-ສົ່ງຟຣີ']
+        fr: ['Vol 15 min', 'Pilote certifié', 'Transfert inclus'],
+        de: ['15 Min. Flug', 'Zert. Pilot', 'Hoteltransfer'],
+        hi: ['15 मिनट उड़ान', 'प्रमाणित पायलट', 'होटल ट्रांसफर'],
+        ru: ['Полёт 15 мин', 'Опытный пилот', 'Трансфер из отеля'],
+        zh: ['约15分钟航程', '持证飞行员', '含酒店接送']
       },
-      fromTxt: { en: '$119 / pax', zh: '$119 / 位', th: '$119 / ท่าน', ko: '$119 / 1인', lo: '$119 / ຄົນ' },
-      amSub: { en: '06:00 AM Morning Flight', zh: '06:00 早场飞行接送', th: '06:00 รอบเช้า', ko: '06:00 오전 비행', lo: '06:00 ຮອບເຊົ້າ' },
-      pmSub: { en: '16:15 PM Sunset Flight', zh: '16:15 夕阳晚场接送', th: '16:15 รอบเย็น', ko: '16:15 일몰 비행', lo: '16:15 ຮອບແລງ' },
+      fromTxt: {
+        en: '$119 / pax',
+        fr: '119$ / pers.',
+        de: '119$ / Pers.',
+        hi: '$119 / व्यक्ति',
+        ru: '$119 / чел.',
+        zh: '$119 / 位'
+      },
+      amSub: {
+        en: '06:00 AM Morning Flight',
+        fr: '06h00 Vol matinal',
+        de: '06:00 Uhr Morgenflug',
+        hi: 'सुबह 06:00 की उड़ान',
+        ru: '06:00 Утренний вылет',
+        zh: '06:00 早场飞行接送'
+      },
+      pmSub: {
+        en: '16:15 PM Sunset Flight',
+        fr: '16h15 Vol coucher du soleil',
+        de: '16:15 Uhr Sonnenuntergang',
+        hi: 'शाम 16:15 सूर्यास्त उड़ान',
+        ru: '16:15 Закатный вылет',
+        zh: '16:15 夕阳晚场接送'
+      },
       details: {
-        duration: { en: '15 Minutes Powered Flight', zh: '高空动力伞飞 15 分钟', th: 'บินพารามอเตอร์ 15 นาที', ko: '패러모터 비행 15분', lo: 'ເວລາບິນພາຣາມໍເຕີ 15 ນາທີ' },
+        duration: {
+          en: '15 Minutes Powered Flight',
+          fr: '15 minutes de vol motorisé',
+          de: '15 Minuten Motorflug',
+          hi: '15 मिनट की पैरामोटर उड़ान',
+          ru: '15 минут полёта на парамоторе',
+          zh: '高空动力伞飞 15 分钟'
+        },
         hi: {
           en: ['15 minutes thrilling tandem paramotor flight gliding close to limestone cliffs & rice paddies', 'No running or jumping needed — smooth wheeled trike takeoff & landing', 'Available in fresh morning mist (06:00 AM) or golden sunset glow (16:15 PM)'],
-          zh: ['15 分钟高空双人动力伞航程，低空贴近喀斯特悬崖、稻田与南松河盘旋', '轮式座架起降，无需跑步起跳、平稳安全好上手', '可选清晨云雾（06:00）或金色晚霞（16:15）时段'],
-          th: ['บินพารามอเตอร์คู่ 15 นาที ผ่านผาหินปูน ทุ่งนา และแม่น้ำซอง', 'ขึ้น-ลงด้วยล้ออย่างนุ่มนวล ไม่ต้องวิ่งออกตัว', 'เลือกรอบเช้าชมหมอก (06:00) หรือรอบเย็นชมอาทิตย์ตก (16:15)'],
-          ko: ['15분간 석회암 절벽과 들판, 남송강 가까이에서 즐기는 짜릿한 비행', '바퀴가 달린 트라이크 이착륙으로 달리지 않고 편안하게 탑승', '상쾌한 아침(06:00) 또는 노을 지는 오후(16:15) 선택 가능'],
-          lo: ['ບິນພາຣາມໍເຕີຄູ່ 15 ນາທີ ໃກ້ຊິດຜາຫີນປູນ, ທົ່ງນາ ແລະ ແມ່ນ້ຳຊອງ', 'ຂຶ້ນ-ລົງດ້ວຍລໍ້ນຸ້ມນວນ ບໍ່ຈຳເປັນຕ້ອງແລ່ນອອກໂຕ', 'ເລືອກຮອບເຊົ້າ (06:00) ຫຼື ຮອບຕາເວັນຕົກ (16:15)']
+          fr: ['15 minutes de vol tandem sensationnel au plus près des falaises et rizières', 'Décollage et atterrissage en douceur sur chariot à roues, sans courir', 'Disponible dans la brume matinale (06h00) ou au coucher du soleil (16h15)'],
+          de: ['15 Minuten aufregender Tandemflug nahe an Kalksteinfelsen und Reisfeldern', 'Kein Rennen oder Springen nötig — sanfter Start und Landung auf Rädern', 'Verfügbar im Morgennebel (06:00 Uhr) oder im goldenen Abendlicht (16:15 Uhr)'],
+          hi: ['चूना पत्थर की चट्टानों और धान के खेतों के करीब 15 मिनट की रोमांचक उड़ान', 'दौड़ने या कूदने की ज़रूरत नहीं — पहिएदार ट्राइक से आसान टेकऑफ़ और लैंडिंग', 'सुबह की ताज़ी धुंध (06:00) या सुनहरे सूर्यास्त (16:15) में उपलब्ध'],
+          ru: ['15 минут захватывающего тандем-полёта вдоль скал и рисовых полей', 'Бежать или прыгать не нужно — плавный взлёт и посадка на колёсной тележке', 'Доступны утренние (06:00) и закатные (16:15) вылеты'],
+          zh: ['15 分钟高空双人动力伞航程，低空贴近喀斯特悬崖、稻田与南松河盘旋', '轮式座架起降，无需跑步起跳、平稳安全好上手', '可选清晨云雾（06:00）或金色晚霞（16:15）时段']
         },
         inc: {
           en: ['15-minute tandem flight with certified experienced pilot', 'Safety helmet, harness & protective flight gear', 'Free round-trip pickup from your hotel in Vang Vieng'],
-          zh: ['15 分钟持证资深飞行员一对一双人带飞', '专业航空头盔、安全背带及防护装备', '万荣市区酒店免费往返专车接送'],
-          th: ['บินคู่ 15 นาทีกับนักบินมืออาชีพที่ผ่านการรับรอง', 'หมวกกันน็อกและอุปกรณ์นิรภัยครบชุด', 'รถรับ-ส่งโรงแรมฟรีไป-กลับในวังเวียง'],
-          ko: ['전문 자격을 갖춘 조종사와의 15분 탠덤 비행', '안전 헬멧 및 하네스 장비 일체 포함', '방비엥 시내 호텔 왕복 무료 픽업/샌딩'],
-          lo: ['ບິນຄູ່ 15 ນາທີ ພ້ອມນັກບິນທີ່ມີໃບອະນຸຍາດ', 'ໝວກກັນກະທົບ ແລະ ອຸປະກອນຄວາມປອດໄພຄົບຊຸດ', 'ລົດຮັບ-ສົ່ງໂຮງແຮມຟຣີໄປ-ກັບໃນວັງວຽງ']
+          fr: ['Vol tandem de 15 minutes avec pilote certifié expérimenté', 'Casque de sécurité, harnais et équipement de vol complet', 'Transfert aller-retour gratuit depuis votre hôtel à Vang Vieng'],
+          de: ['15-minütiger Tandemflug mit erfahrenem, zertifiziertem Piloten', 'Schutzhelm, Gurtzeug und komplette Sicherheitsausrüstung', 'Kostenloser Hin- und Rücktransfer ab Ihrem Hotel in Vang Vieng'],
+          hi: ['प्रमाणित अनुभवी पायलट के साथ 15 मिनट की टैंडम उड़ान', 'सेफ्टी हेलमेट, हार्नेस और सुरक्षा उड़ान गियर', 'वांग विएंग में आपके होटल से मुफ्त राउंड-ट्रिप पिकअप'],
+          ru: ['15-минутный тандем-полёт с сертифицированным опытным пилотом', 'Защитный шлем, подвесная система и снаряжение', 'Бесплатный трансфер туда и обратно от вашего отеля в Ванг Вьенге'],
+          zh: ['15 分钟持证资深飞行员一对一双人带飞', '专业航空头盔、安全背带及防护装备', '万荣市区酒店免费往返专车接送']
         },
         note: {
-          en: ['No prior experience needed — pilots handle everything from takeoff to landing', 'Action camera (GoPro / 360°) photo & video add-on available on site'],
-          zh: ['无需任何飞行经验，飞行员全程操控起降与安全', '现场可选配运动相机 / 360° 全景拍摄服务'],
-          th: ['ไม่ต้องมีประสบการณ์มาก่อน นักบินดูแลทุกขั้นตอน', 'สามารถสอบถามบริการเช่ากล้อง GoPro / 360° เพิ่มเติมหน้างานได้'],
-          ko: ['경험이 전혀 없어도 조종사가 이착륙을 전담하므로 안심하고 탑승 가능', '현장에서 액션캠(GoPro/360도) 촬영 옵션 추가 문의 가능'],
-          lo: ['ບໍ່ຈຳເປັນຕ້ອງມີປະສົບການ ນັກບິນດູແລທຸກຂັ້ນຕອນ', 'ສາມາດສອບຖາມເຊົ່າກ້ອງຖ່າຍຮູບ GoPro / 360° ເພີ່ມເຕີມໜ້າງານໄດ້']
+          en: ['Passenger weight (kg) is required for safe pilot & wing matching', 'Action camera (GoPro / 360°) photo & video add-on available on site'],
+          fr: ['Le poids de chaque passager (kg) est requis pour le choix de l’aile et du pilote', 'Option photo/vidéo GoPro ou 360° disponible sur place'],
+          de: ['Passagiergewicht (kg) ist für die sichere Zuteilung von Pilot & Schirm erforderlich', 'GoPro / 360°-Foto- & Video-Paket vor Ort optional buchbar'],
+          hi: ['पायलट और विंग के सुरक्षित चयन के लिए यात्री का वजन (kg) आवश्यक है', 'साइट पर GoPro / 360° फोटो और वीडियो विकल्प उपलब्ध है'],
+          ru: ['Вес пассажира (кг) необходим для подбора пилота и крыла', 'На месте доступна опция фото/видеосъёмки на GoPro / 360°'],
+          zh: ['需填写每位乘客体重（kg）用于安全匹配飞行员与伞翼', '现场可选配运动相机 / 360° 全景拍摄服务']
         }
       }
     }
@@ -818,6 +982,250 @@ const UI = {
     btnMap: '📍 Arthur Travel Map',
     btnChat: '💬 Chat on WhatsApp'
   },
+  fr: {
+    brandSub: 'Excursions & Vols Officiels · Vang Vieng',
+    navCta: 'Réserver →',
+    heroPill: '✨ OPÉRATEUR LOCAL VANG VIENG · RÉSERVATION DIRECTE',
+    heroH: 'Explorez Vang Vieng sans limites',
+    heroP: 'Kayak sur la Nam Song, montgolfière au lever/coucher du soleil et paramoteur — confirmation directe avec notre équipe locale.',
+    hb: ['✓ Prix direct opérateur', '🚐 Transfert hôtel inclus', '🎟️ Bon de réservation immédiat'],
+    heroCta: 'Voir les tarifs et réserver ↓',
+    secH: 'Nos expériences à Vang Vieng',
+    secSub: 'Photos réelles · Calculateur de groupe instantané · Sans frais cachés',
+    btnSelect: 'Réserver →',
+    btnDetails: 'Détails',
+    detHighlights: 'Points forts & programme',
+    detIncluded: 'Ce qui est inclus',
+    detNotes: 'Bon à savoir',
+    detBook: 'Choisir cette activité et calculer →',
+    tierHintAuto: 'Tarif dégressif de groupe appliqué',
+    tierHintFlat: 'Tarif standard opérateur par personne',
+    moreNote: '📌 D’autres activités à Vang Vieng (Grottes, Blue Lagoon, Tubing) seront ajoutées prochainement.',
+    bookH: 'Réservation & Confirmation instantanée',
+    step1: '1. Participants, date et créneau',
+    step2: '2. Coordonnées & bon de confirmation',
+    lblPax: 'Nombre de participants',
+    perPerson: 'pers.',
+    weekdays: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+    monthNames: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
+    lblAm: '☀️ Créneau Matin',
+    lblPm: '🌅 Coucher de soleil / Après-midi',
+    lblTourSel: 'Activité sélectionnée',
+    btnSwitch: '↑ Changer',
+    lblName: 'Nom complet',
+    lblHotel: 'Hôtel / Guesthouse (prise en charge)',
+    lblPhone: 'Votre WhatsApp / Téléphone',
+    lblEmail: 'E-mail du participant',
+    emailPh: 'ex. client@exemple.com',
+    lblPickupMap: 'Lien Google Maps du lieu de prise en charge (Optionnel)',
+    mapPh: 'Collez le lien Google Maps ou cliquez sur GPS',
+    btnGps: '📍 GPS',
+    btnGpsLoading: 'Localisation...',
+    btnGpsDone: '✓ GPS ajouté',
+    mapHint: 'Laissez vide pour générer automatiquement un lien Google Maps à partir du nom de votre hôtel.',
+    gpsErr: 'Accès GPS impossible. Veuillez coller votre lien Google Maps ou indiquer le nom de votre hôtel.',
+    lblPay: 'Mode de paiement souhaité',
+    payOpts: ['💵 Espèces (au bureau 1 jour avant l’activité)', '💳 Carte au bureau 1 jour avant (frais bancaires applicables)', '🔗 Lien de paiement en ligne via Loca Pay'],
+    ppCash: '💵 Espèces (J-1)',
+    ppCard: '💳 Carte (frais)',
+    ppLoca: '🔗 Lien Loca Pay ↗',
+    cardFeeNote: '⚠️ Paiement espèces/carte au bureau 1 jour avant l’activité (frais bancaires par carte), ou en ligne via Loca Pay.',
+    weightH: '⚖️ Poids de chaque passager (kg)',
+    weightSub: 'Obligatoire pour la sécurité en montgolfière & paramoteur',
+    paxWeightLbl: 'Passager',
+    weightPh: 'ex. 65',
+    btnGen: '🎟️ Générer le bon et envoyer',
+    rcBadge: '✓ BON DE RÉSERVATION PRÊT',
+    rcWa: '💬 Envoyer via WhatsApp',
+    rcEmail: '✉️ Copie par e-mail',
+    hostH: 'Arthur Travel · Agence Vang Vieng',
+    hostP: 'Vang Vieng, Laos · WhatsApp direct : +856 20 29 290 245',
+    btnMap: '📍 Carte Arthur Travel',
+    btnChat: '💬 Discuter sur WhatsApp'
+  },
+  de: {
+    brandSub: 'Offizielle Touren & Flüge · Vang Vieng',
+    navCta: 'Jetzt buchen →',
+    heroPill: '✨ LOKALER ANBIETER IN VANG VIENG · DIREKTBUCHUNG',
+    heroH: 'Entdecken Sie Vang Vieng grenzenlos',
+    heroP: 'Kajakfahren auf dem Nam Song, Heißluftballon bei Sonnenauf-/-untergang & Tandem-Paramotor — direkte Bestätigung vor Ort.',
+    hb: ['✓ Direktpreise vom Anbieter', '🚐 Hotelabholung inklusive', '🎟️ Sofortige Buchungsbestätigung'],
+    heroCta: 'Preise prüfen & buchen ↓',
+    secH: 'Ausgewählte Erlebnisse in Vang Vieng',
+    secSub: 'Echte Fotos vor Ort · Gruppenpreis-Rechner · Keine versteckten Kosten',
+    btnSelect: 'Buchen →',
+    btnDetails: 'Details',
+    detHighlights: 'Highlights & Beschreibung',
+    detIncluded: 'Inklusivleistungen',
+    detNotes: 'Wichtige Hinweise',
+    detBook: 'Diese Tour wählen & Preis berechnen →',
+    tierHintAuto: 'Automatischer Gruppenrabatt aktiv',
+    tierHintFlat: 'Standard-Direktpreis pro Person',
+    moreNote: '📌 Weitere Aktivitäten (Höhlen, Blue Lagoon & Tubing) werden bald ergänzt.',
+    bookH: 'Reservierung & Sofortbestätigung',
+    step1: '1. Personenanzahl, Datum & Zeitfenster',
+    step2: '2. Teilnehmerdaten & Buchungsbeleg',
+    lblPax: 'Anzahl der Gäste',
+    perPerson: 'Pers.',
+    weekdays: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+    monthNames: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    lblAm: '☀️ Vormittag / Morgen',
+    lblPm: '🌅 Sonnenuntergang / Nachmittag',
+    lblTourSel: 'Gewählte Aktivität',
+    btnSwitch: '↑ Ändern',
+    lblName: 'Vollständiger Name',
+    lblHotel: 'Hotel / Guesthouse (Abholung)',
+    lblPhone: 'Ihr WhatsApp / Telefon',
+    lblEmail: 'E-Mail-Adresse',
+    emailPh: 'z. B. gast@beispiel.de',
+    lblPickupMap: 'Google-Maps-Standort für Abholung (Optional)',
+    mapPh: 'Google-Maps-Link einfügen oder GPS antippen',
+    btnGps: '📍 GPS nutzen',
+    btnGpsLoading: 'Standort...',
+    btnGpsDone: '✓ GPS gesetzt',
+    mapHint: 'Leer lassen, um automatisch einen Google-Maps-Link aus dem Hotelnamen zu erstellen.',
+    gpsErr: 'GPS nicht verfügbar. Bitte fügen Sie den Google-Maps-Link ein oder nennen Sie oben Ihr Hotel.',
+    lblPay: 'Gewünschte Zahlungsmethode',
+    payOpts: ['💵 Barzahlung (1 Tag vorher im Büro)', '💳 Kartenzahlung 1 Tag vorher im Büro (Bankgebühr fällt an)', '🔗 Online-Zahlungslink über Loca Pay'],
+    ppCash: '💵 Bar (1 Tag vorher)',
+    ppCard: '💳 Karte (Gebühr)',
+    ppLoca: '🔗 Loca Pay Link ↗',
+    cardFeeNote: '⚠️ Bar-/Kartenzahlung 1 Tag vor der Aktivität im Büro (bei Karte fällt eine Bankgebühr an) oder online per Loca Pay.',
+    weightH: '⚖️ Gewicht pro Passagier (kg)',
+    weightSub: 'Erforderlich für Heißluftballon- & Paramotor-Sicherheit',
+    paxWeightLbl: 'Passagier',
+    weightPh: 'z. B. 65',
+    btnGen: '🎟️ Bestätigung erstellen & senden',
+    rcBadge: '✓ BUCHUNGSBELEG BEREIT',
+    rcWa: '💬 Per WhatsApp senden',
+    rcEmail: '✉️ Per E-Mail kopieren',
+    hostH: 'Arthur Travel · Büro Vang Vieng',
+    hostP: 'Vang Vieng, Laos · Direktes WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel Karte',
+    btnChat: '💬 WhatsApp-Chat'
+  },
+  hi: {
+    brandSub: 'आधिकारिक टूर और उड़ानें · वांग विएंग',
+    navCta: 'अभी बुक करें →',
+    heroPill: '✨ वांग विएंग लोकल ऑपरेटर · सीधी बुकिंग',
+    heroH: 'वांग विएंग में अद्भुत रोमांच का अनुभव करें',
+    heroP: 'नाम सोंग नदी कयाकिंग, सूर्योदय/सूर्यास्त हॉट एयर बलून और पैरामोटर उड़ान — हमारी लोकल टीम के साथ तुरंत बुकिंग।',
+    hb: ['✓ सीधी ऑपरेटर कीमत', '🚐 होटल पिकअप शामिल', '🎟️ तुरंत बुकिंग स्लिप'],
+    heroCta: 'कीमत देखें और बुक करें ↓',
+    secH: 'वांग विएंग के खास अनुभव',
+    secSub: 'असली स्थानीय फोटो · ग्रुप छूट कैलकुलेटर · कोई छिपा शुल्क नहीं',
+    btnSelect: 'बुक करें →',
+    btnDetails: 'विवरण',
+    detHighlights: 'मुख्य आकर्षण और विवरण',
+    detIncluded: 'क्या शामिल है',
+    detNotes: 'ज़रूरी जानकारी',
+    detBook: 'यह टूर चुनें और कीमत देखें →',
+    tierHintAuto: 'ग्रुप छूट कीमत अपने आप लागू',
+    tierHintFlat: 'मानक प्रति-व्यक्ति दर',
+    moreNote: '📌 वांग विएंग की अन्य गतिविधियाँ (केविंग, ब्लू लैगून, ट्यूबिंग) जल्द ही जोड़ी जाएँगी।',
+    bookH: 'रिज़र्वेशन और तुरंत बुकिंग स्लिप',
+    step1: '1. यात्री संख्या, तारीख और समय चुनें',
+    step2: '2. यात्री विवरण और कन्फर्मेशन स्लिप',
+    lblPax: 'यात्रियों की संख्या',
+    perPerson: 'व्यक्ति',
+    weekdays: ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'],
+    monthNames: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+    lblAm: '☀️ सुबह का समय',
+    lblPm: '🌅 सूर्यास्त / दोपहर',
+    lblTourSel: 'चुनी गई गतिविधि',
+    btnSwitch: '↑ बदलें',
+    lblName: 'पूरा नाम',
+    lblHotel: 'होटल / गेस्टहाउस पिकअप',
+    lblPhone: 'आपका WhatsApp / फोन नंबर',
+    lblEmail: 'यात्री ईमेल (Email)',
+    emailPh: 'जैसे: guest@example.com',
+    lblPickupMap: 'पिकअप Google Maps लोकेशन (वैकल्पिक)',
+    mapPh: 'Google Maps लिंक पेस्ट करें या GPS दबाएँ',
+    btnGps: '📍 GPS उपयोग करें',
+    btnGpsLoading: 'लोकेशन खोज रहे हैं...',
+    btnGpsDone: '✓ GPS जुड़ गया',
+    mapHint: 'खाली छोड़ने पर आपके होटल के नाम से Google Maps लिंक अपने आप बन जाएगा।',
+    gpsErr: 'GPS नहीं मिल सका। कृपया Google Maps लिंक पेस्ट करें या ऊपर होटल का नाम लिखें।',
+    lblPay: 'पसंदीदा भुगतान तरीका',
+    payOpts: ['💵 नकद (गतिविधि से 1 दिन पहले ऑफिस में भुगतान)', '💳 कार्ड से 1 दिन पहले ऑफिस में (बैंक शुल्क लागू)', '🔗 Loca Pay ऑनलाइन पेमेंट लिंक'],
+    ppCash: '💵 नकद (1 दिन पहले)',
+    ppCard: '💳 कार्ड (बैंक शुल्क)',
+    ppLoca: '🔗 Loca Pay लिंक ↗',
+    cardFeeNote: '⚠️ नकद/कार्ड भुगतान गतिविधि से 1 दिन पहले ऑफिस में करें (कार्ड पर बैंक शुल्क लागू होगा), या Loca Pay से ऑनलाइन भुगतान करें।',
+    weightH: '⚖️ प्रत्येक यात्री का वजन (kg)',
+    weightSub: 'हॉट एयर बलून और पैरामोटर सुरक्षा के लिए अनिवार्य',
+    paxWeightLbl: 'यात्री',
+    weightPh: 'जैसे 65',
+    btnGen: '🎟️ बुकिंग स्लिप बनाएँ और भेजें',
+    rcBadge: '✓ बुकिंग स्लिप तैयार है',
+    rcWa: '💬 WhatsApp पर भेजें',
+    rcEmail: '✉️ ईमेल कॉपी',
+    hostH: 'Arthur Travel · वांग विएंग ऑफिस',
+    hostP: 'वांग विएंग, लाओस · सीधा WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel मैप',
+    btnChat: '💬 WhatsApp चैट'
+  },
+  ru: {
+    brandSub: 'Официальные туры и полёты · Ванг Вьенг',
+    navCta: 'Забронировать →',
+    heroPill: '✨ МЕСТНЫЙ ОПЕРАТОР ВАНГ ВЬЕНГА · ПРЯМАЯ БРОНЬ',
+    heroH: 'Откройте Ванг Вьенг без границ',
+    heroP: 'Каякинг по реке Нам Сонг, воздушные шары на рассвете/закате и полёты на парамоторе — мгновенное подтверждение напрямую.',
+    hb: ['✓ Прямые цены оператора', '🚐 Трансфер из отеля включён', '🎟️ Мгновенный ваучер'],
+    heroCta: 'Узнать цены и забронировать ↓',
+    secH: 'Лучшие активности в Ванг Вьенге',
+    secSub: 'Реальные фото · Автоматический расчёт для групп · Без скрытых комиссий',
+    btnSelect: 'Выбрать →',
+    btnDetails: 'Подробнее',
+    detHighlights: 'Описание и особенности',
+    detIncluded: 'Что включено',
+    detNotes: 'Полезно знать',
+    detBook: 'Выбрать этот тур и рассчитать цену →',
+    tierHintAuto: 'Применена групповая скидка',
+    tierHintFlat: 'Стандартная цена за человека',
+    moreNote: '📌 Другие туры (пещеры, Голубая лагуна, тюбинг) будут добавлены совсем скоро.',
+    bookH: 'Бронирование и мгновенный ваучер',
+    step1: '1. Количество гостей, дата и время',
+    step2: '2. Данные пассажира и подтверждение',
+    lblPax: 'Количество гостей',
+    perPerson: 'чел.',
+    weekdays: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+    monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+    lblAm: '☀️ Утренний слот',
+    lblPm: '🌅 Закат / После обеда',
+    lblTourSel: 'Выбранный тур',
+    btnSwitch: '↑ Изменить',
+    lblName: 'Имя и фамилия',
+    lblHotel: 'Отель / Гестхаус для трансфера',
+    lblPhone: 'Ваш WhatsApp / Телефон',
+    lblEmail: 'Email гостя',
+    emailPh: 'напр. guest@example.com',
+    lblPickupMap: 'Точка трансфера в Google Maps (Необязательно)',
+    mapPh: 'Вставьте ссылку Google Maps или нажмите GPS',
+    btnGps: '📍 Мой GPS',
+    btnGpsLoading: 'Поиск...',
+    btnGpsDone: '✓ GPS добавлен',
+    mapHint: 'Если оставить пустым, ссылка Google Maps создастся автоматически по названию отеля.',
+    gpsErr: 'Нет доступа к GPS. Вставьте ссылку Google Maps или укажите название отеля выше.',
+    lblPay: 'Предпочитаемый способ оплаты',
+    payOpts: ['💵 Наличными (в офисе за 1 день до тура)', '💳 Картой в офисе за 1 день (взимается банковская комиссия)', '🔗 Онлайн-ссылка оплаты через Loca Pay'],
+    ppCash: '💵 Наличные (за 1 день)',
+    ppCard: '💳 Карта (комиссия)',
+    ppLoca: '🔗 Ссылка Loca Pay ↗',
+    cardFeeNote: '⚠️ Оплата наличными/картой в офисе за 1 день до активности (при оплате картой взимается комиссия банка) или онлайн через Loca Pay.',
+    weightH: '⚖️ Вес каждого пассажира (кг)',
+    weightSub: 'Обязательно для безопасности полёта на шаре и парамоторе',
+    paxWeightLbl: 'Пассажир',
+    weightPh: 'напр. 65',
+    btnGen: '🎟️ Создать подтверждение и отправить',
+    rcBadge: '✓ ВАУЧЕР БРОНИРОВАНИЯ ГОТОВ',
+    rcWa: '💬 Отправить в WhatsApp',
+    rcEmail: '✉️ Копия на Email',
+    hostH: 'Arthur Travel · Офис в Ванг Вьенге',
+    hostP: 'Ванг Вьенг, Лаос · Прямой WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Карта Arthur Travel',
+    btnChat: '💬 Чат в WhatsApp'
+  },
   zh: {
     brandSub: '万荣当地直营体验 · Arthur Travel',
     navCta: '立即预订 →',
@@ -878,189 +1286,6 @@ const UI = {
     hostP: 'Vang Vieng, Laos · WhatsApp 直线: +856 20 29 290 245',
     btnMap: '📍 Arthur Travel 地图定位',
     btnChat: '💬 联系客服咨询'
-  },
-  th: {
-    brandSub: 'ทัวร์วังเวียงโดยตรง · Vang Vieng',
-    navCta: 'จองเลย →',
-    heroPill: '✨ ผู้ให้บริการท้องถิ่น · จองตรงจากหน้างาน',
-    heroH: 'ผจญภัยเหนือระดับที่วังเวียงกับ Arthur Travel',
-    heroP: 'พายเรือคายัคแม่น้ำซอง บอลลูนลมร้อนชมพระอาทิตย์ขึ้น-ตก และพารามอเตอร์ พร้อมรับใบยืนยันทันที',
-    hb: ['✓ ราคาตรงจากผู้ให้บริการ', '🚐 ฟรีรถรับ-ส่งโรงแรม', '🎟️ ออกใบยืนยันทันที'],
-    heroCta: 'เช็คราคาและจองเลย ↓',
-    secH: 'กิจกรรมยอดนิยมในวังเวียง',
-    secSub: 'ภาพจริงจากหน้างาน · คำนวณราคาตามจำนวนคนอัตโนมัติ',
-    btnSelect: 'จอง →',
-    btnDetails: 'รายละเอียด',
-    detHighlights: 'รายละเอียดและไฮไลท์ทัวร์',
-    detIncluded: 'สิ่งที่รวมในแพ็กเกจ',
-    detNotes: 'ข้อแนะนำเพิ่มเติม',
-    detBook: 'เลือกทัวร์นี้ & คำนวณราคา →',
-    tierHintAuto: 'คำนวณราคาส่วนลดตามจำนวนคนอัตโนมัติ',
-    tierHintFlat: 'ราคาตรงมาตรฐานต่อท่าน',
-    moreNote: '📌 กิจกรรมอื่นๆ ในวังเวียง (บลูลากูน, ล่องห่วงยาง, ถ้ำ) กำลังทยอยอัปเดตเพิ่มเติมเร็วๆ นี้',
-    bookH: 'คำนวณราคา & ออกใบยืนยันการจองทันที',
-    step1: '1. เลือกจำนวนผู้เดินทาง วันที่ และรอบเวลา',
-    step2: '2. ข้อมูลติดต่อเพื่อรับใบยืนยัน',
-    lblPax: 'จำนวนผู้เดินทาง',
-    perPerson: 'ท่าน',
-    weekdays: ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'],
-    monthNames: ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'],
-    lblAm: '☀️ รอบเช้า',
-    lblPm: '🌅 รอบบ่าย / เย็น',
-    lblTourSel: 'กิจกรรมที่เลือก',
-    btnSwitch: '↑ เปลี่ยนกิจกรรม',
-    lblName: 'ชื่อ-นามสกุล',
-    lblHotel: 'โรงแรมสำหรับรับ-ส่ง',
-    lblPhone: 'เบอร์ WhatsApp / โทรศัพท์',
-    lblEmail: 'อีเมลผู้เดินทาง (Email)',
-    emailPh: 'เช่น guest@example.com',
-    lblPickupMap: 'ลิงก์ Google Maps จุดรับ-ส่ง (ไม่บังคับ)',
-    mapPh: 'วางลิงก์ Google Maps หรือกดปุ่มระบุตำแหน่ง',
-    btnGps: '📍 ใช้ GPS',
-    btnGpsLoading: 'กำลังหาตำแหน่ง...',
-    btnGpsDone: '✓ เพิ่มพิกัดแล้ว',
-    mapHint: 'หากเว้นว่าง ระบบจะสร้างลิงก์ Google Maps จากชื่อโรงแรมให้อัตโนมัติ',
-    gpsErr: 'ไม่สามารถเข้าถึง GPS ได้ กรุณาวางลิงก์แผนที่หรือกรอกชื่อโรงแรมด้านบน',
-    lblPay: 'วิธีชำระเงินที่สะดวก',
-    payOpts: ['💵 เงินสด (ชำระที่สำนักงานล่วงหน้า 1 วัน)', '💳 บัตรเครดิต/เดบิตที่สำนักงานล่วงหน้า 1 วัน (มีค่าธรรมเนียมธนาคาร)', '🔗 ลิงก์ชำระเงินออนไลน์ Loca Pay'],
-    ppCash: '💵 เงินสด (ล่วงหน้า 1 วัน)',
-    ppCard: '💳 บัตร (มีค่าธรรมเนียม)',
-    ppLoca: '🔗 ลิงก์ Loca Pay ↗',
-    cardFeeNote: '⚠️ หมายเหตุ: ชำระเงินสด/บัตรที่สำนักงานล่วงหน้า 1 วันก่อนกิจกรรม (บัตรมีค่าธรรมเนียมธนาคาร) หรือชำระออนไลน์ผ่าน Loca Pay',
-    weightH: '⚖️ น้ำหนักผู้โดยสารแต่ละท่าน (กก.)',
-    weightSub: 'จำเป็นสำหรับความปลอดภัยของบอลลูนและพารามอเตอร์',
-    paxWeightLbl: 'ผู้โดยสารท่านที่',
-    weightPh: 'เช่น 65',
-    btnGen: '🎟️ สร้างใบยืนยันและส่งจองทันที',
-    rcBadge: '✓ ใบยืนยันการจองพร้อมส่ง',
-    rcWa: '💬 ส่งข้อมูลจองผ่าน WhatsApp',
-    rcEmail: '✉️ ส่งสำเนาทางอีเมล',
-    hostH: 'Arthur Travel วังเวียง (สำนักงานหลัก)',
-    hostP: 'Vang Vieng, Laos · WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 แผนที่ Arthur Travel',
-    btnChat: '💬 แชท WhatsApp'
-  },
-  ko: {
-    brandSub: '방비엥 직영 투어 · Vang Vieng',
-    navCta: '지금 예약 →',
-    heroPill: '✨ 방비엥 현지 직영 · 즉시 확인서 발급',
-    heroH: '방비엥에서 만나는 특별한 모험',
-    heroP: '남송강 카약, 일출/일몰 열기구, 파노라마 패러모터 — 인원별 즉시 견적 및 간편 확정.',
-    hb: ['✓ 현지 직영 특가', '🚐 호텔 무료 픽업/샌딩', '🎟️ 모바일 예약 확인증'],
-    heroCta: '요금 계산 및 예약 ↓',
-    secH: '방비엥 인기 액티비티',
-    secSub: '100% 실제 사진 · 인원별 자동 할인 계산기',
-    btnSelect: '예약 →',
-    btnDetails: '상세보기',
-    detHighlights: '투어 상세 안내 및 특징',
-    detIncluded: '포함 사항',
-    detNotes: '이용 안내사항',
-    detBook: '이 투어 선택 및 요금 계산 →',
-    tierHintAuto: '인원별 자동 할인 요금 적용됨',
-    tierHintFlat: '현지 직영 표준 1인 요금',
-    moreNote: '📌 블루라군, 동굴 튜빙 등 추가 투어 상품도 곧 업데이트될 예정입니다.',
-    bookH: '실시간 요금 계산 및 예약 확인증 발급',
-    step1: '1. 인원, 날짜 및 시간대 선택',
-    step2: '2. 예약자 정보 및 확인증 발급',
-    lblPax: '예약 인원',
-    perPerson: '인',
-    weekdays: ['월', '화', '수', '목', '금', '토', '일'],
-    monthNames: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
-    lblAm: '☀️ 오전 타임',
-    lblPm: '🌅 오후 / 일몰 타임',
-    lblTourSel: '선택한 투어',
-    btnSwitch: '↑ 투어 변경',
-    lblName: '예약자 성함',
-    lblHotel: '방비엥 픽업 호텔명',
-    lblPhone: 'WhatsApp / 연락처',
-    lblEmail: '고객 이메일 (Email)',
-    emailPh: '예: guest@example.com',
-    lblPickupMap: '픽업 위치 Google 지도 링크 (선택)',
-    mapPh: 'Google 지도 링크 붙여넣기 또는 GPS 버튼 탭',
-    btnGps: '📍 현재 위치',
-    btnGpsLoading: '위치 확인 중...',
-    btnGpsDone: '✓ 위치 입력됨',
-    mapHint: '비워두면 입력한 호텔명으로 Google 지도 링크가 자동 생성됩니다.',
-    gpsErr: 'GPS를 가져올 수 없습니다. 지도 링크를 붙여넣거나 위 호텔명을 입력해 주세요.',
-    lblPay: '결제 방법 선택',
-    payOpts: ['💵 현금 결제 (투어 1일 전 오피스 방문 결제)', '💳 카드 결제 (투어 1일 전 오피스, 은행 수수료 발생)', '🔗 Loca Pay 온라인 결제 링크'],
-    ppCash: '💵 현금 (1일 전 오피스)',
-    ppCard: '💳 카드 (수수료 발생)',
-    ppLoca: '🔗 Loca Pay 링크 ↗',
-    cardFeeNote: '⚠️ 안내: 현금/카드는 투어 1일 전 오피스에서 결제(카드 시 은행 수수료 부과) 또는 Loca Pay로 사전 온라인 결제 가능합니다.',
-    weightH: '⚖️ 탑승객별 체중 (kg)',
-    weightSub: '열기구·패러모터 안전 비행 배정을 위해 필수 입력',
-    paxWeightLbl: '탑승객',
-    weightPh: '예: 65',
-    btnGen: '🎟️ 예약 확인증 생성 및 전송',
-    rcBadge: '✓ 예약 요청 확인증 발급 완료',
-    rcWa: '💬 WhatsApp으로 즉시 전송',
-    rcEmail: '✉️ 이메일 사본 받기',
-    hostH: 'Arthur Travel 방비엥 오피스',
-    hostP: 'Vang Vieng, Laos · WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 Arthur Travel 위치 보기',
-    btnChat: '💬 WhatsApp 문의'
-  },
-  lo: {
-    brandSub: 'ທົວວັງວຽງໂດຍກົງ · Vang Vieng',
-    navCta: 'ຈອງເລີຍ →',
-    heroPill: '✨ ບໍລິການທ້ອງຖິ່ນໂດຍກົງ · ຢືນຢັນການຈອງທັນທີ',
-    heroH: 'ສຳຜັດປະສົບການສຸດພິເສດທີ່ວັງວຽງ',
-    heroP: 'ພາຍເຮືອຄາຍັກແມ່ນ້ຳຊອງ, ຂຶ້ນບານລູນ ແລະ ພາຣາມໍເຕີ — ຄຳນວນລາຄາ ແລະ ຮັບໃບຢືນຢັນທັນທີ.',
-    hb: ['✓ ລາຄາໂດຍກົງບໍ່ຜ່ານນາຍໜ້າ', '🚐 ຮັບ-ສົ່ງໂຮງແຮມຟຣີ', '🎟️ ໃບຢືນຢັນອັດຕະໂນມັດ'],
-    heroCta: 'ກວດລາຄາ & ຈອງເລີຍ ↓',
-    secH: 'ກິດຈະກຳແນະນຳທີ່ວັງວຽງ',
-    secSub: 'ຮູບພາບຕົວຈິງ 100% · ຄຳນວນລາຄາຕາມຈຳນວນຄົນອັດຕະໂນມັດ',
-    btnSelect: 'ຈອງ →',
-    btnDetails: 'ລາຍລະອຽດ',
-    detHighlights: 'ລາຍລະອຽດ ແລະ ຈຸດເດັ່ນຂອງທົວ',
-    detIncluded: 'ສິ່ງທີ່ລວມຢູ່ໃນແພັກເກັດ',
-    detNotes: 'ຂໍ້ຄວນຮູ້ເພີ່ມເຕີມ',
-    detBook: 'ເລືອກທົວນີ້ & ຄຳນວນລາຄາ →',
-    tierHintAuto: 'ຄຳນວນລາຄາຫຼຸດຕາມຈຳນວນຄົນອັດຕະໂນມັດ',
-    tierHintFlat: 'ລາຄາມາດຕະຖານຕໍ່ຄົນ',
-    moreNote: '📌 ກິດຈະກຳອື່ນໆ (ບລູລາກູນ, ລອດຖ້ຳ) ຈະອັບເດດເພີ່ມເຕີມໃນໄວໆນີ້.',
-    bookH: 'ຈອງ ແລະ ອອກໃບຢືນຢັນການຈອງທັນທີ',
-    step1: '1. ເລືອກຈຳນວນຄົນ, ວັນທີ ແລະ ເວລາ',
-    step2: '2. ຂໍ້ມູນຜູ້ຈອງ & ໃບຢືນຢັນ',
-    lblPax: 'ຈຳນວນຜູ້ເດີນທາງ',
-    perPerson: 'ຄົນ',
-    weekdays: ['ຈ.', 'ອ.', 'ພ.', 'ພຫ.', 'ສ.', 'ສ.', 'ອາ.'],
-    monthNames: ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'],
-    lblAm: '☀️ ຮອບເຊົ້າ',
-    lblPm: '🌅 ຮອບບ່າຍ / ແລງ',
-    lblTourSel: 'ກິດຈະກຳທີ່ເລືອກ',
-    btnSwitch: '↑ ປ່ຽນກິດຈະກຳ',
-    lblName: 'ຊື່ ແລະ ນາມສະກຸນ',
-    lblHotel: 'ຊື່ໂຮງແຮມສຳລັບຮັບ-ສົ່ງ',
-    lblPhone: 'ເບີ WhatsApp / ໂທລະສັບ',
-    lblEmail: 'ອີເມວລູກຄ້າ (Email)',
-    emailPh: 'ຕົວຢ່າງ: guest@example.com',
-    lblPickupMap: 'ລິ້ງ Google Maps ຈຸດຮັບ-ສົ່ງ (ຖ້າມີ)',
-    mapPh: 'ວາງລິ້ງ Google Maps ຫຼື ກົດປຸ່ມ GPS',
-    btnGps: '📍 ໃຊ້ GPS',
-    btnGpsLoading: 'ກຳລັງຄົ້ນຫາ...',
-    btnGpsDone: '✓ ເພີ່ມພິກັດແລ້ວ',
-    mapHint: 'ຖ້າປະວ່າງ ລະບົບຈະສ້າງລິ້ງ Google Maps ຈາກຊື່ໂຮງແຮມໃຫ້ອັດຕະໂນມັດ.',
-    gpsErr: 'ບໍ່ສາມາດດຶງ GPS ໄດ້ ກະລຸນາວາງລິ້ງແຜນທີ່ ຫຼື ໃສ່ຊື່ໂຮງແຮມດ້ານເທິງ.',
-    lblPay: 'ວິທີການຊຳລະເງິນ',
-    payOpts: ['💵 ເງິນສົດ (ຈ່າຍທີ່ຫ້ອງການລ່ວງໜ້າ 1 ມື້)', '💳 ຈ່າຍຜ່ານບັດທີ່ຫ້ອງການລ່ວງໜ້າ 1 ມື້ (ມີຄ່າທຳນຽມທະນາຄານ)', '🔗 ລິ້ງຊຳລະເງິນອອນລາຍ Loca Pay'],
-    ppCash: '💵 ເງິນສົດ (ລ່ວງໜ້າ 1 ມື້)',
-    ppCard: '💳 ບັດ (ມີຄ່າທຳນຽມ)',
-    ppLoca: '🔗 ລິ້ງ Loca Pay ↗',
-    cardFeeNote: '⚠️ ໝາຍເຫດ: ຈ່າຍເງິນສົດ/ບັດທີ່ຫ້ອງການລ່ວງໜ້າ 1 ມື້ກ່ອນມື້ກິດຈະກຳ (ຈ່າຍຜ່ານບັດມີຄ່າທຳນຽມທະນາຄານ) ຫຼື ຈ່າຍອອນລາຍຜ່ານ Loca Pay.',
-    weightH: '⚖️ ນ້ຳໜັກຜູ້ໂດຍສານແຕ່ລະຄົນ (kg)',
-    weightSub: 'ຈຳເປັນສຳລັບຄວາມປອດໄພໃນການບິນບານລູນ ແລະ ພາຣາມໍເຕີ',
-    paxWeightLbl: 'ຜູ້ໂດຍສານ',
-    weightPh: 'ຕົວຢ່າງ 65',
-    btnGen: '🎟️ ສ້າງໃບຢືນຢັນ & ສົ່ງການຈອງ',
-    rcBadge: '✓ ໃບຢືນຢັນການຈອງພ້ອມສົ່ງແລ້ວ',
-    rcWa: '💬 ສົ່ງຜ່ານ WhatsApp ດຽວນີ້',
-    rcEmail: '✉️ ສົ່ງສຳເນົາທາງອີເມວ',
-    hostH: 'ຫ້ອງການ Arthur Travel · ວັງວຽງ',
-    hostP: 'Vang Vieng, Laos · WhatsApp: +856 20 29 290 245',
-    btnMap: '📍 ແຜນທີ່ Arthur Travel',
-    btnChat: '💬 ແຊັດ WhatsApp'
   }
 };
 
@@ -1205,7 +1430,6 @@ function changePax(delta) {
 function formatMonthTitle(cm, lang) {
   const mName = UI[lang].monthNames[cm.month0];
   if (lang === 'zh') return `${cm.year}年 ${mName}`;
-  if (lang === 'ko') return `${cm.year}년 ${mName}`;
   return `${mName} ${cm.year}`;
 }
 
@@ -1249,10 +1473,40 @@ function selectSlot(sl) {
   document.getElementById('slot-pm').classList.toggle('active', sl === 'pm');
 }
 
-function setLang(code, btn) {
+const LANG_META = [
+  { code: 'en', label: 'English', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><g fill="#b22234"><rect y="0" width="24" height="1.3"/><rect y="2.6" width="24" height="1.3"/><rect y="5.2" width="24" height="1.3"/><rect y="7.8" width="24" height="1.3"/><rect y="10.4" width="24" height="1.3"/><rect y="13" width="24" height="1.3"/><rect y="14.7" width="24" height="1.3"/></g><rect width="10.5" height="8.5" fill="#3c3b6e"/></svg>' },
+  { code: 'fr', label: 'Français', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ed2939"/></svg>' },
+  { code: 'de', label: 'Deutsch', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.4" fill="#000"/><rect y="5.3" width="24" height="5.4" fill="#dd0000"/><rect y="10.6" width="24" height="5.4" fill="#ffce00"/></svg>' },
+  { code: 'hi', label: 'हिन्दी', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.4" fill="#ff9933"/><rect y="5.3" width="24" height="5.4" fill="#fff"/><rect y="10.6" width="24" height="5.4" fill="#138808"/><circle cx="12" cy="8" r="2" fill="none" stroke="#000080" stroke-width="0.7"/></svg>' },
+  { code: 'ru', label: 'Русский', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.4" fill="#fff"/><rect y="5.3" width="24" height="5.4" fill="#0039a6"/><rect y="10.6" width="24" height="5.4" fill="#d52b1e"/></svg>' },
+  { code: 'zh', label: '中文（中国）', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#de2910"/><polygon points="4.5,2.2 5.2,4.3 7.4,4.3 5.6,5.6 6.3,7.7 4.5,6.4 2.7,7.7 3.4,5.6 1.6,4.3 3.8,4.3" fill="#ffde00"/></svg>' }
+];
+
+function renderLangMenu() {
+  const cur = LANG_META.find(m => m.code === curLang) || LANG_META[0];
+  document.getElementById('cur-flag').innerHTML = cur.flag;
+  document.getElementById('cur-lang-name').textContent = cur.label;
+  document.getElementById('lang-menu').innerHTML = LANG_META.map(m => `
+    <button type="button" class="lang-opt ${m.code === curLang ? 'active' : ''}" onclick="setLang('${m.code}')">
+      ${m.flag}<span>${m.label}</span>
+    </button>
+  `).join('');
+}
+
+function toggleLangMenu() {
+  document.getElementById('lang-wrap').classList.toggle('open');
+}
+
+document.addEventListener('click', ev => {
+  if (!ev.target.closest('#lang-wrap')) {
+    document.getElementById('lang-wrap').classList.remove('open');
+  }
+});
+
+function setLang(code) {
   curLang = code;
-  document.querySelectorAll('.lp').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  document.getElementById('lang-wrap').classList.remove('open');
+  renderLangMenu();
   const u = UI[code];
   document.getElementById('brand-sub').textContent = u.brandSub;
   document.getElementById('nav-cta').textContent = u.navCta;
@@ -1453,6 +1707,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDetails();
 });
 
+renderLangMenu();
 renderPaymentOptions();
 renderTours();
 renderCalendar();
