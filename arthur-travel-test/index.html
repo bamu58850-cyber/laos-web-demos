@@ -328,6 +328,20 @@
   .loc-btn:hover { background: var(--olive); color: var(--cream); }
   .loc-btn:disabled { opacity: 0.6; cursor: wait; }
   .loc-hint { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .travel-box {
+    background: var(--cream); border: 1px solid #DFD9CC; border-radius: 10px;
+    padding: 10px 11px; margin-bottom: 12px;
+  }
+  .travel-head {
+    font-size: 11.5px; font-weight: 800; color: var(--olive); margin-bottom: 8px;
+  }
+  .travel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .travel-grid { grid-template-columns: 1fr; } }
+  .train-fields {
+    display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #D5CFC0;
+  }
+  .train-fields.open { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .train-fields.open { grid-template-columns: 1fr; } }
   .pay-info-box {
     background: var(--cream); border: 1px dashed var(--gold); border-radius: 10px;
     padding: 9px 11px; margin-bottom: 12px; font-size: 11.5px; color: var(--ink);
@@ -575,6 +589,31 @@
               <button type="button" class="loc-btn" id="btn-gps" onclick="fillCurrentLocation()">📍 Use GPS</button>
             </div>
             <div class="loc-hint" id="lbl-map-hint">Leave blank to auto-create a Google Maps link from your hotel name.</div>
+          </div>
+          <div class="fg fg-full">
+            <div class="travel-box">
+              <div class="travel-head" id="lbl-travel-h">🚆 Arrival &amp; Departure Info (Optional)</div>
+              <div class="travel-grid">
+                <div>
+                  <label id="lbl-arr-mode">Arriving in Vang Vieng By</label>
+                  <select id="sel-arr-mode" onchange="toggleTrainFields()"></select>
+                </div>
+                <div>
+                  <label id="lbl-dep-info">Departure Date / Method</label>
+                  <input type="text" id="in-dep-info" placeholder="e.g. Dec 19, 14:00 Train">
+                </div>
+              </div>
+              <div class="train-fields" id="train-fields">
+                <div>
+                  <label id="lbl-train-no">Train Number</label>
+                  <input type="text" id="in-train-no" placeholder="e.g. C82 / K12">
+                </div>
+                <div>
+                  <label id="lbl-train-time">Train Arrival Date &amp; Time</label>
+                  <input type="text" id="in-train-time" placeholder="e.g. Dec 17, 10:30 AM">
+                </div>
+              </div>
+            </div>
           </div>
           <div class="fg fg-full">
             <label id="lbl-pay">Preferred Payment Method</label>
@@ -1036,7 +1075,16 @@ const UI = {
     btnMap: '📍 Arthur Travel Map',
     btnChat: '💬 Chat on WhatsApp',
     grTop: 'EXCELLENT',
-    grSub: 'Read our verified Google reviews ↗'
+    grSub: 'Read our verified Google reviews ↗',
+    travelH: '🚆 Arrival & Departure Info (Optional)',
+    lblArrMode: 'Arriving in Vang Vieng By',
+    arrOpts: ['Not specified', '🚆 By Train (Laos-China Railway)', '🚐 By Minivan / Bus', '🚗 Private Car / Already in Vang Vieng'],
+    lblDepInfo: 'Departure Date / Method',
+    depPh: 'e.g. Dec 19, 14:00 Train',
+    lblTrainNo: 'Train Number',
+    trainNoPh: 'e.g. C82 / K12',
+    lblTrainTime: 'Train Arrival Date & Time',
+    trainTimePh: 'e.g. Dec 17, 10:30 AM'
   },
   fr: {
     brandSub: 'Excursions & Vols Officiels · Vang Vieng',
@@ -1099,7 +1147,16 @@ const UI = {
     btnMap: '📍 Carte Arthur Travel',
     btnChat: '💬 Discuter sur WhatsApp',
     grTop: 'EXCELLENT',
-    grSub: 'Voir nos avis vérifiés sur Google ↗'
+    grSub: 'Voir nos avis vérifiés sur Google ↗',
+    travelH: '🚆 Arrivée & Départ de Vang Vieng (Optionnel)',
+    lblArrMode: 'Moyen d’arrivée',
+    arrOpts: ['Non précisé', '🚆 En train (Laos-Chine)', '🚐 En minivan / bus', '🚗 Voiture privée / Déjà sur place'],
+    lblDepInfo: 'Date / moyen de départ',
+    depPh: 'ex. 19 déc., 14h00 train',
+    lblTrainNo: 'Numéro de train',
+    trainNoPh: 'ex. C82 / K12',
+    lblTrainTime: 'Date & heure d’arrivée du train',
+    trainTimePh: 'ex. 17 déc., 10h30'
   },
   de: {
     brandSub: 'Offizielle Touren & Flüge · Vang Vieng',
@@ -1162,7 +1219,16 @@ const UI = {
     btnMap: '📍 Arthur Travel Karte',
     btnChat: '💬 WhatsApp-Chat',
     grTop: 'AUSGEZEICHNET',
-    grSub: 'Unsere verifizierten Google-Bewertungen lesen ↗'
+    grSub: 'Unsere verifizierten Google-Bewertungen lesen ↗',
+    travelH: '🚆 An- & Abreise nach Vang Vieng (Optional)',
+    lblArrMode: 'Anreise mit',
+    arrOpts: ['Keine Angabe', '🚆 Mit dem Zug (Laos-China Railway)', '🚐 Mit Minivan / Bus', '🚗 Privatwagen / Bereits vor Ort'],
+    lblDepInfo: 'Abreisedatum / Verkehrsmittel',
+    depPh: 'z. B. 19. Dez., 14:00 Zug',
+    lblTrainNo: 'Zugnummer',
+    trainNoPh: 'z. B. C82 / K12',
+    lblTrainTime: 'Ankunftszeit des Zuges',
+    trainTimePh: 'z. B. 17. Dez., 10:30 Uhr'
   },
   hi: {
     brandSub: 'आधिकारिक टूर और उड़ानें · वांग विएंग',
@@ -1225,7 +1291,16 @@ const UI = {
     btnMap: '📍 Arthur Travel मैप',
     btnChat: '💬 WhatsApp चैट',
     grTop: 'EXCELLENT',
-    grSub: 'हमारे सत्यापित Google रिव्यू पढ़ें ↗'
+    grSub: 'हमारे सत्यापित Google रिव्यू पढ़ें ↗',
+    travelH: '🚆 आगमन और प्रस्थान जानकारी (वैकल्पिक)',
+    lblArrMode: 'वांग विएंग कैसे पहुँच रहे हैं',
+    arrOpts: ['नहीं बताया गया', '🚆 ट्रेन द्वारा (लाओस-चाइना रेलवे)', '🚐 मिनीवैन / बस द्वारा', '🚗 प्राइवेट कार / पहले से वांग विएंग में'],
+    lblDepInfo: 'प्रस्थान तारीख / माध्यम',
+    depPh: 'जैसे: 19 Dec, 14:00 ट्रेन',
+    lblTrainNo: 'ट्रेन नंबर',
+    trainNoPh: 'जैसे: C82 / K12',
+    lblTrainTime: 'ट्रेन आगमन तारीख और समय',
+    trainTimePh: 'जैसे: 17 Dec, 10:30 AM'
   },
   ru: {
     brandSub: 'Официальные туры и полёты · Ванг Вьенг',
@@ -1288,7 +1363,16 @@ const UI = {
     btnMap: '📍 Карта Arthur Travel',
     btnChat: '💬 Чат в WhatsApp',
     grTop: 'ОТЛИЧНО',
-    grSub: 'Читать наши отзывы в Google ↗'
+    grSub: 'Читать наши отзывы в Google ↗',
+    travelH: '🚆 Прибытие и отъезд из Ванг Вьенга (Необязательно)',
+    lblArrMode: 'Способ прибытия',
+    arrOpts: ['Не указано', '🚆 На поезде (Ж/Д Лаос-Китай)', '🚐 На минивэне / автобусе', '🚗 Личное авто / Уже в Ванг Вьенге'],
+    lblDepInfo: 'Дата и способ отъезда',
+    depPh: 'напр. 19 дек., 14:00 поезд',
+    lblTrainNo: 'Номер поезда',
+    trainNoPh: 'напр. C82 / K12',
+    lblTrainTime: 'Дата и время прибытия поезда',
+    trainTimePh: 'напр. 17 дек., 10:30'
   },
   zh: {
     brandSub: '万荣当地直营体验 · Arthur Travel',
@@ -1351,7 +1435,16 @@ const UI = {
     btnMap: '📍 Arthur Travel 地图定位',
     btnChat: '💬 联系客服咨询',
     grTop: 'EXCELLENT · 好评认证',
-    grSub: '点击查看 Google 真实游客好评 ↗'
+    grSub: '点击查看 Google 真实游客好评 ↗',
+    travelH: '🚆 抵达与离开万荣信息（选填）',
+    lblArrMode: '抵达万荣交通方式',
+    arrOpts: ['暂不填写', '🚆 乘坐火车（中老铁路）', '🚐 大巴 / 拼车', '🚗 包车 / 已在万荣'],
+    lblDepInfo: '离开日期 / 交通方式',
+    depPh: '例如：12月19日 14:00 火车',
+    lblTrainNo: '火车车次',
+    trainNoPh: '例如：C82 / K12',
+    lblTrainTime: '火车到达日期与时间',
+    trainTimePh: '例如：12月17日 10:30'
   }
 };
 
@@ -1616,6 +1709,15 @@ function setLang(code) {
   document.getElementById('btn-chat').textContent = u.btnChat;
   document.getElementById('gr-top').textContent = u.grTop;
   document.getElementById('gr-sub').innerHTML = `<u>${esc(u.grSub)}</u>`;
+  document.getElementById('lbl-travel-h').textContent = u.travelH;
+  document.getElementById('lbl-arr-mode').textContent = u.lblArrMode;
+  document.getElementById('lbl-dep-info').textContent = u.lblDepInfo;
+  document.getElementById('in-dep-info').placeholder = u.depPh;
+  document.getElementById('lbl-train-no').textContent = u.lblTrainNo;
+  document.getElementById('in-train-no').placeholder = u.trainNoPh;
+  document.getElementById('lbl-train-time').textContent = u.lblTrainTime;
+  document.getElementById('in-train-time').placeholder = u.trainTimePh;
+  renderArrivalOptions();
   renderTours();
   renderCalendar();
 }
@@ -1660,6 +1762,26 @@ function resolvePickupMapUrl(rawMap, rawHotel) {
   return 'https://maps.app.goo.gl/g7V8pXY57Fjdqbk89?g_st=ac';
 }
 
+const ARR_MODES_EN = [
+  '',
+  'By Train (Laos-China Railway)',
+  'By Minivan / Bus',
+  'Private Car / Already in Vang Vieng'
+];
+
+function renderArrivalOptions() {
+  const sel = document.getElementById('sel-arr-mode');
+  const prev = Math.max(0, sel.selectedIndex);
+  sel.innerHTML = UI[curLang].arrOpts.map((txt, i) => `<option value="${i}">${esc(txt)}</option>`).join('');
+  sel.selectedIndex = prev < UI[curLang].arrOpts.length ? prev : 0;
+  toggleTrainFields();
+}
+
+function toggleTrainFields() {
+  const idx = Math.max(0, document.getElementById('sel-arr-mode').selectedIndex);
+  document.getElementById('train-fields').classList.toggle('open', idx === 1);
+}
+
 const PAY_METHODS_EN = [
   'Cash (Pay at Office 1 Day Prior to Activity)',
   'Card at Office 1 Day Prior (Bank fee applies)',
@@ -1688,6 +1810,15 @@ function generateReceipt() {
   const payIdx = Math.max(0, document.getElementById('sel-pay').selectedIndex);
   const payLabelLocal = UI[curLang].payOpts[payIdx] || UI[curLang].payOpts[0];
   const payLabelEn = PAY_METHODS_EN[payIdx] || PAY_METHODS_EN[0];
+  const arrIdx = Math.max(0, document.getElementById('sel-arr-mode').selectedIndex);
+  const arrEn = ARR_MODES_EN[arrIdx] || '';
+  const arrLocal = arrIdx > 0 ? (UI[curLang].arrOpts[arrIdx] || '') : '';
+  const trainNo = document.getElementById('in-train-no').value.trim();
+  const trainTime = document.getElementById('in-train-time').value.trim();
+  const depInfo = document.getElementById('in-dep-info').value.trim();
+  const trainNote = (arrIdx === 1 && (trainNo || trainTime))
+    ? `${trainNo ? 'Train ' + trainNo : ''}${trainNo && trainTime ? ' · ' : ''}${trainTime ? 'Arr ' + trainTime : ''}`
+    : '';
   const ref = `AT-${cm.year}${String(curDay).padStart(2,'0')}-${Math.floor(100 + Math.random()*899)}`;
   const dateStr = `${cm.mShort} ${curDay}, ${cm.year}`;
 
@@ -1712,6 +1843,8 @@ function generateReceipt() {
     <div><strong>Guest Name:</strong> ${esc(gName)} · <strong>Contact:</strong> ${esc(phone)}</div>
     <div><strong>Guest Email:</strong> ${esc(gEmail)}</div>
     <div><strong>Pickup Point:</strong> ${esc(hotel)} · <a href="${esc(pickupMapUrl)}" target="_blank" rel="noopener" style="color:#2E6F40;font-weight:800;">📍 Open Map ↗</a></div>
+    ${arrLocal ? `<div><strong>Arrival:</strong> ${esc(arrLocal)}${trainNote ? ' (' + esc(trainNote) + ')' : ''}</div>` : ''}
+    ${depInfo ? `<div><strong>Departure:</strong> ${esc(depInfo)}</div>` : ''}
   `;
 
   lastBookingText = [
@@ -1725,6 +1858,8 @@ function generateReceipt() {
     `- Guest Email: ${gEmail}`,
     `- Pickup Hotel: ${hotel}`,
     `- Pickup Map: ${pickupMapUrl}`,
+    arrEn ? `- Arrival: ${arrEn}${trainNote ? ' (' + trainNote + ')' : ''}` : null,
+    depInfo ? `- Departure: ${depInfo}` : null,
     `- Contact: ${phone}`
   ].filter(Boolean).join('\n');
 
@@ -1776,6 +1911,7 @@ document.addEventListener('keydown', e => {
 });
 
 renderLangMenu();
+renderArrivalOptions();
 renderPaymentOptions();
 renderTours();
 renderCalendar();
