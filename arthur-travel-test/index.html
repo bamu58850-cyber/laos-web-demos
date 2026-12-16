@@ -204,22 +204,29 @@
   .modal-backdrop {
     display: none; position: fixed; inset: 0; z-index: 120;
     background: rgba(20, 23, 14, 0.65); backdrop-filter: blur(4px);
-    align-items: center; justify-content: center; padding: 16px;
+    align-items: center; justify-content: center; padding: 14px;
+    overscroll-behavior: contain;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
-    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    width: 100%; max-width: 560px; max-height: 86dvh; max-height: 86vh;
+    display: flex; flex-direction: column; overflow: hidden;
     background: var(--cream); border: 2px solid var(--gold); border-radius: 18px;
     box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35); position: relative;
   }
-  .modal-hero { position: relative; height: 210px; background: #E4DFD1; }
+  .modal-hero { position: relative; height: 195px; background: #E4DFD1; flex-shrink: 0; }
   .modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .modal-close {
     position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
     border: 1.5px solid var(--gold); background: rgba(34, 37, 26, 0.85); color: #fff;
-    font-size: 16px; font-weight: 900; cursor: pointer;
+    font-size: 16px; font-weight: 900; cursor: pointer; z-index: 5;
   }
-  .modal-body { padding: 16px 18px 20px; }
+  .modal-body {
+    padding: 15px 17px 18px; flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain; touch-action: pan-y;
+  }
+  body.modal-open { overflow: hidden; }
   .modal-pill {
     display: inline-block; background: var(--sand); color: var(--bronze);
     border: 1px solid var(--gold); font-size: 11px; font-weight: 800;
@@ -376,19 +383,20 @@
   .terms-err { display: none; font-size: 11.5px; color: #B91C1C; font-weight: 800; margin: 6px 0 0 26px; }
   .terms-consent.warn .terms-err { display: block; }
   .terms-modal-head {
-    background: var(--olive); color: var(--cream); padding: 10px 42px 10px 14px;
-    border-bottom: 2px solid var(--gold); position: relative;
+    background: var(--olive); color: var(--cream); padding: 14px 48px 12px 16px;
+    border-bottom: 2px solid var(--gold); position: relative; flex-shrink: 0;
   }
-  .terms-modal-head h3 { margin: 0; font-size: 15.5px; color: #FAF8F3; line-height: 1.2; }
-  #terms-modal { padding: 8px; }
-  #terms-modal .modal-card { max-width: 720px; max-height: 94vh; }
-  #terms-modal .modal-close { top: 6px; right: 8px; width: 28px; height: 28px; font-size: 14px; }
-  #terms-modal .modal-body { padding: 9px 11px 11px; }
-  #terms-modal .modal-sec { padding: 7px 10px; margin-bottom: 6px; border-radius: 8px; }
-  #terms-modal .modal-sec h4 { margin: 0 0 3px; font-size: 11.5px; }
-  #terms-modal .modal-sec ul { padding-left: 15px; font-size: 11px; line-height: 1.36; }
-  #terms-modal .modal-sec li { margin-bottom: 2px; }
-  #terms-modal .modal-book-btn { margin-top: 4px; padding: 9px; font-size: 13px; }
+  .terms-modal-head h3 { margin: 0; font-size: 17px; color: #FAF8F3; line-height: 1.25; }
+  .terms-modal-head p { margin: 3px 0 0; font-size: 11.5px; color: #E8D5A8; }
+  .terms-modal-foot {
+    padding: 10px 15px 14px; background: var(--cream);
+    border-top: 1px solid var(--border); flex-shrink: 0;
+  }
+  #terms-modal .modal-card { max-width: 620px; }
+  #terms-modal .modal-sec h4 { font-size: 13px; margin-bottom: 6px; }
+  #terms-modal .modal-sec ul { font-size: 13px; line-height: 1.58; }
+  #terms-modal .modal-sec li { margin-bottom: 5px; }
+  #terms-modal .modal-book-btn { margin-top: 0; }
   .weight-box {
     display: none; background: var(--sand); border: 1.5px solid #D4C5AE;
     border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
@@ -763,9 +771,13 @@
   <div class="modal-card" role="dialog" aria-modal="true">
     <div class="terms-modal-head">
       <h3 class="serif" id="tm-title">Terms &amp; Conditions · Arthur Travel</h3>
+      <p id="tm-sub">Scroll to read all terms carefully before booking</p>
       <button class="modal-close" type="button" onclick="closeTermsModal()" aria-label="Close">✕</button>
     </div>
     <div class="modal-body" id="tm-body"></div>
+    <div class="terms-modal-foot">
+      <button class="modal-book-btn" type="button" id="tm-agree-btn" onclick="acceptTermsFromModal()">✓ I Have Read &amp; Agree to These Terms</button>
+    </div>
   </div>
 </div>
 
@@ -1976,18 +1988,23 @@ function clearTermsWarn() {
 function openTermsModal() {
   const u = UI[curLang];
   document.getElementById('tm-title').textContent = u.tmTitle;
-  const bodyHtml = u.tmSections.map(sec => `
+  document.getElementById('tm-sub').textContent = u.tmSub;
+  document.getElementById('tm-agree-btn').textContent = u.tmAgreeBtn;
+  const bodyEl = document.getElementById('tm-body');
+  bodyEl.innerHTML = u.tmSections.map(sec => `
     <div class="modal-sec">
       <h4>${esc(sec.h)}</h4>
       <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
     </div>
-  `).join('') + `<button class="modal-book-btn" type="button" onclick="acceptTermsFromModal()">${esc(u.tmAgreeBtn)}</button>`;
-  document.getElementById('tm-body').innerHTML = bodyHtml;
+  `).join('');
+  bodyEl.scrollTop = 0;
+  document.body.classList.add('modal-open');
   document.getElementById('terms-modal').classList.add('open');
 }
 
 function closeTermsModal() {
   document.getElementById('terms-modal').classList.remove('open');
+  document.body.classList.remove('modal-open');
 }
 
 function acceptTermsFromModal() {
@@ -2103,11 +2120,13 @@ function openDetails(idx) {
   document.getElementById('md-ul-inc').innerHTML = t.details.inc[curLang].map(x => `<li>${esc(x)}</li>`).join('');
   document.getElementById('md-ul-note').innerHTML = t.details.note[curLang].map(x => `<li>${esc(x)}</li>`).join('');
   document.getElementById('md-book-btn').textContent = u.detBook;
+  document.body.classList.add('modal-open');
   document.getElementById('tour-modal').classList.add('open');
 }
 
 function closeDetails() {
   document.getElementById('tour-modal').classList.remove('open');
+  document.body.classList.remove('modal-open');
 }
 
 function bookFromModal() {
