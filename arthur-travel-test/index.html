@@ -76,7 +76,15 @@
     background: #fff; border: 1.5px solid var(--gold); border-radius: 12px; padding: 6px;
     box-shadow: 0 14px 32px rgba(34, 37, 26, 0.18); z-index: 95;
   }
+  .lang-menu::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px;
+  }
   .lang-wrap.open .lang-menu { display: block; }
+  @media (hover: hover) and (pointer: fine) {
+    .lang-wrap:hover .lang-menu { display: block; }
+    .lang-wrap:hover .lang-caret { transform: rotate(180deg); }
+    .lang-wrap:hover .lang-trigger { border-color: var(--gold); background: var(--cream); }
+  }
   .lang-opt {
     display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
     border: none; background: transparent; color: var(--ink);
