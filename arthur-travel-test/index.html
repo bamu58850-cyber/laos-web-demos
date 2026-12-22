@@ -6,17 +6,17 @@
 <title>Arthur Travel · Vang Vieng Boutique Tours &amp; Flights</title>
 <style>
   :root {
-    --olive: #333623;
-    --olive-dark: #22251A;
-    --cream: #FAF8F3;
-    --cream-bg: #F4F1EA;
-    --sand: #EAE4D6;
-    --gold: #B08D57;
-    --gold-light: #D4B483;
-    --bronze: #784E36;
-    --ink: #22251A;
-    --muted: #5C5B52;
-    --border: #DFD9CC;
+    --olive: #1F4E3D;
+    --olive-dark: #143529;
+    --cream: #FBF9F4;
+    --cream-bg: #F5F1E8;
+    --sand: #ECE5D5;
+    --gold: #C5A467;
+    --gold-light: #D9C08B;
+    --bronze: #7A633C;
+    --ink: #162922;
+    --muted: #4E5E57;
+    --border: #D8D1C2;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--cream-bg); color: var(--ink); overflow-x: hidden; scroll-behavior: smooth; }
@@ -27,7 +27,7 @@
   .serif { font-family: "Georgia", "Times New Roman", "Noto Serif SC", "Songti SC", serif; }
 
   .preview-bar {
-    background: linear-gradient(90deg, #22251A, #333623, #5C3D24);
+    background: linear-gradient(90deg, #143529, #1F4E3D, #3A5A48);
     color: #F3E5CA;
     text-align: center;
     padding: 7px 14px;
@@ -41,11 +41,11 @@
 
   .site-nav {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(250, 248, 243, 0.96);
+    background: rgba(251, 249, 244, 0.96);
     backdrop-filter: blur(8px);
     border-bottom: 2px solid var(--gold);
     padding: 10px 20px;
-    box-shadow: 0 3px 14px rgba(51, 54, 35, 0.08);
+    box-shadow: 0 3px 14px rgba(31, 78, 61, 0.08);
   }
   .nav-inner {
     max-width: 1120px; margin: 0 auto;
@@ -54,7 +54,7 @@
   .brand-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; }
   .logo-img {
     height: 44px; width: auto; border-radius: 7px; border: 1.5px solid var(--gold);
-    display: block; box-shadow: 0 2px 10px rgba(51, 54, 35, 0.14); flex-shrink: 0;
+    display: block; box-shadow: 0 2px 10px rgba(31, 78, 61, 0.14); flex-shrink: 0;
   }
   .brand-meta strong { display: block; font-size: 15.5px; color: var(--olive); font-weight: 800; line-height: 1.15; }
   .brand-meta span { display: block; font-size: 11px; color: var(--bronze); font-weight: 700; }
@@ -66,7 +66,7 @@
     border: 1.5px solid #D5CFC0; background: #fff; color: var(--olive);
     padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     cursor: pointer; transition: all .16s; white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(51, 54, 35, 0.06);
+    box-shadow: 0 2px 6px rgba(31, 78, 61, 0.06);
   }
   .lang-trigger:hover, .lang-wrap.open .lang-trigger { border-color: var(--gold); background: var(--cream); }
   .lang-caret { font-size: 10px; color: var(--bronze); transition: transform .16s; }
@@ -74,7 +74,7 @@
   .lang-menu {
     display: none; position: absolute; right: 0; top: calc(100% + 7px); min-width: 172px;
     background: #fff; border: 1.5px solid var(--gold); border-radius: 12px; padding: 6px;
-    box-shadow: 0 14px 32px rgba(34, 37, 26, 0.18); z-index: 95;
+    box-shadow: 0 14px 32px rgba(20, 53, 41, 0.18); z-index: 95;
   }
   .lang-menu::before {
     content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px;
@@ -130,7 +130,7 @@
     color: #FFFFFF; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.68), 0 1px 4px rgba(0, 0, 0, 0.78);
   }
   .hero p {
-    margin: 0 0 15px; font-size: 14.5px; color: #FAF8F3; font-weight: 600;
+    margin: 0 0 15px; font-size: 14.5px; color: #FBF9F4; font-weight: 600;
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85);
   }
   .hero-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
@@ -147,7 +147,7 @@
     .hero p { font-size: 13px; }
   }
   .hero-cta {
-    display: inline-block; background: linear-gradient(135deg, #B08D57, #8E6A38); color: #fff;
+    display: inline-block; background: linear-gradient(135deg, #C5A467, #8E6A38); color: #fff;
     text-decoration: none; padding: 10px 22px; border-radius: 999px; font-weight: 800; font-size: 13.5px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
@@ -162,7 +162,7 @@
 
   .tour-card {
     background: var(--cream); border: 1.5px solid var(--border); border-radius: 14px;
-    overflow: hidden; box-shadow: 0 8px 20px rgba(51, 54, 35, 0.07);
+    overflow: hidden; box-shadow: 0 8px 20px rgba(31, 78, 61, 0.07);
     display: flex; flex-direction: column; transition: transform .15s, border-color .15s, box-shadow .15s;
     cursor: pointer;
   }
@@ -171,7 +171,7 @@
   .tc-media { position: relative; height: 215px; background: #E4DFD1; overflow: hidden; }
   .tc-media img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
   .tc-badge {
-    position: absolute; top: 10px; left: 10px; background: rgba(34, 37, 26, 0.86); color: #F3E5CA;
+    position: absolute; top: 10px; left: 10px; background: rgba(20, 53, 41, 0.86); color: #F3E5CA;
     border: 1px solid var(--gold); font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
   }
   .tc-body { padding: 14px 15px 15px; flex: 1; display: flex; flex-direction: column; }
@@ -278,20 +278,20 @@
   .lb-cap { color: #F7F4EB; font-size: 14px; font-weight: 700; text-align: center; }
   .lb-close {
     position: fixed; top: 16px; right: 18px; width: 38px; height: 38px; border-radius: 50%;
-    border: 1.5px solid var(--gold); background: rgba(34, 37, 26, 0.9); color: #fff;
+    border: 1.5px solid var(--gold); background: rgba(20, 53, 41, 0.9); color: #fff;
     font-size: 18px; font-weight: 900; cursor: pointer; z-index: 125;
   }
   .lb-nav {
     position: fixed; top: 50%; transform: translateY(-50%); width: 42px; height: 42px;
     border-radius: 50%; border: 1.5px solid rgba(203, 181, 130, 0.85);
-    background: rgba(34, 37, 26, 0.85); color: #fff; font-size: 22px; font-weight: 800;
+    background: rgba(20, 53, 41, 0.85); color: #fff; font-size: 22px; font-weight: 800;
     cursor: pointer; z-index: 125; display: flex; align-items: center; justify-content: center;
   }
   .lb-prev { left: 14px; }
   .lb-next { right: 14px; }
   .modal-close {
     position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1.5px solid var(--gold); background: rgba(34, 37, 26, 0.85); color: #fff;
+    border: 1.5px solid var(--gold); background: rgba(20, 53, 41, 0.85); color: #fff;
     font-size: 16px; font-weight: 900; cursor: pointer; z-index: 5;
   }
   .modal-body {
@@ -312,7 +312,7 @@
     padding: 10px 12px; margin-bottom: 9px;
   }
   .modal-sec h4 { margin: 0 0 5px; font-size: 12.5px; color: var(--olive); font-weight: 800; }
-  .modal-sec ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #333623; line-height: 1.55; }
+  .modal-sec ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #1F4E3D; line-height: 1.55; }
   .modal-book-btn {
     width: 100%; margin-top: 6px; background: var(--olive); color: var(--cream);
     border: 1.5px solid var(--gold); border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 900; cursor: pointer;
@@ -326,7 +326,7 @@
 
   .book-shell {
     background: var(--cream); border: 2px solid var(--gold); border-radius: 16px;
-    padding: 20px; box-shadow: 0 12px 30px rgba(51, 54, 35, 0.09); margin-bottom: 22px;
+    padding: 20px; box-shadow: 0 12px 30px rgba(31, 78, 61, 0.09); margin-bottom: 22px;
   }
   .book-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
   .book-top h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--olive); }
@@ -358,14 +358,14 @@
   .pax-btn {
     width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--olive);
     background: var(--olive); color: var(--cream); font-size: 18px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 2px 6px rgba(51, 54, 35, 0.2);
+    box-shadow: 0 2px 6px rgba(31, 78, 61, 0.2);
   }
   .pax-btn:hover { background: var(--olive-dark); }
   .pax-val {
     min-width: 44px; height: 34px; line-height: 30px; text-align: center;
     font-size: 18px; font-weight: 900; color: var(--olive);
     background: #fff; border: 2px solid var(--gold); border-radius: 9px;
-    box-shadow: inset 0 1px 3px rgba(51, 54, 35, 0.08);
+    box-shadow: inset 0 1px 3px rgba(31, 78, 61, 0.08);
   }
   .price-live { text-align: right; }
   .price-live strong { display: block; font-size: 20px; font-weight: 900; color: var(--bronze); line-height: 1.1; }
@@ -409,7 +409,7 @@
   .loc-btn:disabled { opacity: 0.6; cursor: wait; }
   .loc-hint { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
   .travel-box {
-    background: var(--cream); border: 1px solid #DFD9CC; border-radius: 10px;
+    background: var(--cream); border: 1px solid #D8D1C2; border-radius: 10px;
     padding: 10px 11px; margin-bottom: 12px;
   }
   .travel-head {
@@ -459,7 +459,7 @@
     background: var(--olive); color: var(--cream); padding: 14px 48px 12px 16px;
     border-bottom: 2px solid var(--gold); position: relative; flex-shrink: 0;
   }
-  .terms-modal-head h3 { margin: 0; font-size: 17px; color: #FAF8F3; line-height: 1.25; }
+  .terms-modal-head h3 { margin: 0; font-size: 17px; color: #FBF9F4; line-height: 1.25; }
   .terms-modal-head p { margin: 3px 0 0; font-size: 11.5px; color: #E8D5A8; }
   .terms-modal-foot {
     padding: 10px 15px 14px; background: var(--cream);
@@ -471,13 +471,13 @@
   #terms-modal .modal-sec li { margin-bottom: 5px; }
   #terms-modal .modal-book-btn { margin-top: 0; }
   .tm-full-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; margin-bottom: 10px; }
-  .tm-full-box h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--olive); font-weight: 900; border-bottom: 1px solid #EAE4D6; padding-bottom: 4px; }
+  .tm-full-box h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--olive); font-weight: 900; border-bottom: 1px solid #ECE5D5; padding-bottom: 4px; }
   .tm-full-box h5 { margin: 9px 0 4px; font-size: 12.5px; color: var(--bronze); font-weight: 800; }
   .tm-full-box p { margin: 0 0 6px; font-size: 12.5px; color: #2C2E20; line-height: 1.55; }
   .tm-full-box ul { margin: 0 0 7px; padding-left: 18px; font-size: 12.5px; color: #2C2E20; line-height: 1.52; }
   .tm-full-box li { margin-bottom: 3px; }
   .tm-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 9px; font-size: 12px; }
-  .tm-tbl th, .tm-tbl td { border: 1px solid #DFD9CC; padding: 5px 8px; text-align: left; }
+  .tm-tbl th, .tm-tbl td { border: 1px solid #D8D1C2; padding: 5px 8px; text-align: left; }
   .tm-tbl th { background: var(--sand); color: var(--olive); font-weight: 800; }
   .tm-note-banner { background: #FBF7EC; border: 1px dashed var(--gold); border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; color: var(--bronze); margin-bottom: 9px; }
   .weight-box {
@@ -543,13 +543,13 @@
     display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
     background: #ffffff; border: 1.5px solid var(--border); border-radius: 16px;
     padding: 20px 38px 18px; text-decoration: none; color: var(--ink);
-    box-shadow: 0 8px 22px rgba(51, 54, 35, 0.07);
+    box-shadow: 0 8px 22px rgba(31, 78, 61, 0.07);
     transition: transform .16s, border-color .16s, box-shadow .16s;
     max-width: 100%;
   }
   .greview-card:hover {
     transform: translateY(-2px); border-color: var(--gold);
-    box-shadow: 0 12px 28px rgba(51, 54, 35, 0.13);
+    box-shadow: 0 12px 28px rgba(31, 78, 61, 0.13);
   }
   .gr-top {
     font-size: 19px; font-weight: 900; letter-spacing: 1.4px; color: #18181b; margin-bottom: 6px;
@@ -568,7 +568,7 @@
     user-select: none;
   }
   .host-left { display: flex; align-items: center; gap: 14px; }
-  .host-logo { height: 52px; width: auto; border-radius: 10px; border: 1.5px solid var(--gold); display: block; flex-shrink: 0; box-shadow: 0 3px 10px rgba(51, 54, 35, 0.14); }
+  .host-logo { height: 52px; width: auto; border-radius: 10px; border: 1.5px solid var(--gold); display: block; flex-shrink: 0; box-shadow: 0 3px 10px rgba(31, 78, 61, 0.14); }
   .host-info h3 { margin: 0 0 3px; font-size: 16px; color: var(--olive); font-weight: 800; }
   .host-info p { margin: 0; font-size: 12.5px; color: var(--muted); }
   .host-links { display: flex; gap: 8px; flex-wrap: wrap; }
