@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vangvieng Rock Backpacker Rooftop Hostel | Direct Booking</title>
+<meta name="description" content="Rooftop bar, outdoor pool, AC dorms & private rooms in the heart of Vang Vieng. Free breakfast & direct WhatsApp booking with 0% OTA fee.">
+<style>
+  :root {
+    --bg: #0b1320;
+    --surface: #111c2f;
+    --card: #16233a;
+    --border: rgba(255,255,255,0.10);
+    --amber: #f59e0b;
+    --green: #16a34a;
+    --green-hover: #15803d;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --soft: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Malgun Gothic", "Leelawadee UI", "DokChampa", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .preview-bar {
+    background: #fef3c7;
+    color: #78350f;
+    text-align: center;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    border-bottom: 1px solid #f59e0b;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 19, 32, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); min-width: 0; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #0b1320; font-weight: 900; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-txt strong { display: block; font-size: 14.5px; line-height: 1.2; }
+  .brand-txt span { display: block; font-size: 11px; color: var(--amber); font-weight: 700; }
+  .lang-wrap { position: relative; flex-shrink: 0; }
+  .lang-btn {
+    border: 1px solid rgba(245,158,11,0.5); background: rgba(245,158,11,0.12);
+    color: #fde68a; border-radius: 999px; padding: 6px 12px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .lang-dd {
+    display: none; position: absolute; right: 0; top: 38px; min-width: 150px;
+    background: #16233a; border: 1px solid var(--border); border-radius: 12px;
+    padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); z-index: 60;
+  }
+  .lang-dd.open { display: block; }
+  .lang-opt {
+    display: block; width: 100%; text-align: left; border: none; background: transparent;
+    color: var(--text); padding: 8px 10px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .lang-opt:hover, .lang-opt.active { background: rgba(245,158,11,0.2); color: #fde68a; }
+
+  .hero {
+    position: relative; min-height: 410px; display: flex; align-items: flex-end;
+    padding: 36px 20px; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+  }
+  .hero-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,19,32,0.22) 0%, rgba(11,19,32,0.72) 55%, rgba(11,19,32,0.98) 100%);
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; width: 100%; }
+  .rating-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.55);
+    color: #fde68a; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 40px); line-height: 1.14; font-weight: 900; }
+  .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 600px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green); color: #fff; text-decoration: none;
+    padding: 11px 22px; border-radius: 999px; font-weight: 800; font-size: 14px;
+    box-shadow: 0 8px 20px rgba(22,163,74,0.35);
+  }
+  .btn-primary:hover { background: var(--green-hover); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 999px;
+    font-weight: 700; font-size: 14px;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 20px 44px; }
+  .perks {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; margin-bottom: 28px;
+  }
+  .perk {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; font-size: 13px; font-weight: 700; color: #e2e8f0;
+  }
+  .sec-title { margin: 0 0 14px; font-size: 21px; font-weight: 900; }
+  .sec-sub { margin: -8px 0 16px; font-size: 13px; color: var(--soft); }
+
+  .room-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-bottom: 30px;
+  }
+  .room-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .room-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+  .room-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+  .tag {
+    align-self: flex-start; font-size: 11px; font-weight: 800;
+    background: rgba(245,158,11,0.16); color: #fcd34d;
+    padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+  }
+  .room-card h3 { margin: 0 0 6px; font-size: 16px; }
+  .room-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); flex: 1; }
+  .room-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .price { font-size: 14px; font-weight: 900; color: #fde68a; }
+  .pick-btn {
+    background: var(--green); color: #fff; border: none; border-radius: 999px;
+    padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  .book-panel {
+    background: linear-gradient(145deg, #132138, #0f1b2e);
+    border: 1.5px solid rgba(245,158,11,0.45);
+    border-radius: 18px; padding: 20px;
+    scroll-margin-top: 76px;
+  }
+  .book-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin: 14px 0 16px;
+  }
+  .field label { display: block; font-size: 12px; font-weight: 800; color: #cbd5e1; margin-bottom: 5px; }
+  .field select, .field input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16); background: #0b1320; color: #fff; font-size: 13.5px;
+  }
+  .wa-send {
+    width: 100%; background: var(--green); color: #fff; border: none;
+    border-radius: 12px; padding: 13px 16px; font-size: 15px; font-weight: 900; cursor: pointer;
+  }
+  .wa-send:hover { background: var(--green-hover); }
+  .note { margin: 10px 0 0; font-size: 12px; color: var(--soft); text-align: center; }
+
+  footer {
+    max-width: 1080px; margin: 0 auto; padding: 16px 20px 30px;
+    border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--soft);
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="preview-bar">FREE SAMPLE PREVIEW · Photos &amp; prices can be updated to your exact room rates anytime</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <div class="brand-badge">RB</div>
+      <div class="brand-txt">
+        <strong>Rock Backpacker Rooftop</strong>
+        <span id="brand-sub">Vang Vieng · Direct Booking (0% Fee)</span>
+      </div>
+    </a>
+    <div class="lang-wrap" id="lang-wrap">
+      <button class="lang-btn" onclick="toggleLang()" id="lang-cap">🌐 EN ▾</button>
+      <div class="lang-dd" id="lang-dd">
+        <button class="lang-opt active" onclick="setLang('en', 'EN')">English</button>
+        <button class="lang-opt" onclick="setLang('zh', '中文')">中文</button>
+        <button class="lang-opt" onclick="setLang('th', 'ไทย')">ไทย</button>
+        <button class="lang-opt" onclick="setLang('ko', '한국어')">한국어</button>
+        <button class="lang-opt" onclick="setLang('lo', 'ລາວ')">ລາວ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="assets/rooftop_pool.jpg" alt="Rooftop Pool and Sunset Bar in Vang Vieng">
+  <div class="hero-grad"></div>
+  <div class="hero-inner">
+    <div class="rating-pill" id="hero-pill">⭐ 4.4 / 5 · 741+ Google Reviews · Central Vang Vieng</div>
+    <h1 id="hero-title">Rooftop Pool, Karst Views &amp; Social Vibes</h1>
+    <p id="hero-desc">Book directly on WhatsApp and skip Booking.com fees. AC dorms, private rooms, rooftop sunset bar, free breakfast &amp; tour desk right in town.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#book-box" id="hero-cta">💬 Book Direct on WhatsApp</a>
+      <a class="btn-ghost" href="#rooms" id="hero-cta2">See Rooms &amp; Rates</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="perks" id="perks"></div>
+
+  <h2 class="sec-title" id="sec-rooms">Rooms &amp; Dorms (Sample Rates)</h2>
+  <p class="sec-sub" id="sec-rooms-sub">Tap any room to pre-fill your WhatsApp inquiry. Final prices confirmed directly with the hostel.</p>
+  <div class="room-grid" id="room-grid"></div>
+
+  <section class="book-panel" id="book-box">
+    <h2 style="margin:0 0 4px;font-size:19px;" id="book-title">Direct WhatsApp Booking (0% Commission)</h2>
+    <p style="margin:0;font-size:13px;color:#cbd5e1;" id="book-sub">Send your dates &amp; room choice directly to our 24h front desk.</p>
+    <div class="book-grid">
+      <div class="field">
+        <label id="lbl-room">Room Type</label>
+        <select id="sel-room">
+          <option value="Mixed Dorm Bed (4/6/8/14-Bed)">Mixed Dorm Bed (4/6/8/14-Bed)</option>
+          <option value="Female-Only Dorm Bed">Female-Only Dorm Bed</option>
+          <option value="Private Room (Double/Twin)">Private Room (Double/Twin)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="lbl-in">Check-in</label>
+        <input type="date" id="inp-in">
+      </div>
+      <div class="field">
+        <label id="lbl-nights">Nights</label>
+        <input type="number" id="inp-nights" min="1" max="30" value="2">
+      </div>
+      <div class="field">
+        <label id="lbl-guests">Guests</label>
+        <input type="number" id="inp-guests" min="1" max="12" value="1">
+      </div>
+    </div>
+    <button class="wa-send" onclick="sendWA()" id="btn-send">💬 Check Availability on WhatsApp</button>
+    <p class="note" id="note-txt">Tour desk also books tubing, kayaking, buggy &amp; scooter rentals · WhatsApp +856 20 91 806 167</p>
+  </section>
+</main>
+
+<footer id="footer-txt">Sample Direct-Booking Page for Vangvieng Rock Backpacker Rooftop Hostel · Direct WhatsApp +856 20 91 806 167</footer>
+
+<script>
+const WA_NUMBER = "8562091806167";
+let curLang = "en";
+
+const I18N = {
+  en: {
+    preview: "FREE SAMPLE PREVIEW · Photos & prices can be updated to your exact room rates anytime",
+    brandSub: "Vang Vieng · Direct Booking (0% Fee)",
+    heroPill: "⭐ 4.4 / 5 · 741+ Google Reviews · Central Vang Vieng",
+    heroTitle: "Rooftop Pool, Karst Views & Social Vibes",
+    heroDesc: "Book directly on WhatsApp and skip Booking.com fees. AC dorms, private rooms, rooftop sunset bar, free breakfast & tour desk right in town.",
+    cta1: "💬 Book Direct on WhatsApp",
+    cta2: "See Rooms & Rates",
+    perks: ["🏊 Rooftop & Outdoor Pool", "🍳 Free Breakfast Included", "❄️ Full AC + Lockers", "🎟️ 24h Desk & Tour Bookings"],
+    secRooms: "Rooms & Dorms (Sample Rates)",
+    secRoomsSub: "Tap any room to pre-fill your WhatsApp inquiry. Final prices confirmed directly with the hostel.",
+    pickBtn: "Select →",
+    rooms: [
+      { img: "assets/dorm_room.jpg", tag: "Best Value", title: "Mixed Dorm Bed (4 / 6 / 8 / 14-Bed)", desc: "AC bunk room with privacy curtains, personal locker, reading light, free Wi-Fi & breakfast.", price: "$8–$15 / night", val: "Mixed Dorm Bed (4/6/8/14-Bed)" },
+      { img: "assets/dorm_room.jpg", tag: "Female Only", title: "Female-Only Dorm Bed", desc: "Safe, clean air-conditioned female dorm with lockers, fresh linen & complimentary breakfast.", price: "$10–$15 / night", val: "Female-Only Dorm Bed" },
+      { img: "assets/rooftop_pool.jpg", tag: "Private Comfort", title: "Private Room (Double / Twin)", desc: "Quiet private stay with full access to the rooftop sunset bar, pool & daily social events.", price: "$25–$50 / night", val: "Private Room (Double/Twin)" }
+    ],
+    bookTitle: "Direct WhatsApp Booking (0% Commission)",
+    bookSub: "Send your dates & room choice directly to our 24h front desk.",
+    lblRoom: "Room Type", lblIn: "Check-in", lblNights: "Nights", lblGuests: "Guests",
+    btnSend: "💬 Check Availability on WhatsApp",
+    note: "Tour desk also books tubing, kayaking, buggy & scooter rentals · WhatsApp +856 20 91 806 167"
+  },
+  zh: {
+    preview: "免费预览样张 · 照片与最终房价随时可按实际更新",
+    brandSub: "万荣市中心 · 0 抽成直订",
+    heroPill: "⭐ 4.4 / 5 · 741+ 条 Google 评价 · 万荣核心区",
+    heroTitle: "屋顶泳池 · 喀斯特山景 · 社交青旅",
+    heroDesc: "直接通过 WhatsApp 预订，免平台抽成。冷气床位、独立标间/大床、屋顶日落酒吧、免费早餐与游玩前台一站式搞定。",
+    cta1: "💬 WhatsApp 直接预订",
+    cta2: "查看房型与参考价",
+    perks: ["🏊 屋顶吧与户外泳池", "🍳 含免费早餐与饮水", "❄️ 空调 + 独立储物柜", "🎟️ 24h 前台与游玩预订"],
+    secRooms: "热门房型与床位（参考价）",
+    secRoomsSub: "点击房型自动填入下方表单，最终价格由青旅前台直确认。",
+    pickBtn: "选择 →",
+    rooms: [
+      { img: "assets/dorm_room.jpg", tag: "超高性价比", title: "混住床位（4 / 6 / 8 / 14 床）", desc: "空调多床位间，配遮光帘、储物柜、阅读灯、免费 Wi-Fi 与早餐。", price: "$8–$15 / 晚", val: "Mixed Dorm Bed (4/6/8/14-Bed)" },
+      { img: "assets/dorm_room.jpg", tag: "女生专属", title: "女生专属床位", desc: "干净安全的空调女生间，配储物柜、清爽床品与免费早餐。", price: "$10–$15 / 晚", val: "Female-Only Dorm Bed" },
+      { img: "assets/rooftop_pool.jpg", tag: "私密舒适", title: "独立客房（大床 / 双床）", desc: "独立安静空间，同样畅享屋顶日落酒吧、泳池与每日社交派对。", price: "$25–$50 / 晚", val: "Private Room (Double/Twin)" }
+    ],
+    bookTitle: "WhatsApp 直订（0 平台佣金）",
+    bookSub: "填写日期与房型，一键直发 24 小时前台。",
+    lblRoom: "房型", lblIn: "入住日期", lblNights: "晚数", lblGuests: "人数",
+    btnSend: "💬 发 WhatsApp 查询空房与底价",
+    note: "前台可同时预订漂流、皮划艇、越野车与摩托车租赁 · WhatsApp +856 20 91 806 167"
+  },
+  th: {
+    preview: "ตัวอย่างหน้าเว็บฟรี · อัปเดตรูปและราคาจริงได้ทุกเมื่อ",
+    brandSub: "ใจกลางวังเวียง · จองตรง 0% ค่าคอมฯ",
+    heroPill: "⭐ 4.4 / 5 · 741+ รีวิว Google · วังเวียง",
+    heroTitle: "สระว่ายน้ำดาดฟ้า วิวภูเขา & ปาร์ตี้โฮสเทล",
+    heroDesc: "จองตรงผ่าน WhatsApp ไม่เสียค่าธรรมเนียม Booking.com มีทั้งห้องรวมแอร์ ห้องส่วนตัว บาร์ดาดฟ้า อาหารเช้าฟรี และโต๊ะทัวร์",
+    cta1: "💬 จองตรงผ่าน WhatsApp",
+    cta2: "ดูห้องพักและราคา",
+    perks: ["🏊 บาร์ดาดฟ้า & สระว่ายน้ำ", "🍳 ฟรีอาหารเช้า & น้ำดื่ม", "❄️ แอร์ + ล็อกเกอร์ส่วนตัว", "🎟️ แผนกต้อนรับ 24 ชม. & ทัวร์"],
+    secRooms: "ห้องพักและเตียงรวม (ราคาโดยประมาณ)",
+    secRoomsSub: "กดเลือกห้องเพื่อกรอกข้อมูลจองผ่าน WhatsApp ได้ทันที",
+    pickBtn: "เลือก →",
+    rooms: [
+      { img: "assets/dorm_room.jpg", tag: "คุ้มสุด", title: "เตียงรวม (4 / 6 / 8 / 14 เตียง)", desc: "ห้องแอร์พร้อมม่านบังสายตา ล็อกเกอร์ ไฟอ่านหนังสือ Wi-Fi และอาหารเช้าฟรี", price: "$8–$15 / คืน", val: "Mixed Dorm Bed (4/6/8/14-Bed)" },
+      { img: "assets/dorm_room.jpg", tag: "เฉพาะผู้หญิง", title: "เตียงรวมหญิงล้วน", desc: "ปลอดภัย สะอาด มีแอร์ ล็อกเกอร์ ผ้าปูใหม่ พร้อมอาหารเช้าฟรี", price: "$10–$15 / คืน", val: "Female-Only Dorm Bed" },
+      { img: "assets/rooftop_pool.jpg", tag: "ห้องส่วนตัว", title: "ห้องพักส่วนตัว (เตียงคู่ / เดี่ยว)", desc: "พักผ่อนเป็นส่วนตัว พร้อมใช้สระว่ายน้ำและบาร์ดาดฟ้าได้เต็มที่", price: "$25–$50 / คืน", val: "Private Room (Double/Twin)" }
+    ],
+    bookTitle: "จองตรงผ่าน WhatsApp (ค่าคอมฯ 0%)",
+    bookSub: "ส่งวันเข้าพักและประเภทห้องถึงแผนกต้อนรับ 24 ชม. โดยตรง",
+    lblRoom: "ประเภทห้อง", lblIn: "วันเช็กอิน", lblNights: "จำนวนคืน", lblGuests: "จำนวนผู้เข้าพัก",
+    btnSend: "💬 เช็กห้องว่างทาง WhatsApp",
+    note: "จองทัวร์ล่องห่วงยาง พายคายัค บักกี้ และเช่ามอเตอร์ไซค์ได้ · +856 20 91 806 167"
+  },
+  ko: {
+    preview: "무료 샘플 미리보기 · 실제 사진과 요금으로 언제든 변경 가능",
+    brandSub: "방비엥 중심 · 수수료 0% 직접 예약",
+    heroPill: "⭐ 4.4 / 5 · 구글 리뷰 741+ · 방비엥 시내",
+    heroTitle: "루프탑 풀 · 카르스트 뷰 · 소셜 호스텔",
+    heroDesc: "부킹닷컴 수수료 없이 WhatsApp으로 바로 예약하세요. 에어컨 도미토리, 프라이빗 룸, 루프탑 선셋 바, 무료 조식 및 투어 데스크 완비.",
+    cta1: "💬 WhatsApp 직접 예약",
+    cta2: "객실 및 요금 보기",
+    perks: ["🏊 루프탑 바 & 야외 수영장", "🍳 무료 조식 & 식수 제공", "❄️ 전 객실 에어컨 + 라커", "🎟️ 24시간 프런트 & 투어 예약"],
+    secRooms: "객실 & 도미토리 (참고 요금)",
+    secRoomsSub: "원하는 객실을 누르면 아래 WhatsApp 예약 양식에 자동 입력됩니다.",
+    pickBtn: "선택 →",
+    rooms: [
+      { img: "assets/dorm_room.jpg", tag: "가성비 최고", title: "혼성 도미토리 (4 / 6 / 8 / 14인실)", desc: "에어컨, 프라이버시 커튼, 개인 라커, 독서등, 무료 Wi-Fi 및 조식 포함.", price: "$8–$15 / 박", val: "Mixed Dorm Bed (4/6/8/14-Bed)" },
+      { img: "assets/dorm_room.jpg", tag: "여성 전용", title: "여성 전용 도미토리", desc: "안전하고 쾌적한 에어컨 여성 전용 객실, 라커 및 무료 조식 제공.", price: "$10–$15 / 박", val: "Female-Only Dorm Bed" },
+      { img: "assets/rooftop_pool.jpg", tag: "프라이빗", title: "프라이빗 룸 (더블 / 트윈)", desc: "조용한 단독 객실과 루프탑 바, 수영장, 소셜 파티를 모두 즐기세요.", price: "$25–$50 / 박", val: "Private Room (Double/Twin)" }
+    ],
+    bookTitle: "WhatsApp 직접 예약 (수수료 0%)",
+    bookSub: "체크인 날짜와 객실을 24시간 프런트로 바로 보내세요.",
+    lblRoom: "객실 유형", lblIn: "체크인", lblNights: "박수", lblGuests: "인원",
+    btnSend: "💬 WhatsApp으로 예약 문의",
+    note: "튜빙, 카약, 버기카, 스쿠터 렌트 예약 가능 · WhatsApp +856 20 91 806 167"
+  },
+  lo: {
+    preview: "ຕົວຢ່າງຟຣີ · ປ່ຽນຮູບ ແລະ ລາຄາຈິງໄດ້ທຸກເວລາ",
+    brandSub: "ໃຈກາງວັງວຽງ · ຈອງໂດຍຕົງ 0% ຄ່າທຳນຽມ",
+    heroPill: "⭐ 4.4 / 5 · 741+ ລີວິວ Google · ວັງວຽງ",
+    heroTitle: "ສະລອຍນ້ຳດາດຟ້າ ວິວພູຜາ & ບັນຍາກາດສັງສັນ",
+    heroDesc: "ຈອງໂດຍຕົງຜ່ານ WhatsApp ບໍ່ຕ້ອງເສຍຄ່າທຳນຽມ Booking.com. ມີຕຽງລວມແອ, ຫ້ອງສ່ວນຕົວ, ບາດາດຟ້າ, ອາຫານເຊົ້າຟຣີ ແລະ ໂຕະທົວ.",
+    cta1: "💬 ຈອງໂດຍຕົງຜ່ານ WhatsApp",
+    cta2: "ເບິ່ງຫ້ອງພັກ ແລະ ລາຄາ",
+    perks: ["🏊 ບາດາດຟ້າ & ສະລອຍນ້ຳ", "🍳 ຟຣີອາຫານເຊົ້າ", "❄️ ແອ + ຕູ້ເກັບເຄື່ອງ", "🎟️ ຕ້ອນຮັບ 24 ຊມ. & ທົວ"],
+    secRooms: "ຫ້ອງພັກ ແລະ ຕຽງລວມ (ລາຄາຕົວຢ່າງ)",
+    secRoomsSub: "ກົດເລືອກຫ້ອງເພື່ອຕື່ມຂໍ້ມູນສົ່ງເຂົ້າ WhatsApp ທັນທີ",
+    pickBtn: "ເລືອກ →",
+    rooms: [
+      { img: "assets/dorm_room.jpg", tag: "ຄຸ້ມຄ່າສຸດ", title: "ຕຽງລວມ (4 / 6 / 8 / 14 ຕຽງ)", desc: "ຫ້ອງແອມີຜ້າມ່ານ, ຕູ້ເກັບເຄື່ອງ, Wi-Fi ແລະ ອາຫານເຊົ້າຟຣີ.", price: "$8–$15 / ຄືນ", val: "Mixed Dorm Bed (4/6/8/14-Bed)" },
+      { img: "assets/dorm_room.jpg", tag: "ສະເພາະຍິງ", title: "ຕຽງລວມສະເພາະຜູ້ຍິງ", desc: "ປອດໄພ ສະອາດ ແອເຢັນ ພ້ອມຕູ້ເກັບເຄື່ອງ ແລະ ອາຫານເຊົ້າຟຣີ.", price: "$10–$15 / ຄືນ", val: "Female-Only Dorm Bed" },
+      { img: "assets/rooftop_pool.jpg", tag: "ຫ້ອງສ່ວນຕົວ", title: "ຫ້ອງພັກສ່ວນຕົວ (ຕຽງຄູ່ / ດ່ຽວ)", desc: "ພັກຜ່ອນເປັນສ່ວນຕົວ ພ້ອມໃຊ້ສະລອຍນ້ຳ ແລະ ບາດາດຟ້າ.", price: "$25–$50 / ຄືນ", val: "Private Room (Double/Twin)" }
+    ],
+    bookTitle: "ຈອງໂດຍຕົງຜ່ານ WhatsApp (0% ຄ່າຄອມ)",
+    bookSub: "ສົ່ງວັນທີ ແລະ ປະເພດຫ້ອງຫາໂຕະຕ້ອນຮັບ 24 ຊມ.",
+    lblRoom: "ປະເພດຫ້ອງ", lblIn: "ວັນເຂົ້າພັກ", lblNights: "ຈຳນວນຄືນ", lblGuests: "ຈຳນວນຄົນ",
+    btnSend: "💬 ກວດຫ້ອງວ່າງຜ່ານ WhatsApp",
+    note: "ຈອງທົວ, ພາຍເຮືອຄາຍັກ, ລົດບັກກີ້ ແລະ ເຊົ່າລົດຈັກໄດ້ · +856 20 91 806 167"
+  }
+};
+
+function toggleLang() {
+  document.getElementById('lang-dd').classList.toggle('open');
+}
+document.addEventListener('click', (e) => {
+  const w = document.getElementById('lang-wrap');
+  if (w && !w.contains(e.target)) document.getElementById('lang-dd').classList.remove('open');
+});
+
+function render() {
+  const d = I18N[curLang];
+  document.getElementById('preview-bar').textContent = d.preview;
+  document.getElementById('brand-sub').textContent = d.brandSub;
+  document.getElementById('hero-pill').textContent = d.heroPill;
+  document.getElementById('hero-title').textContent = d.heroTitle;
+  document.getElementById('hero-desc').textContent = d.heroDesc;
+  document.getElementById('hero-cta').textContent = d.cta1;
+  document.getElementById('hero-cta2').textContent = d.cta2;
+  document.getElementById('perks').innerHTML = d.perks.map(p => `<div class="perk">${p}</div>`).join('');
+  document.getElementById('sec-rooms').textContent = d.secRooms;
+  document.getElementById('sec-rooms-sub').textContent = d.secRoomsSub;
+  document.getElementById('room-grid').innerHTML = d.rooms.map(r => `
+    <div class="room-card">
+      <img src="${r.img}" alt="${r.title}">
+      <div class="room-body">
+        <span class="tag">${r.tag}</span>
+        <h3>${r.title}</h3>
+        <p>${r.desc}</p>
+        <div class="room-foot">
+          <span class="price">${r.price}</span>
+          <button class="pick-btn" onclick="pickRoom('${r.val}')">${d.pickBtn}</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('book-title').textContent = d.bookTitle;
+  document.getElementById('book-sub').textContent = d.bookSub;
+  document.getElementById('lbl-room').textContent = d.lblRoom;
+  document.getElementById('lbl-in').textContent = d.lblIn;
+  document.getElementById('lbl-nights').textContent = d.lblNights;
+  document.getElementById('lbl-guests').textContent = d.lblGuests;
+  document.getElementById('btn-send').textContent = d.btnSend;
+  document.getElementById('note-txt').textContent = d.note;
+}
+
+function setLang(code, lbl) {
+  curLang = code;
+  document.getElementById('lang-cap').textContent = `🌐 ${lbl} ▾`;
+  document.getElementById('lang-dd').classList.remove('open');
+  document.querySelectorAll('.lang-opt').forEach((el, i) => {
+    el.classList.toggle('active', ['en','zh','th','ko','lo'][i] === code);
+  });
+  render();
+}
+
+function pickRoom(val) {
+  document.getElementById('sel-room').value = val;
+  document.getElementById('book-box').scrollIntoView({ behavior: 'smooth' });
+}
+
+function sendWA() {
+  const room = document.getElementById('sel-room').value;
+  const dt = document.getElementById('inp-in').value || 'TBD';
+  const nights = document.getElementById('inp-nights').value || '2';
+  const guests = document.getElementById('inp-guests').value || '1';
+  const msg = `Hello! Direct Booking Request:\n• Room: ${room}\n• Check-in: ${dt}\n• Nights: ${nights}\n• Guests: ${guests}\n• Language: ${curLang.toUpperCase()}`;
+  window.location.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+(function init() {
+  document.getElementById('inp-in').value = new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10);
+  render();
+})();
+</script>
+</body>
+</html>
