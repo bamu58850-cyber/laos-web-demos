@@ -887,213 +887,6 @@ const SITE_CONFIG = {
   domain: 'arthur-travel-vangvieng.la',
   tours: [
     {
-      id: 'kayaking',
-      img: 'assets/real_kayaking_hd.jpg',
-      pos: 'center 62%',
-      media: [
-        {
-          type: 'img',
-          src: 'assets/real_kayaking_hd.jpg',
-          pos: 'center 62%',
-          label: { en: 'Nam Song River Kayaking', fr: 'Kayak sur la rivière Nam Song', de: 'Kajakfahren auf dem Nam Song', hi: 'नाम सोंग नदी कयाकिंग', ru: 'Каякинг по реке Нам Сонг', zh: '南松河 10 公里皮划艇' }
-        }
-      ],
-      tiers: [{ min: 4, price: 20 }, { min: 2, price: 30 }, { min: 1, price: 55 }],
-      badge: {
-        en: '10 KM · ~2 Hrs Kayaking',
-        fr: '10 KM · ~2h de Kayak',
-        de: '10 KM · ~2 Std. Kajak',
-        hi: '10 KM · ~2 घंटे कयाकिंग',
-        ru: '10 КМ · ~2 часа сплава',
-        zh: '10 公里 · 划行约 2 小时'
-      },
-      name: {
-        en: '10 KM Kayaking Adventure',
-        fr: 'Aventure Kayak 10 KM',
-        de: '10 KM Kajak-Abenteuer',
-        hi: '10 KM कयाकिंग एडवेंचर',
-        ru: 'Каякинг-приключение 10 КМ',
-        zh: '南松河 10 公里皮划艇探险'
-      },
-      desc: {
-        en: 'Explore nature along the scenic Nam Song River (~2 hrs kayaking). Departures every hour from 9:00 AM, full gear & hotel pickup included!',
-        fr: 'Explorez la rivière Nam Song en kayak (~2h de descente). Départs toutes les heures dès 9h00, équipement complet et transfert inclus !',
-        de: 'Entdecken Sie den Nam Song Fluss bei einer ~2-stündigen Kajaktour. Abfahrt stündlich ab 9:00 Uhr, Ausrüstung & Hotelabholung inklusive!',
-        hi: 'नाम सोंग नदी पर लगभग 2 घंटे की प्राकृतिक कयाकिंग यात्रा। सुबह 9:00 से हर घंटे प्रस्थान, पूरा गियर और होटल पिकअप शामिल!',
-        ru: 'Сплав по живописной реке Нам Сонг (~2 часа). Выезды каждый час с 9:00 утра, всё снаряжение и трансфер из отеля включены!',
-        zh: '泛舟翡翠南松河 10 公里（划行约 2 小时），上午 9:00 起每小时发团，含酒店接送、全套装备及防水袋！'
-      },
-      tierLabels: {
-        en: ['1 Pax: $55', '2–3 Pax: $30/pp', '4+ Pax: $20/pp'],
-        fr: ['1 pers.: 55$', '2–3 pers.: 30$/p.', '4+ pers.: 20$/p.'],
-        de: ['1 Pers.: 55$', '2–3 Pers.: 30$/P.', '4+ Pers.: 20$/P.'],
-        hi: ['1 व्यक्ति: $55', '2–3: $30/व्यक्ति', '4+: $20/व्यक्ति'],
-        ru: ['1 чел.: $55', '2–3 чел.: $30/чел.', '4+ чел.: $20/чел.'],
-        zh: ['1人: $55', '2–3人: $30/位', '4人+: $20/位']
-      },
-      fromTxt: {
-        en: 'From $20 / pax',
-        fr: 'Dès 20$ / pers.',
-        de: 'Ab 20$ / Pers.',
-        hi: '$20 / व्यक्ति से',
-        ru: 'От $20 / чел.',
-        zh: '低至 $20 / 位起'
-      },
-      amSub: {
-        en: 'Hourly from 09:00 AM',
-        fr: 'Toutes les heures dès 09h00',
-        de: 'Stündlich ab 09:00 Uhr',
-        hi: 'सुबह 09:00 से हर घंटे',
-        ru: 'Каждый час с 09:00',
-        zh: '09:00 起每小时发团'
-      },
-      pmSub: {
-        en: 'Afternoon Hourly Departures',
-        fr: 'Départs toutes les heures (après-midi)',
-        de: 'Stündliche Abfahrten am Nachmittag',
-        hi: 'दोपहर में हर घंटे प्रस्थान',
-        ru: 'Дневные выезды каждый час',
-        zh: '下午每小时均可发团'
-      },
-      details: {
-        duration: {
-          en: '10 KM · ~2 Hrs Kayaking · Departures Every Hour from 9:00 AM',
-          fr: '10 KM · ~2h de Kayak · Départs toutes les heures dès 9h00',
-          de: '10 KM · ~2 Std. Kajak · Abfahrt stündlich ab 9:00 Uhr',
-          hi: '10 KM · ~2 घंटे कयाकिंग · सुबह 9:00 से हर घंटे प्रस्थान',
-          ru: '10 КМ · ~2 часа сплава · Выезды каждый час с 9:00',
-          zh: '10 公里 · 划行约 2 小时 · 上午 9:00 起每小时发团'
-        },
-        intro: {
-          en: 'Explore Nature – Enjoy the Journey! Discover the beauty of the Nam Song River with Arthur Travel in Vang Vieng, Laos. Departures run every hour starting at 9:00 AM, with approximately 2 hours of scenic downstream kayaking finishing right in Vang Vieng town.',
-          fr: 'Explorez la nature et profitez du voyage ! Découvrez la beauté de la rivière Nam Song avec Arthur Travel à Vang Vieng. Départs toutes les heures dès 9h00 pour environ 2 heures de descente panoramique jusqu’au centre de Vang Vieng.',
-          de: 'Natur erleben – die Fahrt genießen! Entdecken Sie die Schönheit des Nam Song Flusses mit Arthur Travel in Vang Vieng. Stündliche Abfahrten ab 9:00 Uhr mit rund 2 Stunden Paddelzeit bis direkt in die Stadt Vang Vieng.',
-          hi: 'प्रकृति को जानें – यात्रा का आनंद लें! Arthur Travel के साथ वांग विएंग में नाम सोंग नदी की सुंदरता देखें। सुबह 9:00 बजे से हर घंटे प्रस्थान और लगभग 2 घंटे की शानदार कयाकिंग सीधे वांग विएंग शहर तक।',
-          ru: 'Откройте природу и насладитесь путешествием! Исследуйте красоту реки Нам Сонг вместе с Arthur Travel в Ванг Вьенге. Выезды каждый час с 9:00 утра — около 2 часов живописного сплава прямо до города Ванг Вьенг.',
-          zh: '探索自然，享受旅程！与 Arthur Travel 一同领略老挝万荣南松河之美。每日上午 9:00 起每小时发团，约 2 小时顺流美景划行，直接抵达万荣镇中心结束。'
-        },
-        secTitles: {
-          h1: { en: 'Tour Program (4 Steps)', fr: 'Programme de l’Excursion (4 Étapes)', de: 'Tourprogramm (4 Schritte)', hi: 'टूर कार्यक्रम (4 चरण)', ru: 'Программа Тура (4 Этапа)', zh: '行程安排（Tour Program · 4 步）' },
-          h2: { en: "What's Included", fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What’s Included）' },
-          h3: { en: 'Good to Know & Group Rates', fr: 'Bon à savoir & Tarifs de groupe', de: 'Gut zu wissen & Gruppenpreise', hi: 'जानने योग्य बातें और ग्रुप कीमतें', ru: 'Полезно знать и тарифы', zh: '行前须知与阶梯价格' }
-        },
-        hi: {
-          en: [
-            '1. Hotel Pickup: Direct pickup from your hotel or accommodation, followed by a ~45-minute vehicle transfer to the kayaking starting point.',
-            '2. Safety Briefing & Instructions: Professional guides explain the route, teach basic kayaking techniques, hand out complete gear (kayak, paddle, life jacket) & cover safety instructions.',
-            '3. 10 KM Kayaking Adventure: Paddle along the scenic Nam Song River enjoying stunning karst mountain views, fresh air, riverside landscapes, traditional village life, and locals fishing & catching crabs.',
-            '4. Arrival in Vang Vieng Town: Continue paddling downstream for approximately 2 hours, finishing directly in Vang Vieng town.'
-          ],
-          fr: [
-            '1. Prise en charge à l’hôtel : Transfert direct depuis votre hébergement (~45 minutes de trajet jusqu’au point de départ).',
-            '2. Briefing sécurité & initiation : Nos guides expliquent l’itinéraire, les techniques de base et fournissent l’équipement complet (kayak, pagaie, gilet de sauvetage).',
-            '3. Aventure Kayak 10 KM : Pagayez sur la Nam Song entre montagnes karstiques, paysages paisibles, vie traditionnelle des villages et pêcheurs locaux attrapant poissons et crabes.',
-            '4. Arrivée à Vang Vieng : Poursuivez la descente (~2 heures de kayak au total) jusqu’à votre arrivée directement dans la ville de Vang Vieng.'
-          ],
-          de: [
-            '1. Hotelabholung: Direkte Abholung von Ihrer Unterkunft und ca. 45-minütiger Transfer zum Kajak-Startpunkt.',
-            '2. Sicherheitsbriefing & Einweisung: Unsere Guides erklären Route und Grundtechniken, geben die komplette Ausrüstung aus (Kajak, Paddel, Schwimmweste) und geben wichtige Sicherheitshinweise.',
-            '3. 10 KM Kajak-Abenteuer: Paddeln Sie den Nam Song entlang mit herrlichem Bergblick, frischer Luft, ruhiger Flusslandschaft, traditionellem Dorfleben sowie einheimischen Fischern und Krabbenfängern.',
-            '4. Ankunft in Vang Vieng: Nach ca. 2 Stunden flussabwärts endet die Tour direkt in der Stadt Vang Vieng.'
-          ],
-          hi: [
-            '1. होटल पिकअप: आपके होटल से सीधी पिकअप और लगभग 45 मिनट की गाड़ी यात्रा से कयाकिंग स्टार्टिंग पॉइंट तक ट्रांसफर।',
-            '2. सुरक्षा ब्रीफिंग और प्रशिक्षण: हमारे पेशेवर गाइड रूट समझाते हैं, बेसिक कयाकिंग सिखाते हैं और पूरा सामान (कयाक, पैडल, लाइफ जैकेट) देते हैं।',
-            '3. 10 KM कयाकिंग एडवेंचर: नाम सोंग नदी पर सुंदर पहाड़ों, ताज़ी हवा, ग्रामीण जीवन और नदी किनारे मछली व केकड़े पकड़ते स्थानीय लोगों को देखते हुए आनंद लें।',
-            '4. वांग विएंग शहर में समाप्ति: लगभग 2 घंटे धारा के साथ कयाकिंग के बाद सीधे वांग विएंग शहर में टूर समाप्त होता है।'
-          ],
-          ru: [
-            '1. Трансфер из отеля: Забираем прямо из вашего отеля и везём на автомобиле около 45 минут до точки старта.',
-            '2. Инструктаж и обучение: Опытные гиды объяснят маршрут, покажут базовую технику гребли, выдадут полный комплект снаряжения (каяк, весло, спасжилет) и проведут инструктаж по безопасности.',
-            '3. 10 КМ сплава по Нам Сонг: Насладитесь горными пейзажами, свежим воздухом, традиционной жизнью деревень и местными жителями, ловящими рыбу и крабов вдоль реки.',
-            '4. Прибытие в Ванг Вьенг: Сплав длится около 2 часов и завершается прямо в центре города Ванг Вьенг.'
-          ],
-          zh: [
-            '1. 酒店接送：专车直接到您的酒店或民宿接人，乘车约 45 分钟抵达皮划艇下水起点。',
-            '2. 安全讲解与划船教学：专业向导讲解路线与基础划桨技巧，配齐皮划艇、船桨与救生衣，并进行出发前安全指导。',
-            '3. 开启 10 公里南松河探险：沿绝美南松河顺流欣赏喀斯特群山与田园风光，呼吸清新空气，近距离感受当地村落生活与河岸捕鱼捉蟹场景。',
-            '4. 抵达万荣镇结束：顺流划行约 2 小时后直接抵达万荣镇中心，轻松结束旅程。'
-          ]
-        },
-        inc: {
-          en: [
-            'Hotel pickup & vehicle transportation to the starting point (~45 mins)',
-            'Kayak, paddle & life jacket',
-            'Waterproof dry bag',
-            'Experienced local guide',
-            'Safety briefing & kayaking instructions'
-          ],
-          fr: [
-            'Prise en charge à l’hôtel et transport jusqu’au point de départ (~45 min)',
-            'Kayak, pagaie et gilet de sauvetage',
-            'Sac étanche (Waterproof bag)',
-            'Guide local expérimenté',
-            'Briefing de sécurité et instructions de kayak'
-          ],
-          de: [
-            'Hotelabholung & Transfer zum Startpunkt (ca. 45 Min.)',
-            'Kajak, Paddel & Schwimmweste',
-            'Wasserdichter Drybag (Waterproof bag)',
-            'Erfahrener lokaler Guide',
-            'Sicherheitsbriefing & Kajak-Einweisung'
-          ],
-          hi: [
-            'होटल पिकअप और स्टार्टिंग पॉइंट तक परिवहन (~45 मिनट)',
-            'कयाक, पैडल और लाइफ जैकेट',
-            'वाटरप्रूफ बैग (Waterproof bag)',
-            'अनुभवी स्थानीय गाइड',
-            'सुरक्षा ब्रीफिंग और कयाकिंग निर्देश'
-          ],
-          ru: [
-            'Трансфер из отеля и доставка к точке старта (~45 мин)',
-            'Каяк, весло и спасательный жилет',
-            'Водонепроницаемый мешок (Waterproof bag)',
-            'Опытный местный гид',
-            'Инструктаж по безопасности и обучение гребле'
-          ],
-          zh: [
-            '酒店上门接送及前往起点的专车交通（约 45 分钟）',
-            '皮划艇、船桨与救生衣',
-            '防水袋（Waterproof bag）',
-            '经验丰富的本地专业向导',
-            '出发前安全讲解与划船技巧教学'
-          ]
-        },
-        note: {
-          en: [
-            'Departures run every hour starting at 9:00 AM — mention your preferred hour when booking',
-            'Automatic group pricing: 1 Pax $55 · 2–3 Pax $30/person · 4+ Pax $20/person',
-            'Bring swimwear or quick-dry clothes, sandals/water shoes, and sunscreen'
-          ],
-          fr: [
-            'Départs toutes les heures dès 9h00 — indiquez l’heure souhaitée lors de la réservation',
-            'Tarif dégressif automatique : 1 pers. 55$ · 2–3 pers. 30$/pers. · 4+ pers. 20$/pers.',
-            'Prévoyez maillot de bain ou vêtements à séchage rapide, sandales et crème solaire'
-          ],
-          de: [
-            'Abfahrten stündlich ab 9:00 Uhr — gewünschte Uhrzeit einfach bei der Buchung angeben',
-            'Automatische Gruppenpreise: 1 Pers. 55$ · 2–3 Pers. 30$/Pers. · 4+ Pers. 20$/Pers.',
-            'Bitte Badekleidung oder schnell trocknende Kleidung, Wasserschuhe und Sonnencreme mitbringen'
-          ],
-          hi: [
-            'सुबह 9:00 बजे से हर घंटे प्रस्थान — बुकिंग में अपना पसंदीदा समय बताएं',
-            'ग्रुप छूट कीमतें: 1 व्यक्ति $55 · 2–3 व्यक्ति $30/व्यक्ति · 4+ $20/व्यक्ति',
-            'स्विमवियर या जल्दी सूखने वाले कपड़े, सैंडल और सनस्क्रीन साथ लाएं'
-          ],
-          ru: [
-            'Выезды каждый час с 9:00 утра — укажите удобный час при бронировании',
-            'Групповой тариф: 1 чел. $55 · 2–3 чел. $30/чел. · 4+ чел. $20/чел.',
-            'Возьмите купальник или быстросохнущую одежду, сандалии и солнцезащитный крем'
-          ],
-          zh: [
-            '每日上午 9:00 起每小时均有发团，预订时可备注心仪出发整点',
-            '人数越多单价越优惠：1人 $55 · 2–3人 $30/位 · 4人及以上 $20/位',
-            '建议穿着速干衣物或泳装、凉鞋/涉水鞋并做好防晒'
-          ]
-        }
-      }
-    },
-    {
       id: 'balloon',
       requiresWeight: true,
       img: 'assets/balloon_sunrise_aerial.jpg',
@@ -1523,6 +1316,213 @@ const SITE_CONFIG = {
             '无需任何飞行经验——穿舒适包头鞋、带上一颗爱冒险的心即可起飞！',
             '需如实填写每位乘客体重（kg）用于安全匹配飞行员与伞翼',
             '现场可选配运动相机 / 360° 全景拍摄服务'
+          ]
+        }
+      }
+    },
+    {
+      id: 'kayaking',
+      img: 'assets/real_kayaking_hd.jpg',
+      pos: 'center 62%',
+      media: [
+        {
+          type: 'img',
+          src: 'assets/real_kayaking_hd.jpg',
+          pos: 'center 62%',
+          label: { en: 'Nam Song River Kayaking', fr: 'Kayak sur la rivière Nam Song', de: 'Kajakfahren auf dem Nam Song', hi: 'नाम सोंग नदी कयाकिंग', ru: 'Каякинг по реке Нам Сонг', zh: '南松河 10 公里皮划艇' }
+        }
+      ],
+      tiers: [{ min: 4, price: 20 }, { min: 2, price: 30 }, { min: 1, price: 55 }],
+      badge: {
+        en: '10 KM · ~2 Hrs Kayaking',
+        fr: '10 KM · ~2h de Kayak',
+        de: '10 KM · ~2 Std. Kajak',
+        hi: '10 KM · ~2 घंटे कयाकिंग',
+        ru: '10 КМ · ~2 часа сплава',
+        zh: '10 公里 · 划行约 2 小时'
+      },
+      name: {
+        en: '10 KM Kayaking Adventure',
+        fr: 'Aventure Kayak 10 KM',
+        de: '10 KM Kajak-Abenteuer',
+        hi: '10 KM कयाकिंग एडवेंचर',
+        ru: 'Каякинг-приключение 10 КМ',
+        zh: '南松河 10 公里皮划艇探险'
+      },
+      desc: {
+        en: 'Explore nature along the scenic Nam Song River (~2 hrs kayaking). Departures every hour from 9:00 AM, full gear & hotel pickup included!',
+        fr: 'Explorez la rivière Nam Song en kayak (~2h de descente). Départs toutes les heures dès 9h00, équipement complet et transfert inclus !',
+        de: 'Entdecken Sie den Nam Song Fluss bei einer ~2-stündigen Kajaktour. Abfahrt stündlich ab 9:00 Uhr, Ausrüstung & Hotelabholung inklusive!',
+        hi: 'नाम सोंग नदी पर लगभग 2 घंटे की प्राकृतिक कयाकिंग यात्रा। सुबह 9:00 से हर घंटे प्रस्थान, पूरा गियर और होटल पिकअप शामिल!',
+        ru: 'Сплав по живописной реке Нам Сонг (~2 часа). Выезды каждый час с 9:00 утра, всё снаряжение и трансфер из отеля включены!',
+        zh: '泛舟翡翠南松河 10 公里（划行约 2 小时），上午 9:00 起每小时发团，含酒店接送、全套装备及防水袋！'
+      },
+      tierLabels: {
+        en: ['1 Pax: $55', '2–3 Pax: $30/pp', '4+ Pax: $20/pp'],
+        fr: ['1 pers.: 55$', '2–3 pers.: 30$/p.', '4+ pers.: 20$/p.'],
+        de: ['1 Pers.: 55$', '2–3 Pers.: 30$/P.', '4+ Pers.: 20$/P.'],
+        hi: ['1 व्यक्ति: $55', '2–3: $30/व्यक्ति', '4+: $20/व्यक्ति'],
+        ru: ['1 чел.: $55', '2–3 чел.: $30/чел.', '4+ чел.: $20/чел.'],
+        zh: ['1人: $55', '2–3人: $30/位', '4人+: $20/位']
+      },
+      fromTxt: {
+        en: 'From $20 / pax',
+        fr: 'Dès 20$ / pers.',
+        de: 'Ab 20$ / Pers.',
+        hi: '$20 / व्यक्ति से',
+        ru: 'От $20 / чел.',
+        zh: '低至 $20 / 位起'
+      },
+      amSub: {
+        en: 'Hourly from 09:00 AM',
+        fr: 'Toutes les heures dès 09h00',
+        de: 'Stündlich ab 09:00 Uhr',
+        hi: 'सुबह 09:00 से हर घंटे',
+        ru: 'Каждый час с 09:00',
+        zh: '09:00 起每小时发团'
+      },
+      pmSub: {
+        en: 'Afternoon Hourly Departures',
+        fr: 'Départs toutes les heures (après-midi)',
+        de: 'Stündliche Abfahrten am Nachmittag',
+        hi: 'दोपहर में हर घंटे प्रस्थान',
+        ru: 'Дневные выезды каждый час',
+        zh: '下午每小时均可发团'
+      },
+      details: {
+        duration: {
+          en: '10 KM · ~2 Hrs Kayaking · Departures Every Hour from 9:00 AM',
+          fr: '10 KM · ~2h de Kayak · Départs toutes les heures dès 9h00',
+          de: '10 KM · ~2 Std. Kajak · Abfahrt stündlich ab 9:00 Uhr',
+          hi: '10 KM · ~2 घंटे कयाकिंग · सुबह 9:00 से हर घंटे प्रस्थान',
+          ru: '10 КМ · ~2 часа сплава · Выезды каждый час с 9:00',
+          zh: '10 公里 · 划行约 2 小时 · 上午 9:00 起每小时发团'
+        },
+        intro: {
+          en: 'Explore Nature – Enjoy the Journey! Discover the beauty of the Nam Song River with Arthur Travel in Vang Vieng, Laos. Departures run every hour starting at 9:00 AM, with approximately 2 hours of scenic downstream kayaking finishing right in Vang Vieng town.',
+          fr: 'Explorez la nature et profitez du voyage ! Découvrez la beauté de la rivière Nam Song avec Arthur Travel à Vang Vieng. Départs toutes les heures dès 9h00 pour environ 2 heures de descente panoramique jusqu’au centre de Vang Vieng.',
+          de: 'Natur erleben – die Fahrt genießen! Entdecken Sie die Schönheit des Nam Song Flusses mit Arthur Travel in Vang Vieng. Stündliche Abfahrten ab 9:00 Uhr mit rund 2 Stunden Paddelzeit bis direkt in die Stadt Vang Vieng.',
+          hi: 'प्रकृति को जानें – यात्रा का आनंद लें! Arthur Travel के साथ वांग विएंग में नाम सोंग नदी की सुंदरता देखें। सुबह 9:00 बजे से हर घंटे प्रस्थान और लगभग 2 घंटे की शानदार कयाकिंग सीधे वांग विएंग शहर तक।',
+          ru: 'Откройте природу и насладитесь путешествием! Исследуйте красоту реки Нам Сонг вместе с Arthur Travel в Ванг Вьенге. Выезды каждый час с 9:00 утра — около 2 часов живописного сплава прямо до города Ванг Вьенг.',
+          zh: '探索自然，享受旅程！与 Arthur Travel 一同领略老挝万荣南松河之美。每日上午 9:00 起每小时发团，约 2 小时顺流美景划行，直接抵达万荣镇中心结束。'
+        },
+        secTitles: {
+          h1: { en: 'Tour Program (4 Steps)', fr: 'Programme de l’Excursion (4 Étapes)', de: 'Tourprogramm (4 Schritte)', hi: 'टूर कार्यक्रम (4 चरण)', ru: 'Программа Тура (4 Этапа)', zh: '行程安排（Tour Program · 4 步）' },
+          h2: { en: "What's Included", fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What’s Included）' },
+          h3: { en: 'Good to Know & Group Rates', fr: 'Bon à savoir & Tarifs de groupe', de: 'Gut zu wissen & Gruppenpreise', hi: 'जानने योग्य बातें और ग्रुप कीमतें', ru: 'Полезно знать и тарифы', zh: '行前须知与阶梯价格' }
+        },
+        hi: {
+          en: [
+            '1. Hotel Pickup: Direct pickup from your hotel or accommodation, followed by a ~45-minute vehicle transfer to the kayaking starting point.',
+            '2. Safety Briefing & Instructions: Professional guides explain the route, teach basic kayaking techniques, hand out complete gear (kayak, paddle, life jacket) & cover safety instructions.',
+            '3. 10 KM Kayaking Adventure: Paddle along the scenic Nam Song River enjoying stunning karst mountain views, fresh air, riverside landscapes, traditional village life, and locals fishing & catching crabs.',
+            '4. Arrival in Vang Vieng Town: Continue paddling downstream for approximately 2 hours, finishing directly in Vang Vieng town.'
+          ],
+          fr: [
+            '1. Prise en charge à l’hôtel : Transfert direct depuis votre hébergement (~45 minutes de trajet jusqu’au point de départ).',
+            '2. Briefing sécurité & initiation : Nos guides expliquent l’itinéraire, les techniques de base et fournissent l’équipement complet (kayak, pagaie, gilet de sauvetage).',
+            '3. Aventure Kayak 10 KM : Pagayez sur la Nam Song entre montagnes karstiques, paysages paisibles, vie traditionnelle des villages et pêcheurs locaux attrapant poissons et crabes.',
+            '4. Arrivée à Vang Vieng : Poursuivez la descente (~2 heures de kayak au total) jusqu’à votre arrivée directement dans la ville de Vang Vieng.'
+          ],
+          de: [
+            '1. Hotelabholung: Direkte Abholung von Ihrer Unterkunft und ca. 45-minütiger Transfer zum Kajak-Startpunkt.',
+            '2. Sicherheitsbriefing & Einweisung: Unsere Guides erklären Route und Grundtechniken, geben die komplette Ausrüstung aus (Kajak, Paddel, Schwimmweste) und geben wichtige Sicherheitshinweise.',
+            '3. 10 KM Kajak-Abenteuer: Paddeln Sie den Nam Song entlang mit herrlichem Bergblick, frischer Luft, ruhiger Flusslandschaft, traditionellem Dorfleben sowie einheimischen Fischern und Krabbenfängern.',
+            '4. Ankunft in Vang Vieng: Nach ca. 2 Stunden flussabwärts endet die Tour direkt in der Stadt Vang Vieng.'
+          ],
+          hi: [
+            '1. होटल पिकअप: आपके होटल से सीधी पिकअप और लगभग 45 मिनट की गाड़ी यात्रा से कयाकिंग स्टार्टिंग पॉइंट तक ट्रांसफर।',
+            '2. सुरक्षा ब्रीफिंग और प्रशिक्षण: हमारे पेशेवर गाइड रूट समझाते हैं, बेसिक कयाकिंग सिखाते हैं और पूरा सामान (कयाक, पैडल, लाइफ जैकेट) देते हैं।',
+            '3. 10 KM कयाकिंग एडवेंचर: नाम सोंग नदी पर सुंदर पहाड़ों, ताज़ी हवा, ग्रामीण जीवन और नदी किनारे मछली व केकड़े पकड़ते स्थानीय लोगों को देखते हुए आनंद लें।',
+            '4. वांग विएंग शहर में समाप्ति: लगभग 2 घंटे धारा के साथ कयाकिंग के बाद सीधे वांग विएंग शहर में टूर समाप्त होता है।'
+          ],
+          ru: [
+            '1. Трансфер из отеля: Забираем прямо из вашего отеля и везём на автомобиле около 45 минут до точки старта.',
+            '2. Инструктаж и обучение: Опытные гиды объяснят маршрут, покажут базовую технику гребли, выдадут полный комплект снаряжения (каяк, весло, спасжилет) и проведут инструктаж по безопасности.',
+            '3. 10 КМ сплава по Нам Сонг: Насладитесь горными пейзажами, свежим воздухом, традиционной жизнью деревень и местными жителями, ловящими рыбу и крабов вдоль реки.',
+            '4. Прибытие в Ванг Вьенг: Сплав длится около 2 часов и завершается прямо в центре города Ванг Вьенг.'
+          ],
+          zh: [
+            '1. 酒店接送：专车直接到您的酒店或民宿接人，乘车约 45 分钟抵达皮划艇下水起点。',
+            '2. 安全讲解与划船教学：专业向导讲解路线与基础划桨技巧，配齐皮划艇、船桨与救生衣，并进行出发前安全指导。',
+            '3. 开启 10 公里南松河探险：沿绝美南松河顺流欣赏喀斯特群山与田园风光，呼吸清新空气，近距离感受当地村落生活与河岸捕鱼捉蟹场景。',
+            '4. 抵达万荣镇结束：顺流划行约 2 小时后直接抵达万荣镇中心，轻松结束旅程。'
+          ]
+        },
+        inc: {
+          en: [
+            'Hotel pickup & vehicle transportation to the starting point (~45 mins)',
+            'Kayak, paddle & life jacket',
+            'Waterproof dry bag',
+            'Experienced local guide',
+            'Safety briefing & kayaking instructions'
+          ],
+          fr: [
+            'Prise en charge à l’hôtel et transport jusqu’au point de départ (~45 min)',
+            'Kayak, pagaie et gilet de sauvetage',
+            'Sac étanche (Waterproof bag)',
+            'Guide local expérimenté',
+            'Briefing de sécurité et instructions de kayak'
+          ],
+          de: [
+            'Hotelabholung & Transfer zum Startpunkt (ca. 45 Min.)',
+            'Kajak, Paddel & Schwimmweste',
+            'Wasserdichter Drybag (Waterproof bag)',
+            'Erfahrener lokaler Guide',
+            'Sicherheitsbriefing & Kajak-Einweisung'
+          ],
+          hi: [
+            'होटल पिकअप और स्टार्टिंग पॉइंट तक परिवहन (~45 मिनट)',
+            'कयाक, पैडल और लाइफ जैकेट',
+            'वाटरप्रूफ बैग (Waterproof bag)',
+            'अनुभवी स्थानीय गाइड',
+            'सुरक्षा ब्रीफिंग और कयाकिंग निर्देश'
+          ],
+          ru: [
+            'Трансфер из отеля и доставка к точке старта (~45 мин)',
+            'Каяк, весло и спасательный жилет',
+            'Водонепроницаемый мешок (Waterproof bag)',
+            'Опытный местный гид',
+            'Инструктаж по безопасности и обучение гребле'
+          ],
+          zh: [
+            '酒店上门接送及前往起点的专车交通（约 45 分钟）',
+            '皮划艇、船桨与救生衣',
+            '防水袋（Waterproof bag）',
+            '经验丰富的本地专业向导',
+            '出发前安全讲解与划船技巧教学'
+          ]
+        },
+        note: {
+          en: [
+            'Departures run every hour starting at 9:00 AM — mention your preferred hour when booking',
+            'Automatic group pricing: 1 Pax $55 · 2–3 Pax $30/person · 4+ Pax $20/person',
+            'Bring swimwear or quick-dry clothes, sandals/water shoes, and sunscreen'
+          ],
+          fr: [
+            'Départs toutes les heures dès 9h00 — indiquez l’heure souhaitée lors de la réservation',
+            'Tarif dégressif automatique : 1 pers. 55$ · 2–3 pers. 30$/pers. · 4+ pers. 20$/pers.',
+            'Prévoyez maillot de bain ou vêtements à séchage rapide, sandales et crème solaire'
+          ],
+          de: [
+            'Abfahrten stündlich ab 9:00 Uhr — gewünschte Uhrzeit einfach bei der Buchung angeben',
+            'Automatische Gruppenpreise: 1 Pers. 55$ · 2–3 Pers. 30$/Pers. · 4+ Pers. 20$/Pers.',
+            'Bitte Badekleidung oder schnell trocknende Kleidung, Wasserschuhe und Sonnencreme mitbringen'
+          ],
+          hi: [
+            'सुबह 9:00 बजे से हर घंटे प्रस्थान — बुकिंग में अपना पसंदीदा समय बताएं',
+            'ग्रुप छूट कीमतें: 1 व्यक्ति $55 · 2–3 व्यक्ति $30/व्यक्ति · 4+ $20/व्यक्ति',
+            'स्विमवियर या जल्दी सूखने वाले कपड़े, सैंडल और सनस्क्रीन साथ लाएं'
+          ],
+          ru: [
+            'Выезды каждый час с 9:00 утра — укажите удобный час при бронировании',
+            'Групповой тариф: 1 чел. $55 · 2–3 чел. $30/чел. · 4+ чел. $20/чел.',
+            'Возьмите купальник или быстросохнущую одежду, сандалии и солнцезащитный крем'
+          ],
+          zh: [
+            '每日上午 9:00 起每小时均有发团，预订时可备注心仪出发整点',
+            '人数越多单价越优惠：1人 $55 · 2–3人 $30/位 · 4人及以上 $20/位',
+            '建议穿着速干衣物或泳装、凉鞋/涉水鞋并做好防晒'
           ]
         }
       }
